@@ -465,7 +465,7 @@
     .start-how b { font-size: 13.5px; margin: 0; }
     .start-how small { font-size: 11.5px; line-height: 1.3; }
     .score-card .items { gap: 3px; }
-    .score-card .items span { font-size: 11px; padding: 1px 6px; line-height: 1.45; }
+    .score-card .items span { font-size: 10.5px; padding: 1px 5px; line-height: 1.45; }
     .evo-list { gap: 3px; }
     .evo-list li { font-size: 12.5px; gap: 5px; padding: 1px 8px 1px 4px; line-height: 1.32; }
     .evo-list b { font-size: 11.5px; min-width: 46px; padding: 0 6px; }
@@ -648,11 +648,15 @@
     { key: "bonghwang",  name: "봉황대",       pts: 50, w: 10, ring: "#4da167" },
     { key: "cheonma",    name: "천마총",       pts: 50, w: 10, ring: "#5b8e7d" },
     { key: "tou",        name: "토우",         pts: 50, w: 10, ring: "#b06a45" },
+    { key: "munmu",      name: "문무대왕릉",   pts: 50, w: 9,  ring: "#3d7ea6" },
+    { key: "girimsa",    name: "기림사",       pts: 50, w: 9,  ring: "#7a5a3b" },
     { key: "wolji",      name: "동궁과 월지",  pts: 70, w: 8,  ring: "#4a7fb8" },
     { key: "buddha",     name: "부처님",       pts: 70, w: 8,  ring: "#d9a441" },
     { key: "general",    name: "김유신 장군",  pts: 70, w: 7,  ring: "#b85450" },
     { key: "queen",      name: "선덕여왕",     pts: 70, w: 7,  ring: "#9b6bc9" },
-    { key: "sumaksae",   name: "수막새",       pts: 70, w: 7,  ring: "#8a7a63" }
+    { key: "sumaksae",   name: "수막새",       pts: 70, w: 7,  ring: "#8a7a63" },
+    { key: "seokguram",  name: "석굴암",       pts: 70, w: 8,  ring: "#9a8a76" },
+    { key: "bulguksa",   name: "불국사",       pts: 70, w: 8,  ring: "#5f7f52" }
   ];
   var TOTAL_W = ITEMS.reduce(function (s, i) { return s + i.w; }, 0);
   function pickItem() {
@@ -1941,6 +1945,176 @@
       [[-17, -13], [16, -15], [-19, 9], [18, 11], [7, -18], [-6, 18]].forEach(function (p) {
         circ(p[0], p[1], 1.5, "rgba(110,95,76,.6)");
       });
+    } else if (key === "seokguram") {
+      /* 석굴암: 화강암 석굴 돔 안에 앉은 본존불 */
+      /* 바위 돔 */
+      ctx.beginPath();
+      ctx.moveTo(-28, 26); ctx.lineTo(-28, -2);
+      ctx.quadraticCurveTo(-28, -27, 0, -28);
+      ctx.quadraticCurveTo(28, -27, 28, -2);
+      ctx.lineTo(28, 26); ctx.closePath();
+      ctx.fillStyle = "#b3a48c"; ctx.fill();
+      ctx.strokeStyle = "#7d6c55"; ctx.lineWidth = 2.6; ctx.stroke();
+      /* 돌 쌓은 줄 */
+      ctx.strokeStyle = "rgba(125,108,85,.65)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 4, 26, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 6, 21, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke();
+      [[-24, 12], [24, 12], [-25, -6], [25, -6]].forEach(function (p) {
+        circ(p[0], p[1], 1.8, "rgba(110,95,76,.7)");
+      });
+      /* 굴 입구 (아치) */
+      ctx.beginPath();
+      ctx.moveTo(-17, 26); ctx.lineTo(-17, -4);
+      ctx.quadraticCurveTo(-17, -20, 0, -21);
+      ctx.quadraticCurveTo(17, -20, 17, -4);
+      ctx.lineTo(17, 26); ctx.closePath();
+      ctx.fillStyle = "#4a4034"; ctx.fill();
+      ctx.strokeStyle = "#6e5f4c"; ctx.lineWidth = 2.4; ctx.stroke();
+      /* 본존불 광배 */
+      circ(0, -7, 12.5, "rgba(255,224,150,.85)");
+      circ(0, -7, 10, "rgba(255,240,195,.9)");
+      /* 연꽃 대좌 */
+      [-11, -5.5, 0, 5.5, 11].forEach(function (x) { ell(x, 21, 4.4, 4, "#d9c3a5"); });
+      rr(-14, 23, 28, 4, 2, "#a98f66");
+      /* 결가부좌한 몸 */
+      poly([[-13, 20], [-8, 0], [8, 0], [13, 20]], "#e8dcc4");
+      ctx.strokeStyle = "#a98f66"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-8, 3); ctx.quadraticCurveTo(0, 10, 8, 3); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-11, 13); ctx.quadraticCurveTo(0, 18, 11, 13); ctx.stroke();
+      ell(1, 13, 6.5, 3.6, "#f2e8d2");            /* 무릎 위 손 (선정인) */
+      line(8, 1, 12, 12, "#e8dcc4", 5);           /* 오른손은 무릎 아래로 (항마촉지인) */
+      circ(12.5, 14, 2.8, "#f2e8d2");
+      /* 얼굴 */
+      circ(0, -9, 8.5, "#f2e8d2");
+      circ(0, -17.5, 3.6, "#c9b48f");             /* 육계 */
+      ell(-9.5, -7, 2.4, 5.4, "#e8dcc4"); ell(9.5, -7, 2.4, 5.4, "#e8dcc4"); /* 긴 귀 */
+      ctx.strokeStyle = "#7d6c55"; ctx.lineWidth = 1.9;
+      ctx.beginPath(); ctx.arc(-3.4, -9.5, 2.2, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.arc(3.4, -9.5, 2.2, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -5.5, 2.8, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      circ(0, -13, 1.3, "#d9a441");               /* 백호 */
+    } else if (key === "bulguksa") {
+      /* 불국사: 청운교·백운교 돌다리 계단 위에 자하문 */
+      /* 자하문 지붕 */
+      ctx.beginPath();
+      ctx.moveTo(-25, -15); ctx.quadraticCurveTo(-13, -25, 0, -26);
+      ctx.quadraticCurveTo(13, -25, 25, -15);
+      ctx.quadraticCurveTo(13, -19.5, 0, -19.5);
+      ctx.quadraticCurveTo(-13, -19.5, -25, -15);
+      ctx.closePath(); ctx.fillStyle = "#3f4a5a"; ctx.fill();
+      rr(-3.5, -29.5, 7, 5, 2, "#3f4a5a");
+      /* 건물 몸통·기둥 */
+      rr(-17, -16, 34, 9, 1.5, "#f4e8d2");
+      [-14, -7, 0, 7, 14].forEach(function (x) { rr(x - 1.8, -16, 3.6, 9, 1.5, "#a84844"); });
+      rr(-18, -8, 36, 3.4, 1.5, "#8a7a63");
+      /* 청운교 (위층 돌다리): 아치 둘 */
+      rr(-24, -5, 48, 13, 2, "#c9b48f");
+      ctx.strokeStyle = "#8a7a63"; ctx.lineWidth = 2; ctx.strokeRect(-24, -5, 48, 13);
+      [-13, 13].forEach(function (x) {
+        ctx.beginPath(); ctx.arc(x, 8, 7.5, Math.PI, Math.PI * 2);
+        ctx.closePath(); ctx.fillStyle = "#5d5040"; ctx.fill();
+      });
+      /* 백운교 (아래층 돌다리): 큰 아치 하나 */
+      rr(-28, 8, 56, 15, 2, "#bfa87e");
+      ctx.strokeStyle = "#8a7a63"; ctx.lineWidth = 2; ctx.strokeRect(-28, 8, 56, 15);
+      ctx.beginPath(); ctx.arc(0, 23, 10.5, Math.PI, Math.PI * 2);
+      ctx.closePath(); ctx.fillStyle = "#4a4034"; ctx.fill();
+      /* 가운데 계단 */
+      [-1, 0, 1, 2].forEach(function (i) {
+        rr(-6.5, -4 + i * 6.5, 13, 3.2, 1.2, "#e8dcc4");
+      });
+      /* 돌 줄 무늬 */
+      ctx.strokeStyle = "rgba(138,122,99,.7)"; ctx.lineWidth = 1.8;
+      line(-24, 1.5, -21, 1.5, "rgba(138,122,99,.7)", 1.8);
+      line(21, 1.5, 24, 1.5, "rgba(138,122,99,.7)", 1.8);
+      line(-28, 15.5, -12, 15.5, "rgba(138,122,99,.7)", 1.8);
+      line(12, 15.5, 28, 15.5, "rgba(138,122,99,.7)", 1.8);
+      rr(-29, 23, 58, 4, 2, "#8a7a63");
+    } else if (key === "munmu") {
+      /* 문무대왕릉: 바다 한가운데 바위섬 (대왕암) */
+      /* 해와 하늘빛 */
+      circ(-19, -21, 6.5, "#ffe9a3");
+      circ(-19, -21, 9.5, "rgba(255,233,163,.35)");
+      /* 바다 */
+      ctx.beginPath();
+      ctx.moveTo(-29, 8); ctx.quadraticCurveTo(-15, 2, 0, 7);
+      ctx.quadraticCurveTo(15, 12, 29, 6);
+      ctx.lineTo(29, 26); ctx.quadraticCurveTo(0, 30, -29, 26);
+      ctx.closePath(); ctx.fillStyle = "#4a9ec9"; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-29, 14); ctx.quadraticCurveTo(-12, 9, 4, 14);
+      ctx.quadraticCurveTo(18, 18, 29, 13);
+      ctx.lineTo(29, 26); ctx.quadraticCurveTo(0, 30, -29, 26);
+      ctx.closePath(); ctx.fillStyle = "#3d8ab5"; ctx.fill();
+      /* 바위섬 */
+      poly([[-20, 12], [-14, -6], [-7, -13], [1, -9], [6, -16], [13, -10], [19, 2], [21, 12]], "#8d7c66");
+      poly([[-14, -6], [-7, -13], [1, -9], [-2, 4], [-11, 6]], "#a89880");
+      poly([[6, -16], [13, -10], [19, 2], [10, 6], [4, -4]], "#7a6a58");
+      ctx.strokeStyle = "#5d5040"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-20, 12); ctx.lineTo(-14, -6); ctx.lineTo(-7, -13);
+      ctx.lineTo(1, -9); ctx.lineTo(6, -16); ctx.lineTo(13, -10); ctx.lineTo(19, 2);
+      ctx.lineTo(21, 12); ctx.stroke();
+      /* 바위 위 작은 소나무 */
+      line(6, -15, 6, -21, "#7a5230", 2.6);
+      ell(6, -23, 8.5, 4, "#3f8f57");
+      ell(1, -20.5, 5.5, 3, "#4da167");
+      ell(11, -20.5, 5.5, 3, "#57a773");
+      /* 파도·물거품 */
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+      [[-24, 13], [-13, 17], [14, 16], [23, 11], [-4, 22], [9, 24]].forEach(function (p) {
+        ctx.beginPath(); ctx.arc(p[0], p[1], 4.6, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+      });
+      [[-19, 21], [19, 21], [0, 16]].forEach(function (p) { circ(p[0], p[1], 1.9, "rgba(255,255,255,.9)"); });
+      /* 갈매기 */
+      ctx.strokeStyle = "#5d7a8a"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(17, -23, 4.4, Math.PI * 1.15, Math.PI * 1.75); ctx.stroke();
+      ctx.beginPath(); ctx.arc(24, -23, 4.4, Math.PI * 1.25, Math.PI * 1.85); ctx.stroke();
+    } else if (key === "girimsa") {
+      /* 기림사: 기와지붕이 큰 절 건물 (대적광전) + 석등·소나무 */
+      /* 소나무 */
+      line(24, 24, 24, 2, "#7a5230", 3.4);
+      ell(24, -4, 10, 5.5, "#3f8f57");
+      ell(18, 0, 7, 4.2, "#4da167");
+      ell(29, 0, 6.5, 4, "#57a773");
+      ell(24, -9, 7, 4.2, "#57a773");
+      /* 큰 기와지붕 (양끝이 살짝 들린 처마) */
+      ctx.beginPath();
+      ctx.moveTo(-29, -9); ctx.quadraticCurveTo(-16, -21, 0, -22);
+      ctx.quadraticCurveTo(16, -21, 27, -10);
+      ctx.quadraticCurveTo(14, -15, 0, -15);
+      ctx.quadraticCurveTo(-15, -15, -29, -9);
+      ctx.closePath(); ctx.fillStyle = "#4a5568"; ctx.fill();
+      ctx.strokeStyle = "#333d4d"; ctx.lineWidth = 2; ctx.stroke();
+      rr(-9, -26, 18, 5.5, 2.5, "#4a5568");        /* 용마루 */
+      circ(-9, -24.5, 2.6, "#333d4d"); circ(9, -24.5, 2.6, "#333d4d");
+      /* 기왓골 줄 */
+      ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 1.8;
+      [-19, -10, 0, 10, 18].forEach(function (x) {
+        ctx.beginPath(); ctx.moveTo(x * 0.55, -20.5);
+        ctx.quadraticCurveTo(x * 0.85, -16, x * 1.25, -11.5); ctx.stroke();
+      });
+      /* 단청 띠 */
+      rr(-20, -13.5, 40, 5, 2, "#2a9d8f");
+      [-16, -8, 0, 8, 16].forEach(function (x) { circ(x, -11, 1.9, "#f2c94c"); });
+      /* 건물 몸통: 흰 벽·붉은 기둥·문 */
+      rr(-19, -9, 38, 27, 2, "#f7efdd");
+      ctx.strokeStyle = "#c9b48f"; ctx.lineWidth = 2; ctx.strokeRect(-19, -9, 38, 27);
+      [-17, -6, 6, 17].forEach(function (x) { rr(x - 2.2, -9, 4.4, 27, 2, "#a84844"); });
+      rr(-4.5, -4, 9, 22, 1.5, "#7a5230");          /* 가운데 문 */
+      line(0, -4, 0, 18, "#5d3f24", 2.2);
+      circ(-1.8, 7, 1.5, "#f2c94c"); circ(1.8, 7, 1.5, "#f2c94c");
+      rr(-14.5, -4, 6.5, 11, 1.5, "#d9e8f2");       /* 창 */
+      rr(8, -4, 6.5, 11, 1.5, "#d9e8f2");
+      line(-14.5, 1.5, -8, 1.5, "#8a7a63", 1.8);
+      line(8, 1.5, 14.5, 1.5, "#8a7a63", 1.8);
+      /* 돌계단·기단 */
+      rr(-22, 18, 44, 4.5, 2, "#a7b2ab");
+      rr(-25, 22.5, 50, 4.5, 2, "#8f9a94");
+      /* 석등 */
+      rr(-28.5, 8, 3, 12, 1.5, "#8d99ae");
+      rr(-31, 3, 8, 6, 2, "#aebacd");
+      circ(-27, 6, 1.8, "#ffe9a3");
+      poly([[-32, 3], [-27, -2], [-22, 3]], "#7787a0");
     }
     ctx.restore();
   }
