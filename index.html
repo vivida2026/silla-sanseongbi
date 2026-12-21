@@ -385,11 +385,6 @@
     background: linear-gradient(180deg, #f7c873, #e8a13c); color: #5c3d05;
     border-radius: 999px; padding: 2px 10px; min-width: 58px; text-align: center;
   }
-  .evo-list li.prince {
-    grid-column: 1 / -1; justify-content: center;
-    background: linear-gradient(90deg, #2f4a8a, #3a6ea8);
-    border-color: #f2c94c; color: #ffffff; font-size: 16.5px; padding: 7px 14px 7px 8px;
-  }
   .evo-list li.queen {
     grid-column: 1 / -1; justify-content: center;
     background: linear-gradient(90deg, #2b2154, #4a2f6e);
@@ -474,8 +469,8 @@
     .evo-list { gap: 3px; }
     .evo-list li { font-size: 12.5px; gap: 5px; padding: 1px 8px 1px 4px; line-height: 1.32; }
     .evo-list b { font-size: 11.5px; min-width: 46px; padding: 0 6px; }
-    .evo-list li.prince, .evo-list li.queen {
-      grid-column: auto; flex-wrap: wrap; justify-content: center;
+    .evo-list li.queen {
+      grid-column: 1 / -1; flex-wrap: wrap; justify-content: center;
       white-space: normal; text-align: center;
       font-size: 13px; padding: 4px 6px; border-radius: 16px; line-height: 1.35;
     }
@@ -584,15 +579,13 @@
         <p class="score-note">놓치면 콤보 초기화 · 500점마다 단계와 속도 업</p>
       </section>
       <section class="info-card evo-card">
-        <h2 class="info-title"><span class="num">3</span>진화 단계<span class="title-note">왕자 폭탄 무적 · 여왕 되면 신하</span></h2>
+        <h2 class="info-title"><span class="num">3</span>진화 단계<span class="title-note">혼자서 끝까지</span></h2>
         <ol class="evo-list">
           <li><b>시작</b>누더기 소녀</li>
           <li><b>300점</b>신라공주</li>
           <li><b>600점</b>화려한 공주</li>
           <li><b>1200점</b>금관 공주</li>
           <li><b>1500점</b>눈부신 공주</li>
-          <li><b>2000점</b>왕자와 함께</li>
-          <li class="prince"><b>4000점</b>멋진 왕자 바구니 도움</li>
           <li class="queen"><b>6000점</b>검은 갑옷 여왕</li>
         </ol>
       </section>
@@ -683,7 +676,6 @@
   var spawnTimer = 0, lastWasBomb = false, lastWasGolden = false;
   var shake = 0, flashRed = 0, explodeTimer = 0;
   var player = { x: 0, targetX: 0, tilt: 0, bob: 0, blink: 0 };
-  var companion = { x: 0 };   /* 왕자/신하 위치 (여왕을 따라다님) */
   var keys = { left: false, right: false };
   var dragging = false;
   var soundOn = true, audioCtx = null;
@@ -695,7 +687,7 @@
   var timeNow = 0;
 
   function feetY() { return H - safeBottom - 84; }
-  /* 공주·왕자 크기를 작아진 보물 그림에 맞춰 줄여요 (그리기·바구니·판정 모두 같은 비율) */
+  /* 공주 크기를 작아진 보물 그림에 맞춰 줄여요 (그리기·바구니·판정 모두 같은 비율) */
   var CHAR_SCALE = 0.78;
   /* 바구니는 머리 위로 들어 올려요 (금관을 쓰면 금관 위까지 더 높이) */
   function basketLift() { return evoStage >= 3 ? 232 : 196; }
@@ -711,8 +703,6 @@
     { at: 600,  name: "화려한 공주", msg: "옷이 화려해졌어요!" },
     { at: 1200, name: "금관 공주",   msg: "금관을 썼어요!" },
     { at: 1500, name: "눈부신 공주", msg: "더 예뻐졌어요!" },
-    { at: 2000, name: "왕자와 함께", msg: "왕자가 함께해요!" },
-    { at: 4000, name: "멋진 왕자",   msg: "왕자가 멋져졌어요!" },
     { at: 6000, name: "검은 갑옷 여왕", msg: "완전한 여왕이 됐어요!" }
   ];
   var evoStage = 0;
@@ -1097,11 +1087,8 @@
     var ns = stageForScore(score);
     if (ns <= evoStage) return false;
     evoStage = ns;
-    if (ns >= 5 && Math.abs(companion.x - player.x) > 130) companion.x = player.x + 76;
-    toast(EVOLUTIONS[ns].msg, ns >= 7 ? 2600 : 1900);
-    burst(player.x, basketY() - 80, ["#f2c94c", "#ffd93d", "#ff9ecb", "#ffffff", "#b39ddb"], ns >= 7 ? 90 : 46, ns >= 7 ? 380 : 280);
-    if (ns === 6) popup(companion.x, basketY() - 96, "왕자도 바구니로 도와줘요!", "#3a6ea8", 27);
-    if (ns >= 7) popup(player.x, basketY() - 96, "신하와 한 팀!", "#3a6ea8", 28);
+    toast(EVOLUTIONS[ns].msg, ns >= 5 ? 2600 : 1900);
+    burst(player.x, basketY() - 80, ["#f2c94c", "#ffd93d", "#ff9ecb", "#ffffff", "#b39ddb"], ns >= 5 ? 90 : 46, ns >= 5 ? 380 : 280);
     popup(player.x, basketY() - 58, EVOLUTIONS[ns].name, "#d95d8f", 32);
     sndLevel();
     tone(1318.5, 0.3, "triangle", 0.12, 0.36);
@@ -1121,7 +1108,7 @@
     items = []; particles = []; popups = [];
     spawnTimer = 0.35; lastWasBomb = false; lastWasGolden = false;
     shake = 0; flashRed = 0; newRecord = false;
-    player.x = W / 2; player.targetX = W / 2; companion.x = W / 2 + 76;
+    player.x = W / 2; player.targetX = W / 2;
     state = "playing";
     startOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
@@ -1175,7 +1162,7 @@
     items = []; particles = []; popups = [];
     score = 0; level = 1; evoStage = 0;
     combo = 0; maxCombo = 0; caughtCount = 0;
-    player.x = W / 2; player.targetX = W / 2; companion.x = W / 2 + 76;
+    player.x = W / 2; player.targetX = W / 2;
     overOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     startOverlay.classList.remove("hidden");
@@ -1388,7 +1375,7 @@
 
   /* 콤보 보너스: 3콤보부터 +5점씩, 최대 +50점 */
   function comboBonus(c) { return c >= 3 ? Math.min(50, (c - 2) * 5) : 0; }
-  function catchTreasure(it, ix, by, helperName) {
+  function catchTreasure(it, ix, by) {
     combo++;
     if (combo > maxCombo) maxCombo = combo;
     caughtCount++;
@@ -1401,10 +1388,10 @@
     }
     burst(ix, by - 8,
       it.golden ? ["#f2c94c", "#ffd93d", "#ffffff"]
-                : [it.def.ring, "#ffd93d", helperName ? "#7ec3e8" : "#ff9ecb", "#ffffff"],
+                : [it.def.ring, "#ffd93d", "#ff9ecb", "#ffffff"],
       it.golden ? 30 : 16, it.golden ? 260 : 180);
-    popup(ix, by - 56, "+" + total + (helperName ? " " + helperName + "!" : ""),
-      it.golden ? "#c47b12" : helperName ? "#3a6ea8" : it.def.pts >= 70 ? "#d95d8f" : "#6d5a9e",
+    popup(ix, by - 56, "+" + total,
+      it.golden ? "#c47b12" : it.def.pts >= 70 ? "#d95d8f" : "#6d5a9e",
       it.golden || it.def.pts >= 70 ? 32 : 26);
     if (bonus > 0) popup(ix, by - 26, combo + "콤보 보너스 +" + bonus, "#e08a2e", 20);
     else if (combo === 2) popup(ix, by - 26, "2콤보!", "#e08a2e", 20);
@@ -1473,13 +1460,6 @@
     player.tilt += (clamp(vel / 2600, -0.16, 0.16) - player.tilt) * Math.min(1, dt * 10);
     player.bob = Math.abs(vel) > 30 ? Math.sin(timeNow * 16) * 2.4 : Math.sin(timeNow * 2.4) * 1.4;
 
-    /* 왕자/신하: 여왕 옆을 따라다님 (오른쪽이 좁으면 왼쪽으로) */
-    if (evoStage >= 5) {
-      var side = player.x < W * 0.62 ? 76 : -76;
-      var compTarget = clamp(player.x + side, 42, W - 42);
-      companion.x += (compTarget - companion.x) * Math.min(1, dt * 5.5);
-    }
-
     if (state === "ready") {
       spawnTimer -= dt;
       if (spawnTimer <= 0 && items.length < 5) { spawn(true); spawnTimer = 1.15; }
@@ -1529,19 +1509,7 @@
           items = [];
           return;
         }
-        catchTreasure(it, ix, by, null);
-        continue;
-      }
-      /* 왕자·신하 바구니 받기 (4000점부터): 폭탄은 무적이라 그냥 사라짐 */
-      if (evoStage >= 6 && inBasketY && Math.abs(ix - companion.x) <= 44 * CHAR_SCALE + r * 0.4) {
-        var helperName = evoStage >= 7 ? "신하" : "왕자";
-        if (it.bomb) {
-          burst(ix, by - 10, ["#95a5a6", "#dfe6e9", "#f2c94c"], 18, 150);
-          popup(ix, by - 58, helperName + "가 막았어요!", "#3a6ea8", 25);
-          tone(220, 0.16, "triangle", 0.1);
-          continue;
-        }
-        catchTreasure(it, ix, by, helperName);
+        catchTreasure(it, ix, by);
         continue;
       }
       /* 놓치기 */
@@ -1972,15 +1940,6 @@
     ctx.fillStyle = "#ffd93d"; ctx.fill();
     ctx.restore();
   }
-  function drawHeart(x, y, s) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.beginPath();
-    ctx.moveTo(0, 6);
-    ctx.bezierCurveTo(-11, -3, -6, -12, 0, -5);
-    ctx.bezierCurveTo(6, -12, 11, -3, 0, 6);
-    ctx.closePath(); ctx.fillStyle = "#ff6b9d"; ctx.fill();
-    ctx.restore();
-  }
   /* 신라 금관: 출자형 세움 장식 + 곡옥 */
   function drawCrown(hy) {
     var prongs = [[-16, 26], [-8, 35], [0, 43], [8, 35], [16, 26]];
@@ -2004,156 +1963,15 @@
     circ(0, hy - 21, 4, "#d6456e");
     circ(-13, hy - 21, 2.8, "#3fae7a"); circ(13, hy - 21, 2.8, "#3fae7a");
   }
-  /* 왕자 (2000점부터) → 멋진 왕자 (4000점부터, 바구니 들고 무적) → 신하 (6000점부터) */
-  function drawPrince(dx, fy, mode) {
-    var fancy = mode === "fancy", retainer = mode === "retainer";
-    var hasBasket = fancy || retainer;
-    var robe = retainer ? "#2f5d5a" : fancy ? "#2b3a8f" : "#3a6ea8";
-    var robeLight = retainer ? "#3a726d" : fancy ? "#4356c4" : "#4a84c2";
-    var bob = Math.sin(timeNow * 5.2) * 2.2;
-    var py = fy + bob * 0.5;
-    ctx.save(); ctx.translate(dx, 0);
-    ell(0, feetY() + 14, 38, 7, "rgba(60,90,60,.25)");
-    if (fancy) {
-      /* 왕자 망토: 짙은 남보라 + 금테 */
-      var swayP = Math.sin(timeNow * 3.6) * 4;
-      ctx.beginPath();
-      ctx.moveTo(-15, py - 106);
-      ctx.quadraticCurveTo(-52 + swayP, py - 66, -46 + swayP, py - 16);
-      ctx.quadraticCurveTo(-20, py - 7, 0, py - 12);
-      ctx.quadraticCurveTo(20, py - 7, 46 - swayP, py - 16);
-      ctx.quadraticCurveTo(52 - swayP, py - 66, 15, py - 106);
-      ctx.closePath(); ctx.fillStyle = "#3b2a6e"; ctx.fill();
-      ctx.strokeStyle = "#f2c94c"; ctx.lineWidth = 2.5; ctx.stroke();
-    }
-    var step = Math.sin(timeNow * 10) * 4;
-    line(-8, py - 24, -10 + step, py - 3, "#ffd9b3", 8);
-    line(8, py - 24, 10 - step, py - 3, "#ffd9b3", 8);
-    ell(-11 + step, py - 2, 8.5, 4.5, fancy ? "#1d2450" : "#2f3a5c");
-    ell(11 - step, py - 2, 8.5, 4.5, fancy ? "#1d2450" : "#2f3a5c");
-    if (fancy) { circ(-11 + step, py - 5, 2.4, "#f2c94c"); circ(11 - step, py - 5, 2.4, "#f2c94c"); }
-    /* 도포 (왕자 파랑 / 멋진 왕자 남보라 / 신하 청록) */
-    poly([[-14, py - 108], [14, py - 108], [32, py - 22], [-32, py - 22]], robe);
-    poly([[-14, py - 108], [14, py - 108], [18, py - 78], [-18, py - 78]], robeLight);
-    ctx.strokeStyle = fancy ? "#f2c94c" : "#ffffff"; ctx.lineWidth = 4; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(-9, py - 108); ctx.lineTo(0, py - 94); ctx.lineTo(9, py - 108); ctx.stroke();
-    if (fancy) {
-      /* 금테 앞섶 + 밑단 + 수놓은 금 무늬 */
-      line(0, py - 94, 0, py - 26, "#f2c94c", 3);
-      ctx.beginPath(); ctx.moveTo(-30, py - 27); ctx.quadraticCurveTo(0, py - 20, 30, py - 27);
-      ctx.strokeStyle = "#f2c94c"; ctx.lineWidth = 3.5; ctx.stroke();
-      [[-19, -44], [19, -44], [-24, -60], [24, -60]].forEach(function (mp) {
-        ctx.beginPath(); ctx.arc(mp[0], py + mp[1], 4.6, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(242,201,76,.9)"; ctx.lineWidth = 2.2; ctx.stroke();
-        circ(mp[0], py + mp[1], 1.6, "#ff9ecb");
-      });
-    }
-    rr(-17, py - 82, 34, fancy ? 9 : 7, 3.5, "#f2c94c");
-    if (fancy) circ(0, py - 77.5, 4, "#d6456e");
-    circ(0, py - 66, fancy ? 8.5 : 7, "rgba(242,201,76,.95)");
-    circ(0, py - 66, fancy ? 4.4 : 3.4, robe);
-    if (fancy) circ(0, py - 66, 2, "#d6456e");
-    if (hasBasket) {
-      /* 양팔을 머리 위로 들어 바구니 받치기 */
-      line(-13, py - 100, -44, py - 152, robeLight, 13);
-      line(-44, py - 152, -37, py - 220, robeLight, 13);
-      line(13, py - 100, 44, py - 152, robeLight, 13);
-      line(44, py - 152, 37, py - 220, robeLight, 13);
-      if (fancy) {
-        /* 금 어깨 장식 + 소매 금테 */
-        [-16, 16].forEach(function (px) {
-          circ(px, py - 102, 10, "#f2c94c");
-          circ(px, py - 102, 6.5, "#e0aa3e");
-          circ(px, py - 102, 2.8, "#d6456e");
-        });
-        circ(-40, py - 196, 7, "#f2c94c"); circ(40, py - 196, 7, "#f2c94c");
-      }
-    } else {
-      /* 왼팔: 꽃다발 */
-      line(-13, py - 100, -27, py - 72, "#4a84c2", 13);
-      circ(-28, py - 70, 5.5, "#ffd9b3");
-      circ(-33, py - 80, 6, "#ff9ecb"); circ(-24, py - 84, 6, "#ffb7d5");
-      circ(-29, py - 90, 6.5, "#ff6b9d"); circ(-29, py - 84, 2.4, "#fff3a3");
-      /* 오른팔: 손 흔들기 */
-      var wave = Math.sin(timeNow * 7) * 6;
-      line(13, py - 100, 27, py - 122, "#4a84c2", 13);
-      line(27, py - 122, 31 + wave, py - 140, "#ffd9b3", 8);
-      circ(31 + wave, py - 142, 5.5, "#ffd9b3");
-    }
-    /* 머리 */
-    var hy = py - 126;
-    circ(0, hy, 19, "#ffe3c9");
-    ctx.beginPath(); ctx.arc(0, hy - 2, 19.5, Math.PI * 1.05, Math.PI * 1.95);
-    ctx.quadraticCurveTo(0, hy - 11, -19.5, hy - 2);
-    ctx.closePath(); ctx.fillStyle = "#2e2119"; ctx.fill();
-    if (fancy) {
-      /* 왕자 금관: 출자형 세움 장식 + 보석 */
-      [[-13, 18], [-6.5, 25], [0, 31], [6.5, 25], [13, 18]].forEach(function (pr) {
-        var top = hy - 16 - pr[1];
-        line(pr[0], hy - 14, pr[0], top, "#e0aa3e", 3.8);
-        line(pr[0], top + pr[1] * 0.45, pr[0] - 5, top + pr[1] * 0.45 - 6, "#e0aa3e", 2.8);
-        line(pr[0], top + pr[1] * 0.45, pr[0] + 5, top + pr[1] * 0.45 - 6, "#e0aa3e", 2.8);
-        circ(pr[0], top - 2, 3, "#f2c94c");
-      });
-      rr(-17, hy - 20, 34, 9, 4.5, "#f2c94c");
-      circ(0, hy - 15.5, 3.6, "#d6456e");
-      circ(-10, hy - 15.5, 2.4, "#3fae7a"); circ(10, hy - 15.5, 2.4, "#3fae7a");
-      ell(-13, hy - 6, 2.6, 4.4, "#3fae7a"); ell(13, hy - 6, 2.6, 4.4, "#3fae7a");
-    } else {
-      /* 익선관 */
-      ell(-15, hy - 24, 9, 6, "#2f3542"); ell(15, hy - 24, 9, 6, "#2f3542");
-      rr(-13, hy - 38, 26, 20, 8, "#2f3542");
-      rr(-13, hy - 24, 26, 5, 2.5, "#f2c94c");
-    }
-    circ(-7, hy + 1, 2.4, "#333"); circ(7, hy + 1, 2.4, "#333");
-    ell(-11.5, hy + 7, 4, 2.6, "rgba(255,150,180,.7)");
-    ell(11.5, hy + 7, 4, 2.6, "rgba(255,150,180,.7)");
-    ctx.strokeStyle = "#c2507a"; ctx.lineWidth = 2.3; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(0, hy + 5, 5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-    if (!hasBasket) {
-      drawHeart(26, hy - 52 + Math.sin(timeNow * 4) * 3, 1 + Math.sin(timeNow * 6) * 0.15);
-    } else {
-      /* 왕자·신하 바구니: 머리 위, 공주·여왕 바구니와 같은 높이 */
-      var sbw = 88, sby = py - 232, sbh = 32;
-      poly([[-sbw / 2, sby], [sbw / 2, sby], [sbw / 2 - 11, sby + sbh], [-sbw / 2 + 11, sby + sbh]], "#c98f4e");
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(-sbw / 2, sby); ctx.lineTo(sbw / 2, sby);
-      ctx.lineTo(sbw / 2 - 11, sby + sbh); ctx.lineTo(-sbw / 2 + 11, sby + sbh);
-      ctx.closePath(); ctx.clip();
-      for (var bi = -3; bi <= 3; bi++) line(bi * 14, sby, bi * 11, sby + sbh, "rgba(140,95,45,.65)", 3);
-      [8, 17, 26].forEach(function (dy) { line(-sbw / 2, sby + dy, sbw / 2, sby + dy, "rgba(140,95,45,.5)", 3); });
-      ctx.restore();
-      ell(0, sby, sbw / 2, 8, "#e8b877");
-      ell(0, sby, sbw / 2 - 7, 5.5, "#a8743a");
-      circ(-sbw / 2 + 7, sby + 12, 5.5, "#ffd9b3");
-      circ(sbw / 2 - 7, sby + 12, 5.5, "#ffd9b3");
-      /* 무적 방패 배지 + 이름표 */
-      circ(0, py - 96, 7, "#f2c94c");
-      ctx.fillStyle = "#8a6414"; ctx.font = "900 10px 'Noto Sans KR', sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("무", 0, py - 95);
-      if (fancy) {
-        drawLabel(0, sby - 20, "멋진 왕자 · 무적", "rgba(43,58,143,.94)", "#ffe9a3");
-        [[-52, -170], [52, -162], [-58, -104], [58, -96]].forEach(function (sp, idx) {
-          var tw = 0.5 + 0.5 * Math.sin(timeNow * 4.4 + idx * 1.9);
-          drawSparkle(sp[0], py + sp[1], 4.5 + tw * 5.5, 0.35 + tw * 0.65);
-        });
-      } else {
-        drawLabel(0, sby - 20, "신하 · 무적", "rgba(47,93,90,.92)", "#ffffff");
-      }
-    }
-    ctx.restore();
-  }
   function drawPlayer() {
     var fy = feetY() + player.bob * 0.4;
     var by = fy - basketLift();
     var bw = basketRawW();
     var st = evoStage;
-    var TOP = ["#b3a284", "#fff6e8", "#ffd93d", "#ffd93d", "#fff0f6", "#fff0f6", "#fff0f6", "#23232e"][st];
-    var SKIRT = ["#8d7c66", "#f4a9c6", "#e75480", "#cf4f9e", "#e86aa8", "#e86aa8", "#e86aa8", "#1c1c26"][st];
-    var RIBBON = ["#8d7c66", "#d6456e", "#2a9d8f", "#2a9d8f", "#d6456e", "#d6456e", "#d6456e", "#f2c94c"][st];
-    var SHOE = ["#7a6a58", "#f28bb4", "#d6456e", "#c93a5e", "#d6456e", "#d6456e", "#d6456e", "#14141c"][st];
+    var TOP = ["#b3a284", "#fff6e8", "#ffd93d", "#ffd93d", "#fff0f6", "#23232e"][st];
+    var SKIRT = ["#8d7c66", "#f4a9c6", "#e75480", "#cf4f9e", "#e86aa8", "#1c1c26"][st];
+    var RIBBON = ["#8d7c66", "#d6456e", "#2a9d8f", "#2a9d8f", "#d6456e", "#f2c94c"][st];
+    var SHOE = ["#7a6a58", "#f28bb4", "#d6456e", "#c93a5e", "#d6456e", "#14141c"][st];
     var hy = fy - 132;
     ctx.save();
     ctx.translate(player.x, feetY());
@@ -2164,11 +1982,8 @@
     /* 그림자 */
     ell(0, feetY() + 14, 46, 8, "rgba(60,90,60,.25)");
 
-    /* 왕자 (2000점) → 멋진 왕자 (4000점) → 신하 (6000점) */
-    if (st >= 5) drawPrince((companion.x - player.x) / CHAR_SCALE, fy, st >= 7 ? "retainer" : st >= 6 ? "fancy" : "prince");
-
     /* 여왕 검은 망토 (6000점부터) */
-    if (st >= 7) {
+    if (st >= 5) {
       var swayC = Math.sin(timeNow * 3.2) * 5;
       ctx.beginPath();
       ctx.moveTo(-16, fy - 112);
@@ -2204,7 +2019,7 @@
       rr(-34, fy - 52, 15, 13, 2, "#c2b299");
       rr(20, fy - 46, 14, 12, 2, "#7a6a58");
       rr(-8, fy - 42, 13, 11, 2, "#a89880");
-    } else if (st >= 7) {
+    } else if (st >= 5) {
       /* 검은 갑옷 치마: 겹겹이 판금 + 금테 */
       ctx.beginPath();
       ctx.moveTo(-19, fy - 94);
@@ -2251,7 +2066,7 @@
 
     /* 저고리 */
     poly([[-15, fy - 114], [15, fy - 114], [19, fy - 90], [-19, fy - 90]], TOP);
-    if (st >= 7) {
+    if (st >= 5) {
       /* 검은 흉갑 + 금 장식 */
       ctx.beginPath();
       ctx.moveTo(-15, fy - 114); ctx.lineTo(15, fy - 114);
@@ -2291,7 +2106,7 @@
       line(48, fy - 150, bw / 2 - 10, by + 12, TOP, 16);
       circ(-bw / 2 + 14, by + 10, 7, st >= 2 ? "#f2c94c" : "#ffffff");
       circ(bw / 2 - 14, by + 10, 7, st >= 2 ? "#f2c94c" : "#ffffff");
-      if (st >= 7) {
+      if (st >= 5) {
         /* 어깨 갑옷 (폴드론) */
         [-17, 17].forEach(function (px) {
           circ(px, fy - 108, 11, "#23232e");
@@ -2377,7 +2192,7 @@
 
     /* 바구니 */
     var bh = 36;
-    poly([[-bw / 2, by], [bw / 2, by], [bw / 2 - 13, by + bh], [-bw / 2 + 13, by + bh]], st >= 7 ? "#3a3040" : "#c98f4e");
+    poly([[-bw / 2, by], [bw / 2, by], [bw / 2 - 13, by + bh], [-bw / 2 + 13, by + bh]], st >= 5 ? "#3a3040" : "#c98f4e");
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(-bw / 2, by); ctx.lineTo(bw / 2, by);
@@ -2387,7 +2202,7 @@
     for (var i = -4; i <= 4; i++) line(i * 16, by, i * 13, by + bh, "rgba(140,95,45,.65)", 3);
     [9, 19, 29].forEach(function (dy) { line(-bw / 2, by + dy, bw / 2, by + dy, "rgba(140,95,45,.5)", 3); });
     ctx.restore();
-    ell(0, by, bw / 2, 9, st >= 7 ? "#f2c94c" : "#e8b877");
+    ell(0, by, bw / 2, 9, st >= 5 ? "#f2c94c" : "#e8b877");
     ell(0, by, bw / 2 - 8, 6, "#a8743a");
     circ(-bw / 2 + 8, by + 14, 6, "#ffd9b3");
     circ(bw / 2 - 8, by + 14, 6, "#ffd9b3");
