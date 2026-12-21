@@ -622,7 +622,7 @@
   /* 바구니는 머리 위로 들어 올려요 (금관을 쓰면 금관 위까지 더 높이) */
   function basketY() { return feetY() - (evoStage >= 3 ? 232 : 196); }
   function basketW() { return Math.max(104, Math.min(132, W * 0.3)); }
-  function itemR() { return W < 480 ? 22 : 25; }       // 떨어지는 보물 크기
+  function itemR() { return W < 480 ? 16 : 18; }       // 떨어지는 보물·폭탄 크기 (예전보다 작게)
 
   /* ================= 캐릭터 진화 ================= */
   var EVOLUTIONS = [
@@ -1359,7 +1359,7 @@
 
       /* 받기 (여왕 바구니) */
       var inBasketY = it.y + r * 0.55 >= by && it.y - r * 0.4 <= by + 42;
-      if (inBasketY && Math.abs(ix - player.x) <= bw / 2 + 16) {
+      if (inBasketY && Math.abs(ix - player.x) <= bw / 2 + r * 0.45) {
         if (it.bomb) {
           state = "exploding"; explodeTimer = 1.0; shake = 15; flashRed = 0.85;
           burst(player.x, by - 30, ["#ffdf6b", "#ff9f43", "#ee5253", "#576574", "#222f3e"], 70, 340);
@@ -1377,7 +1377,7 @@
         continue;
       }
       /* 왕자·신하 바구니 받기 (4000점부터): 폭탄은 무적이라 그냥 사라짐 */
-      if (evoStage >= 6 && inBasketY && Math.abs(ix - companion.x) <= 44 + 14) {
+      if (evoStage >= 6 && inBasketY && Math.abs(ix - companion.x) <= 44 + r * 0.4) {
         var helperName = evoStage >= 7 ? "신하" : "왕자";
         if (it.bomb) {
           burst(ix, by - 10, ["#95a5a6", "#dfe6e9", "#f2c94c"], 18, 150);
@@ -1723,19 +1723,19 @@
     ctx.strokeStyle = "rgba(214,69,69,.75)"; ctx.lineWidth = 3;
     ctx.setLineDash([7, 6]); ctx.stroke(); ctx.setLineDash([]);
     circ(0, 4, r * 0.58, "#2f3542");
-    ell(-7, -4, 7, 5, "rgba(255,255,255,.5)");
-    rr(-6, -r * 0.58 - 6, 12, 9, 3, "#576574");
-    ctx.strokeStyle = "#8a6414"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(0, -r * 0.58 - 6);
-    ctx.quadraticCurveTo(8, -r * 0.58 - 16, 15, -r * 0.58 - 13); ctx.stroke();
+    ell(-5, -3, 5, 3.6, "rgba(255,255,255,.5)");
+    rr(-4.5, -r * 0.58 - 5, 9, 7, 2.5, "#576574");
+    ctx.strokeStyle = "#8a6414"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(0, -r * 0.58 - 5);
+    ctx.quadraticCurveTo(6, -r * 0.58 - 13, 12, -r * 0.58 - 10); ctx.stroke();
     /* 불꽃 */
-    var fx = 16, fy = -r * 0.58 - 13;
-    ctx.strokeStyle = "#ff9f43"; ctx.lineWidth = 2.6;
+    var fx = 13, fy = -r * 0.58 - 10;
+    ctx.strokeStyle = "#ff9f43"; ctx.lineWidth = 2.3;
     for (var i = 0; i < 6; i++) {
       var a = i * Math.PI / 3 + timeNow * 7;
-      line(fx, fy, fx + Math.cos(a) * 8, fy + Math.sin(a) * 8, i % 2 ? "#ffd93d" : "#ff9f43", 2.6);
+      line(fx, fy, fx + Math.cos(a) * 6.5, fy + Math.sin(a) * 6.5, i % 2 ? "#ffd93d" : "#ff9f43", 2.3);
     }
-    circ(fx, fy, 3, "#fff3a3");
+    circ(fx, fy, 2.6, "#fff3a3");
     ctx.restore();
     drawLabel(x, y + r + 10, "폭탄!", "#d64545", "#fff");
   }
@@ -1752,9 +1752,9 @@
     var y = it.y;
     if (it.bomb) { drawBomb(x, y, r); return; }
     ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(it.sway * 0.7) * 0.06 + it.rot * 0.35);
-    var s = W < 480 ? 0.95 : 1.08;
+    var s = r * 0.0432;   /* 그림 크기를 itemR()에 맞춰 함께 줄여요 (이름표 글자는 그대로) */
     ctx.scale(s, s);
-    ctx.shadowColor = "rgba(255,255,255,.95)"; ctx.shadowBlur = 9;
+    ctx.shadowColor = "rgba(255,255,255,.95)"; ctx.shadowBlur = 7;
     drawIcon(it.def.key);
     ctx.shadowBlur = 0;
     drawIcon(it.def.key);
