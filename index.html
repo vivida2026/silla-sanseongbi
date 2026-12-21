@@ -54,6 +54,8 @@
     font-family: inherit; padding: 0 10px;
   }
   .icon-btn:active { transform: scale(.94); }
+  body.paused .hud { z-index: 45; }
+  #pauseBtn.paused { background: #d6456e; border-color: #fff; color: #fff; }
   .icon-btn.muted { color: #b9b0cc; text-decoration: line-through; }
   @media (max-width: 560px) {
     .hud { gap: 3px; padding: 30px 5px 0; }
@@ -436,7 +438,7 @@
   <button class="icon-btn" id="pauseBtn" type="button" aria-label="일시정지">❚❚</button>
 </div>
 
-<div class="stage-pill" id="stagePill">누더기 소녀 · 다음 진화 300점</div>
+<div class="stage-pill" id="stagePill">누더기 소녀 · 다음 진화까지 300점</div>
 <div id="toast"></div>
 
 <button class="move-btn" id="btnLeft" type="button" aria-label="왼쪽으로 이동">◀</button>
@@ -508,7 +510,7 @@
         <ul class="start-how">
           <li><span class="how-icon">◀ ▶</span><div><b>움직이기</b><small>끌거나 버튼으로</small></div></li>
           <li><span class="how-icon">★</span><div><b>보물 받기</b><small>바구니로 받으면 점수</small></div></li>
-          <li class="bomb-tile"><span class="how-icon">!</span><div><b>폭탄 조심</b><small>받으면 바로 끝나요</small></div></li>
+          <li class="bomb-tile"><span class="how-icon">!</span><div><b>폭탄 조심</b><small>빨갛게 반짝여요</small></div></li>
           <li><span class="how-icon">»»</span><div><b>속도 업</b><small>갈수록 빨리 떨어져요</small></div></li>
         </ul>
       </section>
@@ -974,13 +976,22 @@
   var bestVal = document.getElementById("bestVal");
   var levelVal = document.getElementById("levelVal");
   var stagePill = document.getElementById("stagePill");
+  var pauseBtn = document.getElementById("pauseBtn");
+  function syncPauseBtn() {
+    var paused = state === "paused";
+    pauseBtn.textContent = paused ? "▶" : "❚❚";
+    pauseBtn.classList.toggle("paused", paused);
+    pauseBtn.setAttribute("aria-label", paused ? "계속하기" : "일시정지");
+    pauseBtn.title = paused ? "계속하기" : "일시정지";
+    document.body.classList.toggle("paused", paused);
+  }
   function updateHUD() {
     scoreVal.textContent = score;
     bestVal.textContent = Math.max(best, score);
     levelVal.textContent = level;
     var nextEvo = EVOLUTIONS[evoStage + 1];
     stagePill.textContent = EVOLUTIONS[evoStage].name +
-      (nextEvo ? " · 다음 진화 " + nextEvo.at + "점" : " · 최고 단계!");
+      (nextEvo ? " · 다음 진화까지 " + Math.max(0, nextEvo.at - score) + "점" : " · 최고 단계");
   }
   var toastEl = document.getElementById("toast"), toastTimer = null;
   function toast(msg, ms) {
@@ -1019,6 +1030,7 @@
     startOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     overOverlay.classList.add("hidden");
+    syncPauseBtn();
     updateHUD();
     toast("경주가 내려와요!");
   }
@@ -1028,6 +1040,7 @@
     stopMusic();
     document.getElementById("pauseScore").textContent = "지금 점수 " + score + "점 · " + level + "단계 · " + EVOLUTIONS[evoStage].name;
     pauseOverlay.classList.remove("hidden");
+    syncPauseBtn();
   }
   function resumeGame() {
     if (state !== "paused") return;
@@ -1035,6 +1048,7 @@
     startMusic();
     state = "playing";
     pauseOverlay.classList.add("hidden");
+    syncPauseBtn();
   }
   function gameOver(reason) {
     stopMusic();
@@ -1051,6 +1065,7 @@
       newRecord && score > 0 ? '<span class="record-badge">★ 최고 기록이에요! ★</span>' : "";
     document.getElementById("overBest").textContent = "최고 점수 " + best + "점 · 도달한 모습: " + EVOLUTIONS[evoStage].name;
     overOverlay.classList.remove("hidden");
+    syncPauseBtn();
     updateHUD();
     sndOver();
   }
@@ -1063,6 +1078,7 @@
     overOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     startOverlay.classList.remove("hidden");
+    syncPauseBtn();
     refreshStartBest();
     updateHUD();
   }
@@ -1159,6 +1175,7 @@
     } else {
       ensureAudio();
       if (state === "playing" || preview) startMusic(true);
+      else if (state === "paused") musicStep = 0;
     }
   }
   musicBtn.addEventListener("click", function () {
@@ -1717,12 +1734,22 @@
   }
 
   function drawBomb(x, y, r) {
-    var pulse = 1 + Math.sin(timeNow * 9) * 0.06;
+    var blink = 0.5 + 0.5 * Math.sin(timeNow * 10);   /* 0~1로 빠르게 깜빡여요 */
+    var pulse = 1 + blink * 0.14;
+    /* 빨간 후광: 보물과 헷갈리지 않게 멀리서도 보여요 */
+    var glowR = r * (1.25 + blink * 0.55);
+    var glow = ctx.createRadialGradient(x, y + 2, r * 0.3, x, y + 2, glowR);
+    glow.addColorStop(0, "rgba(255,45,45," + (0.34 + blink * 0.4) + ")");
+    glow.addColorStop(1, "rgba(255,45,45,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(x, y + 2, glowR, 0, Math.PI * 2); ctx.fill();
     ctx.save(); ctx.translate(x, y); ctx.scale(pulse, pulse);
-    ctx.beginPath(); ctx.arc(0, 2, r * 0.72, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(214,69,69,.75)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 2, r * 0.78, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,45,45," + (0.55 + blink * 0.45) + ")";
+    ctx.lineWidth = 3 + blink * 2.5;
     ctx.setLineDash([7, 6]); ctx.stroke(); ctx.setLineDash([]);
-    circ(0, 4, r * 0.58, "#2f3542");
+    circ(0, 4, r * 0.58,
+      "rgb(" + Math.round(47 + blink * 120) + "," + Math.round(53 - blink * 22) + "," + Math.round(66 - blink * 30) + ")");
     ell(-5, -3, 5, 3.6, "rgba(255,255,255,.5)");
     rr(-4.5, -r * 0.58 - 5, 9, 7, 2.5, "#576574");
     ctx.strokeStyle = "#8a6414"; ctx.lineWidth = 2.6;
