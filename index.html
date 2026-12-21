@@ -77,6 +77,31 @@
     .stage-pill { top: 74px; left: 6px; font-size: 12.5px; padding: 2px 9px; }
   }
 
+  .combo-pill {
+    position: fixed; right: 10px; top: 80px; z-index: 20;
+    background: linear-gradient(180deg, #fff3d6, #ffe1a8);
+    border: 2px solid #f2c94c;
+    box-shadow: 0 3px 10px rgba(180,120,20,.3);
+    border-radius: 999px; padding: 3px 13px;
+    font-family: "Jua", sans-serif; font-size: 17px; color: #9c6208;
+    pointer-events: none; white-space: nowrap;
+    opacity: 0; transform: scale(.8); transform-origin: right center;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .combo-pill.show { opacity: 1; transform: scale(1); }
+  .combo-pill.pop { animation: comboPop .28s ease; }
+  @keyframes comboPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.22) rotate(-2deg); }
+    100% { transform: scale(1); }
+  }
+  @media (max-width: 560px) {
+    .combo-pill { top: 74px; right: 6px; font-size: 14px; padding: 2px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .combo-pill.pop { animation: none; }
+  }
+
   /* ---------- 이동 버튼 ---------- */
   .move-btn {
     position: fixed; z-index: 20;
@@ -176,6 +201,31 @@
   }
   .best-line { font-size: 17px; font-weight: 700; color: #6d5a9e; margin: 10px 0 18px; }
   .reason { font-size: 19px; font-weight: 900; color: #4a4266; margin: 0 0 6px; }
+  .over-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin: 4px 0 6px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,.85); border: 2px solid #e6dcf6;
+    border-radius: 18px; padding: 9px 4px 8px;
+  }
+  .stat-box .stat-lab {
+    display: block; font-size: 13px; font-weight: 900; color: #8a7ca8;
+  }
+  .stat-box b {
+    display: block; font-family: "Jua", sans-serif; font-weight: 400;
+    font-size: 27px; line-height: 1.25; color: #6d5a9e;
+  }
+  .stat-box.combo { border-color: #f2c94c; background: linear-gradient(180deg, #fffaf0, #fff0cf); }
+  .stat-box.combo b { color: #c47b12; }
+  .stat-box.best { border-color: #f0c9da; background: linear-gradient(180deg, #fff7fa, #fdeaf2); }
+  .stat-box.best b { color: #d6456e; }
+  @media (max-width: 560px) {
+    .over-stats { gap: 6px; }
+    .stat-box { padding: 7px 2px 6px; border-radius: 15px; }
+    .stat-box .stat-lab { font-size: 12px; }
+    .stat-box b { font-size: 22px; }
+  }
   @media (max-width: 560px) {
     .panel { padding: 16px 16px 14px; border-radius: 24px; }
     .panel h1 { font-size: 36px; }
@@ -307,6 +357,19 @@
     font-size: 14.5px; padding: 4px 12px;
   }
   .score-card .items span i { color: #d6456e; }
+  .score-card .items span.golden-chip {
+    background: linear-gradient(180deg, #fff6d8, #ffe9a3);
+    border-color: #f2c94c; color: #8a5a08;
+  }
+  .score-card .items span.golden-chip i { color: #c47b12; }
+  .score-note {
+    margin: 8px 2px 0; text-align: center;
+    font-size: 13.5px; font-weight: 800; color: #9c5570; line-height: 1.5;
+    word-break: keep-all;
+  }
+  @media (max-width: 560px) {
+    .score-note { font-size: 11px; margin-top: 3px; }
+  }
   .evo-list {
     margin: 0; padding: 0; list-style: none;
     display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
@@ -363,11 +426,11 @@
     box-shadow: 0 5px 14px rgba(109,90,158,.35);
   }
   @media (max-width: 560px) {
-    .music-picker { gap: 7px; padding: 6px 9px; border-radius: 16px; border-width: 2px; }
+    .music-picker { gap: 7px; padding: 5px 8px; border-radius: 16px; border-width: 2px; }
     .music-picker .music-lab { font-size: 14px; }
     .music-picker .music-lab::before, .music-picker .music-lab::after { content: none; }
     .music-options { gap: 5px; }
-    .music-options button { min-height: 36px; font-size: 14px; padding: 4px; }
+    .music-options button { min-height: 32px; font-size: 14px; padding: 3px; }
   }
   .start-actions { display: flex; gap: 10px; margin-top: 16px; align-items: stretch; }
   .start-actions .big-btn { flex: 2.2; }
@@ -388,28 +451,28 @@
     .start-screen .big-btn { animation: none; }
   }
   @media (max-width: 560px) {
-    .start-content { padding: 6px 12px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .start-content { padding: 2px 12px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
     .start-badge { font-size: 11.5px; padding: 1px 10px; }
     .start-screen .best-line { font-size: 12px; padding: 1px 10px; }
-    .start-title { font-size: 34px; margin: 0; }
-    .start-sub { font-size: 13.5px; margin: 0 0 5px; }
-    .start-card { gap: 6px; }
-    .info-card { padding: 6px 10px 7px; border-radius: 18px; border-width: 2px; }
-    .info-title { font-size: 15.5px; margin-bottom: 4px; gap: 6px; }
+    .start-title { font-size: 29px; margin: 0; }
+    .start-sub { font-size: 12.5px; margin: 0 0 3px; }
+    .start-card { gap: 5px; }
+    .info-card { padding: 5px 9px 6px; border-radius: 18px; border-width: 2px; }
+    .info-title { font-size: 15px; margin-bottom: 3px; gap: 6px; }
     .info-title .num { width: 20px; height: 20px; font-size: 12px; }
     .info-title .title-note { font-size: 10.5px; }
-    .start-how { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .start-how { grid-template-columns: 1fr 1fr; gap: 5px; }
     .start-how li {
       display: flex; align-items: center; gap: 7px;
-      padding: 6px 8px; border-radius: 13px; text-align: left;
+      padding: 5px 7px; border-radius: 13px; text-align: left;
     }
     .start-how .how-icon { font-size: 13px; width: 30px; flex: none; text-align: center; white-space: nowrap; }
     .start-how b { font-size: 13.5px; margin: 0; }
     .start-how small { font-size: 11.5px; line-height: 1.3; }
     .score-card .items { gap: 3px; }
-    .score-card .items span { font-size: 11.5px; padding: 1px 7px; line-height: 1.45; }
-    .evo-list { gap: 4px; }
-    .evo-list li { font-size: 12.5px; gap: 5px; padding: 1px 8px 1px 4px; line-height: 1.4; }
+    .score-card .items span { font-size: 11px; padding: 1px 6px; line-height: 1.45; }
+    .evo-list { gap: 3px; }
+    .evo-list li { font-size: 12.5px; gap: 5px; padding: 1px 8px 1px 4px; line-height: 1.32; }
     .evo-list b { font-size: 11.5px; min-width: 46px; padding: 0 6px; }
     .evo-list li.prince, .evo-list li.queen {
       grid-column: auto; flex-wrap: wrap; justify-content: center;
@@ -417,9 +480,9 @@
       font-size: 13px; padding: 4px 6px; border-radius: 16px; line-height: 1.35;
     }
     .evo-note { font-size: 11.5px; margin-top: 5px; }
-    .start-actions { gap: 8px; margin-top: 8px; }
-    .start-screen .big-btn { min-height: 50px; font-size: 23px; padding: 7px 10px; }
-    .start-actions .share-btn { min-height: 50px; font-size: 14.5px; padding: 6px 8px; }
+    .start-actions { gap: 8px; margin-top: 6px; }
+    .start-screen .big-btn { min-height: 46px; font-size: 21px; padding: 6px 10px; }
+    .start-actions .share-btn { min-height: 46px; font-size: 14.5px; padding: 6px 8px; }
   }
 </style>
 <link rel="manifest" href="https://vivida2026.github.io/silla-sanseongbi/manifest.json" />
@@ -439,6 +502,7 @@
 </div>
 
 <div class="stage-pill" id="stagePill">누더기 소녀 · 다음 진화까지 300점</div>
+<div class="combo-pill" id="comboPill">★ 2콤보</div>
 <div id="toast"></div>
 
 <button class="move-btn" id="btnLeft" type="button" aria-label="왼쪽으로 이동">◀</button>
@@ -509,14 +573,15 @@
         <h2 class="info-title"><span class="num">1</span>이렇게 해요</h2>
         <ul class="start-how">
           <li><span class="how-icon">◀ ▶</span><div><b>움직이기</b><small>끌거나 버튼으로</small></div></li>
-          <li><span class="how-icon">★</span><div><b>보물 받기</b><small>바구니로 받으면 점수</small></div></li>
-          <li class="bomb-tile"><span class="how-icon">!</span><div><b>폭탄 조심</b><small>빨갛게 반짝여요</small></div></li>
-          <li><span class="how-icon">»»</span><div><b>속도 업</b><small>갈수록 빨리 떨어져요</small></div></li>
+          <li><span class="how-icon">★</span><div><b>콤보 쌓기</b><small>연달아 받으면 보너스</small></div></li>
+          <li><span class="how-icon">✦</span><div><b>황금 첨성대</b><small>가끔 반짝이며 150점</small></div></li>
+          <li class="bomb-tile"><span class="how-icon">!</span><div><b>폭탄 조심</b><small>받으면 끝! 빨갛게 반짝</small></div></li>
         </ul>
       </section>
       <section class="info-card score-card">
-        <h2 class="info-title"><span class="num">2</span>보물 점수<span class="title-note">놓쳐도 괜찮아요</span></h2>
+        <h2 class="info-title"><span class="num">2</span>보물 점수<span class="title-note">연달아 받으면 보너스</span></h2>
         <div class="items" id="itemChips"></div>
+        <p class="score-note">놓치면 콤보 초기화 · 500점마다 단계와 속도 업</p>
       </section>
       <section class="info-card evo-card">
         <h2 class="info-title"><span class="num">3</span>진화 단계<span class="title-note">왕자 폭탄 무적 · 여왕 되면 신하</span></h2>
@@ -565,6 +630,11 @@
     <div class="final-lab">내 점수</div>
     <div class="final-score" id="finalScore">0</div>
     <div id="recordBadge"></div>
+    <div class="over-stats">
+      <div class="stat-box"><span class="stat-lab">받은 보물</span><b id="statCaught">0개</b></div>
+      <div class="stat-box combo"><span class="stat-lab">최고 콤보</span><b id="statCombo">0</b></div>
+      <div class="stat-box best"><span class="stat-lab">최고 점수</span><b id="statBest">0점</b></div>
+    </div>
     <p class="best-line" id="overBest"></p>
     <button class="big-btn" id="againBtn" type="button">다시 하기</button>
     <button class="ghost-btn" id="homeBtn" type="button">처음 화면으로</button>
@@ -595,6 +665,8 @@
     for (var i = 0; i < ITEMS.length; i++) { r -= ITEMS[i].w; if (r <= 0) return ITEMS[i]; }
     return ITEMS[0];
   }
+  /* 가끔 떨어지는 황금 첨성대: 받으면 150점 */
+  var GOLDEN = { key: "cheomseong", name: "황금 첨성대", pts: 150, ring: "#f2c94c" };
 
   /* ================= 상태 ================= */
   var canvas = document.getElementById("game");
@@ -603,11 +675,13 @@
 
   var state = "ready";           // ready | playing | paused | exploding | over
   var score = 0, level = 1, elapsed = 0;
+  var combo = 0, maxCombo = 0, caughtCount = 0;
   var best = 0, newRecord = false, overReason = "";
   try { best = parseInt(localStorage.getItem("gyeongju-bi-best-v1"), 10) || 0; } catch (e) { best = 0; }
 
   var items = [], particles = [], popups = [], clouds = [], streaks = [];
-  var spawnTimer = 0, lastWasBomb = false, shake = 0, flashRed = 0, explodeTimer = 0;
+  var spawnTimer = 0, lastWasBomb = false, lastWasGolden = false;
+  var shake = 0, flashRed = 0, explodeTimer = 0;
   var player = { x: 0, targetX: 0, tilt: 0, bob: 0, blink: 0 };
   var companion = { x: 0 };   /* 왕자/신하 위치 (여왕을 따라다님) */
   var keys = { left: false, right: false };
@@ -681,11 +755,17 @@
     o.start(t); o.stop(t + dur + 0.02);
   }
   var PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
-  function sndCatch(pts) {
-    var base = PENTA[Math.floor(Math.random() * PENTA.length)];
+  function sndCatch(pts, comboNow, golden) {
+    var idx = Math.min(PENTA.length - 1, Math.floor(((comboNow || 1) - 1) / 2));
+    var base = PENTA[idx];
     tone(base, 0.16, "sine", 0.16);
     tone(base * 1.5, 0.2, "sine", 0.1, 0.06);
     if (pts >= 70) tone(base * 2, 0.24, "triangle", 0.1, 0.12);
+    if (golden) {
+      [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) {
+        tone(f, 0.26, "triangle", 0.12, 0.05 + i * 0.07);
+      });
+    }
   }
   function sndMiss() { tone(196, 0.28, "triangle", 0.16); tone(147, 0.34, "triangle", 0.14, 0.1); }
   function sndLevel() { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, 0.2, "triangle", 0.13, i * 0.09); }); }
@@ -980,6 +1060,7 @@
   var bestVal = document.getElementById("bestVal");
   var levelVal = document.getElementById("levelVal");
   var stagePill = document.getElementById("stagePill");
+  var comboPill = document.getElementById("comboPill");
   var pauseBtn = document.getElementById("pauseBtn");
   function syncPauseBtn() {
     var paused = state === "paused";
@@ -996,6 +1077,14 @@
     var nextEvo = EVOLUTIONS[evoStage + 1];
     stagePill.textContent = EVOLUTIONS[evoStage].name +
       (nextEvo ? " · 다음 진화까지 " + Math.max(0, nextEvo.at - score) + "점" : " · 최고 단계");
+    var bonusNow = comboBonus(combo);
+    comboPill.textContent = "★ " + combo + "콤보" + (bonusNow > 0 ? " · 보너스 +" + bonusNow : "");
+    comboPill.classList.toggle("show", combo >= 2 && state === "playing");
+  }
+  function popComboPill() {
+    comboPill.classList.remove("pop");
+    void comboPill.offsetWidth;
+    comboPill.classList.add("pop");
   }
   var toastEl = document.getElementById("toast"), toastTimer = null;
   function toast(msg, ms) {
@@ -1006,7 +1095,7 @@
   }
   function checkEvolution() {
     var ns = stageForScore(score);
-    if (ns <= evoStage) return;
+    if (ns <= evoStage) return false;
     evoStage = ns;
     if (ns >= 5 && Math.abs(companion.x - player.x) > 130) companion.x = player.x + 76;
     toast(EVOLUTIONS[ns].msg, ns >= 7 ? 2600 : 1900);
@@ -1016,6 +1105,7 @@
     popup(player.x, basketY() - 58, EVOLUTIONS[ns].name, "#d95d8f", 32);
     sndLevel();
     tone(1318.5, 0.3, "triangle", 0.12, 0.36);
+    return true;
   }
 
   /* ================= 게임 흐름 ================= */
@@ -1027,8 +1117,10 @@
     ensureAudio();
     startMusic(true);
     score = 0; level = 1; elapsed = 0; evoStage = 0;
+    combo = 0; maxCombo = 0; caughtCount = 0;
     items = []; particles = []; popups = [];
-    spawnTimer = 0.35; lastWasBomb = false; shake = 0; flashRed = 0; newRecord = false;
+    spawnTimer = 0.35; lastWasBomb = false; lastWasGolden = false;
+    shake = 0; flashRed = 0; newRecord = false;
     player.x = W / 2; player.targetX = W / 2; companion.x = W / 2 + 76;
     state = "playing";
     startOverlay.classList.add("hidden");
@@ -1042,7 +1134,8 @@
     if (state !== "playing") return;
     state = "paused";
     stopMusic();
-    document.getElementById("pauseScore").textContent = "지금 점수 " + score + "점 · " + level + "단계 · " + EVOLUTIONS[evoStage].name;
+    document.getElementById("pauseScore").textContent = "지금 점수 " + score + "점 · " + level + "단계 · " + EVOLUTIONS[evoStage].name +
+      (combo >= 2 ? " · " + combo + "콤보" : "");
     pauseOverlay.classList.remove("hidden");
     syncPauseBtn();
   }
@@ -1067,7 +1160,10 @@
     document.getElementById("finalScore").textContent = score + "점";
     document.getElementById("recordBadge").innerHTML =
       newRecord && score > 0 ? '<span class="record-badge">★ 최고 기록이에요! ★</span>' : "";
-    document.getElementById("overBest").textContent = "최고 점수 " + best + "점 · 도달한 모습: " + EVOLUTIONS[evoStage].name;
+    document.getElementById("statCaught").textContent = caughtCount + "개";
+    document.getElementById("statCombo").textContent = maxCombo > 0 ? maxCombo + "콤보" : "0";
+    document.getElementById("statBest").textContent = best + "점";
+    document.getElementById("overBest").textContent = "도달한 모습: " + EVOLUTIONS[evoStage].name + " · " + level + "단계까지 갔어요";
     overOverlay.classList.remove("hidden");
     syncPauseBtn();
     updateHUD();
@@ -1078,6 +1174,7 @@
     state = "ready";
     items = []; particles = []; popups = [];
     score = 0; level = 1; evoStage = 0;
+    combo = 0; maxCombo = 0; caughtCount = 0;
     player.x = W / 2; player.targetX = W / 2; companion.x = W / 2 + 76;
     overOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
@@ -1094,6 +1191,7 @@
   /* 시작 화면 보물 칩 */
   document.getElementById("itemChips").innerHTML =
     ITEMS.map(function (i) { return "<span>" + i.name + "<i>" + i.pts + "점</i></span>"; }).join("") +
+    '<span class="golden-chip">✦ 황금 첨성대<i>150점</i></span>' +
     '<span style="border-color:#f3b8b8;color:#d64545">폭탄<i style="color:#d64545">받으면 끝!</i></span>';
 
   document.getElementById("startBtn").addEventListener("click", startGame);
@@ -1247,23 +1345,26 @@
   /* ================= 떨어뜨리기 ================= */
   function difficulty() {
     var t = elapsed;
+    var lv = Math.min(level - 1, 10);   /* 500점마다 오르는 단계만큼 빨라져요 */
     return {
-      spawnEvery: Math.max(0.38, 0.95 - t * 0.0075),          // 점점 자주
-      speed: Math.min(560, 175 + t * 4.6),                    // 점점 빨리
-      bombChance: Math.min(0.2, 0.07 + t * 0.0016)            // 폭탄도 점점
+      spawnEvery: Math.max(0.36, 0.95 - t * 0.005 - lv * 0.035),
+      speed: Math.min(600, 175 + t * 3.4 + lv * 26),
+      bombChance: Math.min(0.22, 0.07 + t * 0.0012 + lv * 0.008)
     };
   }
   function spawn(decorative) {
     var d = difficulty();
     var isBomb = !decorative && !lastWasBomb && elapsed > 6 && Math.random() < d.bombChance;
     lastWasBomb = isBomb;
-    var def = isBomb ? null : pickItem();
+    var isGolden = !decorative && !isBomb && !lastWasGolden && elapsed > 12 && Math.random() < 0.045;
+    lastWasGolden = isGolden;
+    var def = isBomb ? null : isGolden ? GOLDEN : pickItem();
     var margin = 52;
     items.push({
-      bomb: isBomb, def: def,
+      bomb: isBomb, golden: isGolden, def: def,
       x: margin + Math.random() * Math.max(60, W - margin * 2),
       y: -70,
-      vy: (decorative ? 95 : d.speed) * (0.85 + Math.random() * 0.35),
+      vy: (decorative ? 95 : d.speed) * (0.85 + Math.random() * 0.35) * (isGolden ? 1.08 : 1),
       sway: Math.random() * Math.PI * 2,
       swayAmp: 6 + Math.random() * 14,
       rot: (Math.random() - 0.5) * 0.22,
@@ -1283,6 +1384,43 @@
   }
   function popup(x, y, text, color, size) {
     popups.push({ x: x, y: y, text: text, color: color, size: size || 26, age: 0 });
+  }
+
+  /* 콤보 보너스: 3콤보부터 +5점씩, 최대 +50점 */
+  function comboBonus(c) { return c >= 3 ? Math.min(50, (c - 2) * 5) : 0; }
+  function catchTreasure(it, ix, by, helperName) {
+    combo++;
+    if (combo > maxCombo) maxCombo = combo;
+    caughtCount++;
+    var bonus = comboBonus(combo);
+    var total = it.def.pts + bonus;
+    score += total;
+    if (it.golden) {
+      burst(ix, by - 16, ["#f2c94c", "#ffd93d", "#fff3a3", "#ffffff"], 42, 300);
+      popup(ix, by - 92, "황금 첨성대!", "#c47b12", 30);
+    }
+    burst(ix, by - 8,
+      it.golden ? ["#f2c94c", "#ffd93d", "#ffffff"]
+                : [it.def.ring, "#ffd93d", helperName ? "#7ec3e8" : "#ff9ecb", "#ffffff"],
+      it.golden ? 30 : 16, it.golden ? 260 : 180);
+    popup(ix, by - 56, "+" + total + (helperName ? " " + helperName + "!" : ""),
+      it.golden ? "#c47b12" : helperName ? "#3a6ea8" : it.def.pts >= 70 ? "#d95d8f" : "#6d5a9e",
+      it.golden || it.def.pts >= 70 ? 32 : 26);
+    if (bonus > 0) popup(ix, by - 26, combo + "콤보 보너스 +" + bonus, "#e08a2e", 20);
+    else if (combo === 2) popup(ix, by - 26, "2콤보!", "#e08a2e", 20);
+    sndCatch(it.def.pts, combo, it.golden);
+    if (combo % 5 === 0) toast(combo + "콤보! 대단해요");
+    /* 500점마다 단계 업 */
+    var newLevel = 1 + Math.floor(score / 500);
+    var leveled = newLevel > level;
+    if (leveled) level = newLevel;
+    var evolved = checkEvolution();
+    if (leveled) {
+      if (evolved) popup(player.x, basketY() - 134, level + "단계! 더 빨라져요", "#6d5a9e", 26);
+      else { toast(level + "단계! 더 빨라져요"); sndLevel(); }
+    }
+    updateHUD();
+    if (combo >= 2) popComboPill();
   }
 
   /* ================= 업데이트 ================= */
@@ -1354,13 +1492,6 @@
     if (state !== "playing") return;
 
     elapsed += dt;
-    var newLevel = 1 + Math.floor(elapsed / 18);
-    if (newLevel !== level) {
-      level = newLevel;
-      toast(level + "단계! 더 빨라져요");
-      sndLevel();
-      updateHUD();
-    }
 
     var d = difficulty();
     spawnTimer -= dt;
@@ -1377,6 +1508,15 @@
       it.y += it.vy * dt;
       it.sway += dt * 2.1;
       var ix = it.x + Math.sin(it.sway) * it.swayAmp;
+      if (it.golden && Math.random() < dt * 20) {
+        particles.push({
+          x: ix + (Math.random() - 0.5) * 34, y: it.y + (Math.random() - 0.5) * 30,
+          vx: (Math.random() - 0.5) * 40, vy: -30 - Math.random() * 50,
+          life: 0.5 + Math.random() * 0.4, age: 0,
+          r: 2 + Math.random() * 3,
+          color: ["#f2c94c", "#ffd93d", "#fff3a3"][Math.floor(Math.random() * 3)]
+        });
+      }
 
       /* 받기 (여왕 바구니) */
       var inBasketY = it.y + r * 0.55 >= by && it.y - r * 0.4 <= by + 30;
@@ -1389,12 +1529,7 @@
           items = [];
           return;
         }
-        score += it.def.pts;
-        burst(ix, by - 8, [it.def.ring, "#ffd93d", "#ff9ecb", "#ffffff"], 16, 180);
-        popup(ix, by - 52, "+" + it.def.pts, it.def.pts >= 70 ? "#d95d8f" : "#6d5a9e", it.def.pts >= 70 ? 32 : 26);
-        sndCatch(it.def.pts);
-        checkEvolution();
-        updateHUD();
+        catchTreasure(it, ix, by, null);
         continue;
       }
       /* 왕자·신하 바구니 받기 (4000점부터): 폭탄은 무적이라 그냥 사라짐 */
@@ -1406,12 +1541,7 @@
           tone(220, 0.16, "triangle", 0.1);
           continue;
         }
-        score += it.def.pts;
-        burst(ix, by - 8, [it.def.ring, "#ffd93d", "#7ec3e8", "#ffffff"], 16, 180);
-        popup(ix, by - 52, "+" + it.def.pts + " " + helperName + "!", "#3a6ea8", it.def.pts >= 70 ? 30 : 25);
-        sndCatch(it.def.pts);
-        checkEvolution();
-        updateHUD();
+        catchTreasure(it, ix, by, helperName);
         continue;
       }
       /* 놓치기 */
@@ -1419,6 +1549,9 @@
         if (!it.bomb) {
           burst(ix, groundY, ["#c8b8e8", "#a8d8a8", "#ffffff"], 12, 130);
           popup(ix, groundY - 56, "놓쳤어요", "#8a7ca8", 24);
+          if (combo >= 3) popup(ix, groundY - 86, combo + "콤보 초기화", "#d6456e", 21);
+          combo = 0;
+          updateHUD();
           sndMiss();
         } else {
           burst(ix, groundY, ["#95a5a6", "#dfe6e9"], 10, 110);
@@ -1546,28 +1679,41 @@
 
   /* ================= 보물 그림 ================= */
   /* 실제 모양으로 그리는 보물 (동그란 배경 없음) */
-  function drawIcon(key) {
+  function drawIcon(key, golden) {
     ctx.save();
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     if (key === "cheomseong") {
-      /* 첨성대: 병 모양 돌탑 + 위쪽 정(井)자 틀 + 네모 창 */
-      rr(-21, 21, 42, 6, 2, "#a98f66");
+      /* 첨성대: 병 모양 돌탑 + 위쪽 정(井)자 틀 + 네모 창 (황금은 금빛으로) */
+      var cBase = golden ? "#c98f2e" : "#a98f66";
+      var cBody = golden ? "#ffd93d" : "#dcc49c";
+      var cLine = golden ? "#d9a441" : "#b89b6d";
+      var cWin = golden ? "#fff8dc" : "#4a3a28";
+      var cFrame = golden ? "#f2c94c" : "#c4a878";
+      rr(-21, 21, 42, 6, 2, cBase);
       ctx.beginPath();
       ctx.moveTo(-17, 22); ctx.quadraticCurveTo(-15, 2, -11, -15);
       ctx.lineTo(11, -15); ctx.quadraticCurveTo(15, 2, 17, 22);
-      ctx.closePath(); ctx.fillStyle = "#dcc49c"; ctx.fill();
-      ctx.strokeStyle = "#a98f66"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.closePath(); ctx.fillStyle = cBody; ctx.fill();
+      ctx.strokeStyle = cBase; ctx.lineWidth = 2; ctx.stroke();
+      if (golden) {
+        ctx.beginPath();
+        ctx.moveTo(-12, 20); ctx.quadraticCurveTo(-11, 0, -7, -13);
+        ctx.lineTo(-2, -13); ctx.quadraticCurveTo(-5, 2, -5, 20);
+        ctx.closePath(); ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fill();
+      }
       [-9, -3, 3, 9, 15].forEach(function (y) {
         var hw = 12.5 + (y + 15) * 0.14;
-        line(-hw, y, hw, y, "#b89b6d", 1.8);
+        line(-hw, y, hw, y, cLine, 1.8);
       });
-      [-7, 0, 7].forEach(function (x) { line(x * 0.8, -13, x, 20, "rgba(169,143,102,.55)", 1.6); });
-      rr(-5.5, -8, 11, 12, 1.5, "#4a3a28");
-      rr(-5.5, -8, 11, 3, 1.5, "#6b563c");
+      [-7, 0, 7].forEach(function (x) {
+        line(x * 0.8, -13, x, 20, golden ? "rgba(201,143,46,.6)" : "rgba(169,143,102,.55)", 1.6);
+      });
+      rr(-5.5, -8, 11, 12, 1.5, cWin);
+      rr(-5.5, -8, 11, 3, 1.5, golden ? "#ffe9a3" : "#6b563c");
       /* 정자석 틀 */
-      rr(-14, -22, 28, 6, 2, "#c4a878");
-      rr(-14, -29, 6, 8, 2, "#c4a878"); rr(8, -29, 6, 8, 2, "#c4a878");
-      rr(-14, -31, 28, 5, 2, "#b89b6d");
+      rr(-14, -22, 28, 6, 2, cFrame);
+      rr(-14, -29, 6, 8, 2, cFrame); rr(8, -29, 6, 8, 2, cFrame);
+      rr(-14, -31, 28, 5, 2, golden ? "#e0aa3e" : "#b89b6d");
     } else if (key === "bread") {
       /* 황남빵: 납작하고 둥근 빵, 위에 눌린 무늬 */
       ell(0, 8, 27, 17, "#b5762f");
@@ -1782,15 +1928,34 @@
     var x = it.x + Math.sin(it.sway) * it.swayAmp;
     var y = it.y;
     if (it.bomb) { drawBomb(x, y, r); return; }
+    if (it.golden) {
+      /* 황금 후광 + 빙글빙글 반짝이 */
+      var pulseG = 0.5 + 0.5 * Math.sin(timeNow * 7);
+      var glowG = ctx.createRadialGradient(x, y, 4, x, y, r * (1.9 + pulseG * 0.5));
+      glowG.addColorStop(0, "rgba(255,217,61," + (0.5 + pulseG * 0.3) + ")");
+      glowG.addColorStop(1, "rgba(255,217,61,0)");
+      ctx.fillStyle = glowG;
+      ctx.beginPath(); ctx.arc(x, y, r * (1.9 + pulseG * 0.5), 0, Math.PI * 2); ctx.fill();
+      for (var gi = 0; gi < 4; gi++) {
+        var ga = timeNow * 3.4 + gi * Math.PI / 2;
+        drawSparkle(x + Math.cos(ga) * r * 1.45, y + Math.sin(ga) * r * 1.25,
+          5 + pulseG * 4, 0.55 + pulseG * 0.45);
+      }
+    }
     ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(it.sway * 0.7) * 0.06 + it.rot * 0.35);
-    var s = r * 0.0432;   /* 그림 크기를 itemR()에 맞춰 함께 줄여요 (이름표 글자는 그대로) */
+    var s = r * 0.0432 * (it.golden ? 1.22 : 1);   /* 황금은 조금 크게 */
     ctx.scale(s, s);
-    ctx.shadowColor = "rgba(255,255,255,.95)"; ctx.shadowBlur = 7;
-    drawIcon(it.def.key);
+    ctx.shadowColor = it.golden ? "rgba(255,217,61,.95)" : "rgba(255,255,255,.95)";
+    ctx.shadowBlur = it.golden ? 14 : 7;
+    drawIcon(it.def.key, it.golden);
     ctx.shadowBlur = 0;
-    drawIcon(it.def.key);
+    drawIcon(it.def.key, it.golden);
     ctx.restore();
-    drawLabel(x, y + r + 18, it.def.name, "rgba(255,255,255,.94)", "#5b4a8a");
+    if (it.golden) {
+      drawLabel(clamp(x, 74, W - 74), y + r + 22, "✦ 황금 첨성대 150점", "#f2c94c", "#6b4a05");
+    } else {
+      drawLabel(clamp(x, 62, W - 62), y + r + 18, it.def.name, "rgba(255,255,255,.94)", "#5b4a8a");
+    }
   }
 
   /* ================= 캐릭터 ================= */
