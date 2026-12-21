@@ -621,9 +621,13 @@
   var timeNow = 0;
 
   function feetY() { return H - safeBottom - 84; }
+  /* 공주·왕자 크기를 작아진 보물 그림에 맞춰 줄여요 (그리기·바구니·판정 모두 같은 비율) */
+  var CHAR_SCALE = 0.78;
   /* 바구니는 머리 위로 들어 올려요 (금관을 쓰면 금관 위까지 더 높이) */
-  function basketY() { return feetY() - (evoStage >= 3 ? 232 : 196); }
-  function basketW() { return Math.max(104, Math.min(132, W * 0.3)); }
+  function basketLift() { return evoStage >= 3 ? 232 : 196; }
+  function basketY() { return feetY() - basketLift() * CHAR_SCALE; }
+  function basketRawW() { return Math.max(104, Math.min(132, W * 0.3)); }
+  function basketW() { return basketRawW() * CHAR_SCALE; }
   function itemR() { return W < 480 ? 16 : 18; }       // 떨어지는 보물·폭탄 크기 (예전보다 작게)
 
   /* ================= 캐릭터 진화 ================= */
@@ -653,8 +657,8 @@
     var v = getComputedStyle(document.documentElement).getPropertyValue("--bottom-padding");
     safeBottom = parseFloat(v) || 0;
     if (!player.x) { player.x = W / 2; player.targetX = W / 2; }
-    player.x = clamp(player.x, 64, W - 64);
-    player.targetX = clamp(player.targetX, 64, W - 64);
+    player.x = clamp(player.x, 50, W - 50);
+    player.targetX = clamp(player.targetX, 50, W - 50);
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   window.addEventListener("resize", resize);
@@ -1004,7 +1008,7 @@
     var ns = stageForScore(score);
     if (ns <= evoStage) return;
     evoStage = ns;
-    if (ns >= 5 && Math.abs(companion.x - player.x) > 160) companion.x = player.x + 96;
+    if (ns >= 5 && Math.abs(companion.x - player.x) > 130) companion.x = player.x + 76;
     toast(EVOLUTIONS[ns].msg, ns >= 7 ? 2600 : 1900);
     burst(player.x, basketY() - 80, ["#f2c94c", "#ffd93d", "#ff9ecb", "#ffffff", "#b39ddb"], ns >= 7 ? 90 : 46, ns >= 7 ? 380 : 280);
     if (ns === 6) popup(companion.x, basketY() - 96, "왕자도 바구니로 도와줘요!", "#3a6ea8", 27);
@@ -1025,7 +1029,7 @@
     score = 0; level = 1; elapsed = 0; evoStage = 0;
     items = []; particles = []; popups = [];
     spawnTimer = 0.35; lastWasBomb = false; shake = 0; flashRed = 0; newRecord = false;
-    player.x = W / 2; player.targetX = W / 2; companion.x = W / 2 + 96;
+    player.x = W / 2; player.targetX = W / 2; companion.x = W / 2 + 76;
     state = "playing";
     startOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
@@ -1074,7 +1078,7 @@
     state = "ready";
     items = []; particles = []; popups = [];
     score = 0; level = 1; evoStage = 0;
-    player.x = W / 2; player.targetX = W / 2; companion.x = W / 2 + 96;
+    player.x = W / 2; player.targetX = W / 2; companion.x = W / 2 + 76;
     overOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     startOverlay.classList.remove("hidden");
@@ -1198,12 +1202,12 @@
     ensureAudio();
     if (state !== "playing") return;
     dragging = true;
-    player.targetX = clamp(pointerX(e), 64, W - 64);
+    player.targetX = clamp(pointerX(e), 50, W - 50);
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", function (e) {
     if (!dragging || state !== "playing") return;
-    player.targetX = clamp(pointerX(e), 64, W - 64);
+    player.targetX = clamp(pointerX(e), 50, W - 50);
   });
   function endDrag() { dragging = false; }
   canvas.addEventListener("pointerup", endDrag);
@@ -1318,7 +1322,7 @@
       if (keys.left || keys.right) {
         if (keys.left) player.x -= moveSpeed * dt;
         if (keys.right) player.x += moveSpeed * dt;
-        player.x = clamp(player.x, 64, W - 64);
+        player.x = clamp(player.x, 50, W - 50);
         player.targetX = player.x;
       } else if (state === "playing") {
         player.x += (player.targetX - player.x) * Math.min(1, dt * 16);
@@ -1333,8 +1337,8 @@
 
     /* 왕자/신하: 여왕 옆을 따라다님 (오른쪽이 좁으면 왼쪽으로) */
     if (evoStage >= 5) {
-      var side = player.x < W * 0.62 ? 96 : -96;
-      var compTarget = clamp(player.x + side, 52, W - 52);
+      var side = player.x < W * 0.62 ? 76 : -76;
+      var compTarget = clamp(player.x + side, 42, W - 42);
       companion.x += (compTarget - companion.x) * Math.min(1, dt * 5.5);
     }
 
@@ -1375,7 +1379,7 @@
       var ix = it.x + Math.sin(it.sway) * it.swayAmp;
 
       /* 받기 (여왕 바구니) */
-      var inBasketY = it.y + r * 0.55 >= by && it.y - r * 0.4 <= by + 42;
+      var inBasketY = it.y + r * 0.55 >= by && it.y - r * 0.4 <= by + 30;
       if (inBasketY && Math.abs(ix - player.x) <= bw / 2 + r * 0.45) {
         if (it.bomb) {
           state = "exploding"; explodeTimer = 1.0; shake = 15; flashRed = 0.85;
@@ -1394,7 +1398,7 @@
         continue;
       }
       /* 왕자·신하 바구니 받기 (4000점부터): 폭탄은 무적이라 그냥 사라짐 */
-      if (evoStage >= 6 && inBasketY && Math.abs(ix - companion.x) <= 44 + r * 0.4) {
+      if (evoStage >= 6 && inBasketY && Math.abs(ix - companion.x) <= 44 * CHAR_SCALE + r * 0.4) {
         var helperName = evoStage >= 7 ? "신하" : "왕자";
         if (it.bomb) {
           burst(ix, by - 10, ["#95a5a6", "#dfe6e9", "#f2c94c"], 18, 150);
@@ -1978,8 +1982,8 @@
   }
   function drawPlayer() {
     var fy = feetY() + player.bob * 0.4;
-    var by = basketY() + player.bob * 0.4;
-    var bw = basketW();
+    var by = fy - basketLift();
+    var bw = basketRawW();
     var st = evoStage;
     var TOP = ["#b3a284", "#fff6e8", "#ffd93d", "#ffd93d", "#fff0f6", "#fff0f6", "#fff0f6", "#23232e"][st];
     var SKIRT = ["#8d7c66", "#f4a9c6", "#e75480", "#cf4f9e", "#e86aa8", "#e86aa8", "#e86aa8", "#1c1c26"][st];
@@ -1987,14 +1991,16 @@
     var SHOE = ["#7a6a58", "#f28bb4", "#d6456e", "#c93a5e", "#d6456e", "#d6456e", "#d6456e", "#14141c"][st];
     var hy = fy - 132;
     ctx.save();
-    ctx.translate(player.x, 0);
+    ctx.translate(player.x, feetY());
+    ctx.scale(CHAR_SCALE, CHAR_SCALE);
     ctx.rotate(player.tilt);
+    ctx.translate(0, -feetY());
 
     /* 그림자 */
     ell(0, feetY() + 14, 46, 8, "rgba(60,90,60,.25)");
 
     /* 왕자 (2000점) → 멋진 왕자 (4000점) → 신하 (6000점) */
-    if (st >= 5) drawPrince(companion.x - player.x, fy, st >= 7 ? "retainer" : st >= 6 ? "fancy" : "prince");
+    if (st >= 5) drawPrince((companion.x - player.x) / CHAR_SCALE, fy, st >= 7 ? "retainer" : st >= 6 ? "fancy" : "prince");
 
     /* 여왕 검은 망토 (6000점부터) */
     if (st >= 7) {
