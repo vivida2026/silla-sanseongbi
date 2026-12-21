@@ -236,38 +236,84 @@
     font-weight: 700; color: #fff3e0;
     text-shadow: 0 2px 10px rgba(60,25,80,.65);
   }
-  .start-card {
-    background: rgba(255,252,248,.94);
-    border: 3px solid rgba(255,233,163,.9); border-radius: 26px;
-    box-shadow: 0 18px 44px rgba(36,20,70,.45);
-    padding: 18px 20px 16px; text-align: left;
+  .start-head {
+    display: flex; justify-content: center; align-items: center;
+    gap: 8px; flex-wrap: wrap;
   }
-  .start-how { margin: 0; padding: 0; list-style: none; }
+  .start-screen .best-line {
+    margin: 0; font-size: 13.5px; font-weight: 900; color: #ffe9a3;
+    background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,233,163,.65);
+    border-radius: 999px; padding: 3px 13px;
+  }
+  .start-screen .best-line:empty { display: none; }
+  .start-card { display: grid; gap: 10px; text-align: left; }
+  .info-card {
+    border: 2.5px solid #e6dcf6; border-radius: 22px;
+    padding: 13px 16px 14px;
+    box-shadow: 0 10px 26px rgba(36,20,70,.28);
+  }
+  .how-card { background: linear-gradient(180deg, #fffaf0, #fff3dc); border-color: #f0d9ae; }
+  .score-card { background: linear-gradient(180deg, #fff7fa, #fdeaf2); border-color: #f0c9da; }
+  .evo-card { background: linear-gradient(180deg, #fbfaff, #efe8fd); border-color: #d9cdf2; }
+  .info-title {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 9px; font-family: "Jua", sans-serif; font-weight: 400;
+    font-size: 21px; color: #8a5a14;
+  }
+  .info-title .num {
+    width: 26px; height: 26px; border-radius: 50%; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #f7c873, #e8a13c); color: #5c3d05;
+    font-size: 15px; box-shadow: 0 3px 8px rgba(232,161,60,.45);
+  }
+  .score-card .info-title { color: #9c3358; }
+  .score-card .info-title .num {
+    background: linear-gradient(180deg, #ff9ecb, #e85d8f); color: #fff;
+    box-shadow: 0 3px 8px rgba(232,93,143,.45);
+  }
+  .evo-card .info-title { color: #5b4a8a; }
+  .evo-card .info-title .num {
+    background: linear-gradient(180deg, #a58fd6, #6d5a9e); color: #fff;
+    box-shadow: 0 3px 8px rgba(109,90,158,.45);
+  }
+  .info-title .title-note {
+    margin-left: auto; font-family: "Noto Sans KR", sans-serif;
+    font-size: 13px; font-weight: 900; color: #7a6a9e; white-space: nowrap;
+  }
+  .start-how {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
   .start-how li {
-    position: relative; padding-left: 22px; margin: 0 0 7px;
-    font-size: 16px; font-weight: 700; line-height: 1.55; color: #4a4266;
+    background: rgba(255,255,255,.85); border: 2px solid #f0ddba;
+    border-radius: 16px; padding: 9px 7px; text-align: center; color: #3f375e;
   }
-  .start-how li::before {
-    content: ""; position: absolute; left: 2px; top: 9px;
-    width: 10px; height: 10px; border-radius: 50%;
-    background: #f2a65a; box-shadow: 0 0 0 3px #fdeeda;
+  .start-how .how-icon {
+    display: block; font-family: "Jua", sans-serif;
+    font-size: 19px; line-height: 1.15; color: #e08a2e;
   }
-  .start-how li.bomb-line::before { background: #d64545; box-shadow: 0 0 0 3px #fbe3e3; }
-  .start-how .bomb { color: #d64545; }
-  .evo-title {
-    margin: 16px 0 10px; text-align: center;
-    font-family: "Jua", sans-serif; font-size: 21px; color: #5b4a8a;
+  .start-how b { display: block; font-size: 15.5px; font-weight: 900; margin: 2px 0 1px; }
+  .start-how small {
+    display: block; font-size: 12.5px; font-weight: 700;
+    line-height: 1.4; color: #665a86; word-break: keep-all;
   }
-  .evo-title::before, .evo-title::after { content: " ✦ "; color: #e8a13c; font-size: 15px; vertical-align: 2px; }
+  .start-how li.bomb-tile { background: #fff5f5; border-color: #f3b8b8; }
+  .start-how li.bomb-tile .how-icon, .start-how li.bomb-tile b { color: #d64545; }
+  .score-card .items { margin: 0; }
+  .score-card .items span {
+    background: #fff; border-color: #eec9d9; color: #5b3550;
+    font-size: 14.5px; padding: 4px 12px;
+  }
+  .score-card .items span i { color: #d6456e; }
   .evo-list {
     margin: 0; padding: 0; list-style: none;
     display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
   }
   .evo-list li {
     display: flex; align-items: center; gap: 8px;
-    background: #f4eefc; border: 2px solid #e6dcf6; border-radius: 999px;
+    background: #fff; border: 2px solid #d9cdf2; border-radius: 999px;
     padding: 5px 12px 5px 6px;
-    font-size: 15px; font-weight: 900; color: #5b4a8a; white-space: nowrap;
+    font-size: 15.5px; font-weight: 900; color: #46356e; white-space: nowrap;
   }
   .evo-list b {
     font-family: "Jua", sans-serif; font-weight: 400; font-size: 14px;
@@ -285,12 +331,47 @@
     border-color: #f2c94c; color: #ffe9a3; font-size: 16.5px; padding: 7px 14px 7px 8px;
   }
   .evo-note {
-    margin: 10px 2px 0; text-align: center;
-    font-size: 14.5px; font-weight: 700; color: #8a7ca8; line-height: 1.5;
+    margin: 9px 2px 0; text-align: center;
+    font-size: 13.5px; font-weight: 800; color: #6d5f92; line-height: 1.45;
   }
-  .start-card .items { margin: 14px 0 2px; }
+  .music-picker {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,252,248,.96);
+    border: 2.5px solid rgba(255,233,163,.95); border-radius: 20px;
+    padding: 10px 14px; box-shadow: 0 10px 26px rgba(36,20,70,.28);
+  }
+  .music-picker .music-lab { white-space: nowrap; }
+  .music-picker .music-lab {
+    font-family: "Jua", sans-serif; font-size: 19px; color: #5b4a8a;
+  }
+  .music-picker .music-lab::before, .music-picker .music-lab::after {
+    content: " ♪ "; color: #e8a13c; font-size: 15px; vertical-align: 1px;
+  }
+  .music-options { display: flex; gap: 7px; justify-content: center; flex: 1; }
+  .music-options button {
+    flex: 1; max-width: 140px; min-height: 46px;
+    border: 2px solid #d9cdf2; border-radius: 999px; cursor: pointer;
+    background: #fff; color: #6d5a9e;
+    font-family: inherit; font-size: 16.5px; font-weight: 900; padding: 8px 6px;
+  }
+  .music-options button:active { transform: scale(.96); }
+  .music-options button.selected {
+    background: linear-gradient(180deg, #8a74c2, #6d5a9e);
+    border-color: #6d5a9e; color: #fff;
+    box-shadow: 0 5px 14px rgba(109,90,158,.35);
+  }
+  @media (max-width: 560px) {
+    .music-picker { gap: 7px; padding: 6px 9px; border-radius: 16px; border-width: 2px; }
+    .music-picker .music-lab { font-size: 14px; }
+    .music-picker .music-lab::before, .music-picker .music-lab::after { content: none; }
+    .music-options { gap: 5px; }
+    .music-options button { min-height: 36px; font-size: 14px; padding: 4px; }
+  }
+  .start-actions { display: flex; gap: 10px; margin-top: 16px; align-items: stretch; }
+  .start-actions .big-btn { flex: 2.2; }
+  .start-actions .share-btn { flex: 1; margin-top: 0; font-size: 18px; }
   .start-screen .big-btn {
-    margin-top: 22px; min-height: 74px; font-size: 34px; letter-spacing: .03em;
+    min-height: 74px; font-size: 34px; letter-spacing: .03em;
     background: linear-gradient(180deg, #ff9e64, #e85d75 55%, #d6456e);
     border: 3px solid rgba(255,255,255,.85);
     box-shadow: 0 9px 0 #9c2b4e, 0 18px 34px rgba(60,20,70,.5);
@@ -304,25 +385,39 @@
   @media (prefers-reduced-motion: reduce) {
     .start-screen .big-btn { animation: none; }
   }
-  .start-screen .best-line { color: #fff3e0; text-shadow: 0 2px 8px rgba(60,25,80,.7); }
   @media (max-width: 560px) {
-    .start-content { padding: 6px 14px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-    .start-badge { font-size: 12px; padding: 2px 12px; }
-    .start-title { font-size: 41px; margin: 2px 0 0; }
-    .start-sub { font-size: 14.5px; margin: 1px 0 6px; }
-    .start-card { padding: 8px 13px 7px; border-radius: 22px; }
-    .start-how li { font-size: 13px; line-height: 1.35; margin-bottom: 2px; }
-    .evo-title { font-size: 16px; margin: 5px 0 4px; }
-    .evo-list { gap: 3px; }
-    .evo-list li { font-size: 13px; gap: 6px; padding: 1px 9px 1px 5px; }
-    .evo-list b { font-size: 12px; min-width: 48px; padding: 0 7px; }
-    .evo-list li.prince, .evo-list li.queen { font-size: 14.5px; padding: 3px 12px 3px 7px; }
-    .evo-note { font-size: 12px; margin-top: 4px; line-height: 1.4; }
-    .start-card .items { margin-top: 5px; gap: 3px; }
-    .start-card .items span { font-size: 11.5px; padding: 1px 7px; }
-    .start-screen .big-btn { min-height: 52px; font-size: 25px; margin-top: 8px; }
-    .start-screen .best-line { margin-top: 8px !important; font-size: 15px; }
-    .start-screen .share-btn { min-height: 42px; font-size: 15px; margin-top: 8px; padding: 7px 16px; }
+    .start-content { padding: 6px 12px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .start-badge { font-size: 11.5px; padding: 1px 10px; }
+    .start-screen .best-line { font-size: 12px; padding: 1px 10px; }
+    .start-title { font-size: 34px; margin: 0; }
+    .start-sub { font-size: 13.5px; margin: 0 0 5px; }
+    .start-card { gap: 6px; }
+    .info-card { padding: 6px 10px 7px; border-radius: 18px; border-width: 2px; }
+    .info-title { font-size: 15.5px; margin-bottom: 4px; gap: 6px; }
+    .info-title .num { width: 20px; height: 20px; font-size: 12px; }
+    .info-title .title-note { font-size: 10.5px; }
+    .start-how { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .start-how li {
+      display: flex; align-items: center; gap: 7px;
+      padding: 6px 8px; border-radius: 13px; text-align: left;
+    }
+    .start-how .how-icon { font-size: 13px; width: 30px; flex: none; text-align: center; white-space: nowrap; }
+    .start-how b { font-size: 13.5px; margin: 0; }
+    .start-how small { font-size: 11.5px; line-height: 1.3; }
+    .score-card .items { gap: 3px; }
+    .score-card .items span { font-size: 11.5px; padding: 1px 7px; line-height: 1.45; }
+    .evo-list { gap: 4px; }
+    .evo-list li { font-size: 12.5px; gap: 5px; padding: 1px 8px 1px 4px; line-height: 1.4; }
+    .evo-list b { font-size: 11.5px; min-width: 46px; padding: 0 6px; }
+    .evo-list li.prince, .evo-list li.queen {
+      grid-column: auto; flex-wrap: wrap; justify-content: center;
+      white-space: normal; text-align: center;
+      font-size: 13px; padding: 4px 6px; border-radius: 16px; line-height: 1.35;
+    }
+    .evo-note { font-size: 11.5px; margin-top: 5px; }
+    .start-actions { gap: 8px; margin-top: 8px; }
+    .start-screen .big-btn { min-height: 50px; font-size: 23px; padding: 7px 10px; }
+    .start-actions .share-btn { min-height: 50px; font-size: 14.5px; padding: 6px 8px; }
   }
 </style>
 <link rel="manifest" href="https://vivida2026.github.io/silla-sanseongbi/manifest.json" />
@@ -337,7 +432,7 @@
   <div class="chip"><b id="levelVal">1</b><span class="lab" style="margin:0 0 0 3px">단계</span></div>
   <div class="spacer"></div>
   <button class="icon-btn" id="soundBtn" type="button" aria-label="효과음 켜기 끄기" title="효과음">효과</button>
-  <button class="icon-btn" id="musicBtn" type="button" aria-label="배경 음악 켜기 끄기" title="아리랑 배경 음악">음악</button>
+  <button class="icon-btn" id="musicBtn" type="button" aria-label="배경 음악 바꾸기" title="배경 음악 바꾸기">아리랑</button>
   <button class="icon-btn" id="pauseBtn" type="button" aria-label="일시정지">❚❚</button>
 </div>
 
@@ -401,33 +496,52 @@
     </g>
   </svg>
   <div class="start-content">
-    <span class="start-badge">경주 보물 받기 게임</span>
+    <div class="start-head">
+      <span class="start-badge">경주 보물 받기 게임</span>
+      <p class="best-line" id="startBest"></p>
+    </div>
     <h1 class="start-title">신라 보물비</h1>
     <p class="start-sub">노을 진 하늘에서 경주 보물이 비처럼 내려와요</p>
     <div class="start-card">
-      <ul class="start-how">
-        <li>손가락으로 끌거나 ◀ ▶ 버튼으로 움직여요.</li>
-        <li>경주 보물을 머리 위 바구니로 받으면 점수! 놓쳐도 괜찮아요.</li>
-        <li class="bomb-line"><span class="bomb">폭탄을 받으면 바로 끝!</span> 갈수록 더 빨리 떨어져요.</li>
-        <li>게임이 시작되면 밝은 아리랑 선율이 흘러요. 위쪽 ‘음악’ 버튼으로 켜고 끌 수 있어요.</li>
-      </ul>
-      <div class="evo-title">점수가 오르면 진화해요</div>
-      <ol class="evo-list">
-        <li><b>시작</b>누더기 소녀</li>
-        <li><b>300점</b>신라공주</li>
-        <li><b>600점</b>화려한 공주</li>
-        <li><b>1200점</b>금관 공주</li>
-        <li><b>1500점</b>눈부신 공주</li>
-        <li><b>2000점</b>왕자와 함께</li>
-        <li class="prince"><b>4000점</b>멋진 왕자도 바구니로 도와줘요</li>
-        <li class="queen"><b>6000점</b>검은 갑옷 여왕</li>
-      </ol>
-      <p class="evo-note">4000점부터 왕자도 바구니로 도와줘요(폭탄 무적). 여왕이 되면 신하가 돼요.</p>
-      <div class="items" id="itemChips"></div>
+      <section class="info-card how-card">
+        <h2 class="info-title"><span class="num">1</span>이렇게 해요</h2>
+        <ul class="start-how">
+          <li><span class="how-icon">◀ ▶</span><div><b>움직이기</b><small>끌거나 버튼으로</small></div></li>
+          <li><span class="how-icon">★</span><div><b>보물 받기</b><small>바구니로 받으면 점수</small></div></li>
+          <li class="bomb-tile"><span class="how-icon">!</span><div><b>폭탄 조심</b><small>받으면 바로 끝나요</small></div></li>
+          <li><span class="how-icon">»»</span><div><b>속도 업</b><small>갈수록 빨리 떨어져요</small></div></li>
+        </ul>
+      </section>
+      <section class="info-card score-card">
+        <h2 class="info-title"><span class="num">2</span>보물 점수<span class="title-note">놓쳐도 괜찮아요</span></h2>
+        <div class="items" id="itemChips"></div>
+      </section>
+      <section class="info-card evo-card">
+        <h2 class="info-title"><span class="num">3</span>진화 단계<span class="title-note">왕자 폭탄 무적 · 여왕 되면 신하</span></h2>
+        <ol class="evo-list">
+          <li><b>시작</b>누더기 소녀</li>
+          <li><b>300점</b>신라공주</li>
+          <li><b>600점</b>화려한 공주</li>
+          <li><b>1200점</b>금관 공주</li>
+          <li><b>1500점</b>눈부신 공주</li>
+          <li><b>2000점</b>왕자와 함께</li>
+          <li class="prince"><b>4000점</b>멋진 왕자 바구니 도움</li>
+          <li class="queen"><b>6000점</b>검은 갑옷 여왕</li>
+        </ol>
+      </section>
+      <div class="music-picker" role="group" aria-label="배경 음악 고르기">
+        <span class="music-lab">배경 음악 고르기</span>
+        <div class="music-options">
+          <button type="button" data-music="arirang">아리랑</button>
+          <button type="button" data-music="carol">캐롤</button>
+          <button type="button" data-music="off">끄기</button>
+        </div>
+      </div>
     </div>
-    <button class="big-btn" id="startBtn" type="button">▶ 게임 시작</button>
-    <p class="best-line" id="startBest" style="margin:14px 0 0"></p>
-    <button class="ghost-btn share-btn" id="shareBtnStart" type="button">공유하기</button>
+    <div class="start-actions">
+      <button class="big-btn" id="startBtn" type="button">▶ 게임 시작</button>
+      <button class="ghost-btn share-btn" id="shareBtnStart" type="button">공유하기</button>
+    </div>
   </div>
 </div>
 
@@ -496,7 +610,12 @@
   var companion = { x: 0 };   /* 왕자/신하 위치 (여왕을 따라다님) */
   var keys = { left: false, right: false };
   var dragging = false;
-  var soundOn = true, musicOn = true, audioCtx = null;
+  var soundOn = true, audioCtx = null;
+  var musicChoice = "arirang";   /* arirang | carol | off */
+  try {
+    var savedMusic = localStorage.getItem("gyeongju-bi-music-v1");
+    if (savedMusic === "arirang" || savedMusic === "carol" || savedMusic === "off") musicChoice = savedMusic;
+  } catch (e) {}
   var timeNow = 0;
 
   function feetY() { return H - safeBottom - 84; }
@@ -638,9 +757,9 @@
     for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
   /* 대금처럼 맑은 관악기 선율 */
-  function fluteNote(midi, time, lenSteps) {
+  function fluteNote(midi, time, lenSteps, stepDur) {
     if (!audioCtx || !musicGain) return;
-    var dur = Math.max(0.16, lenSteps * STEP_DUR - 0.03);
+    var dur = Math.max(0.16, lenSteps * (stepDur || STEP_DUR) - 0.03);
     var freq = midiFreq(midi);
     var g = audioCtx.createGain();
     g.gain.setValueAtTime(0, time);
@@ -719,10 +838,10 @@
       src.start(time); src.stop(time + 0.14);
     }
   }
-  function scheduleStep(step, time) {
+  function scheduleArirangStep(step, time) {
     var bar = Math.floor(step / 9), inBar = step % 9;
     var note = MELODY_AT[step];
-    if (note) fluteNote(note[1], time, note[2]);
+    if (note) fluteNote(note[1], time, note[2], STEP_DUR);
     var chord = CHORDS[bar];
     if (inBar === 0) {
       chord[1].forEach(function (m) { padNote(m, time, STEP_DUR * 9); });
@@ -735,20 +854,106 @@
     if (inBar === 7) janggu(time, "gi");
     if (inBar === 8) janggu(time, "gi");
   }
+  /* ================= 배경 음악: 캐롤 (징글벨) =================
+     밝은 징글벨 후렴 선율을 맑은 관악기와 종소리, 썰매 방울 소리에
+     실어 경쾌하게 반복 재생해요. 4/4박자 한 마디=8칸, 16마디. */
+  var CAROL_STEP_DUR = 0.205, CAROL_TOTAL_STEPS = 128;
+  var F5 = 77;
+  var CAROL_BARS = [
+    [[0,E5,2],[2,E5,2],[4,E5,4]],
+    [[0,E5,2],[2,E5,2],[4,E5,4]],
+    [[0,E5,2],[2,G5,2],[4,C5,3],[7,D5,1]],
+    [[0,E5,6]],
+    [[0,F5,2],[2,F5,2],[4,F5,3],[7,F5,1]],
+    [[0,F5,2],[2,E5,2],[4,E5,1],[5,E5,1],[6,E5,2]],
+    [[0,E5,2],[2,D5,2],[4,D5,2],[6,E5,2]],
+    [[0,D5,4],[4,G5,4]],
+    [[0,E5,2],[2,E5,2],[4,E5,4]],
+    [[0,E5,2],[2,E5,2],[4,E5,4]],
+    [[0,E5,2],[2,G5,2],[4,C5,3],[7,D5,1]],
+    [[0,E5,6]],
+    [[0,F5,2],[2,F5,2],[4,F5,3],[7,F5,1]],
+    [[0,F5,2],[2,E5,2],[4,E5,1],[5,E5,1],[6,E5,2]],
+    [[0,G5,2],[2,G5,2],[4,F5,2],[6,D5,2]],
+    [[0,C5,7]]
+  ];
+  var CAROL_MELODY_AT = {};
+  CAROL_BARS.forEach(function (bar, b) {
+    bar.forEach(function (n) { CAROL_MELODY_AT[b * 8 + n[0]] = n; });
+  });
+  var CAROL_CHORDS = [
+    [48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],
+    [53,[57,60,65]],[48,[60,64,67]],[48,[60,64,67]],[55,[59,62,67]],
+    [48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],
+    [53,[57,60,65]],[48,[60,64,67]],[55,[59,62,67]],[48,[60,64,67]]
+  ];
+  /* 종소리 (선율 위에 살짝 얹어요) */
+  function bellNote(midi, time) {
+    if (!audioCtx || !musicGain) return;
+    [[1, 0.05, 0.55], [2.99, 0.016, 0.28]].forEach(function (part) {
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = midiFreq(midi) * part[0];
+      g.gain.setValueAtTime(part[1], time);
+      g.gain.exponentialRampToValueAtTime(0.001, time + part[2]);
+      o.connect(g); g.connect(musicGain);
+      o.start(time); o.stop(time + part[2] + 0.05);
+    });
+  }
+  /* 썰매 방울: 잘랑잘랑 */
+  function sleighBell(time, vol) {
+    if (!audioCtx || !musicGain || !noiseBuf) return;
+    [0, 0.038].forEach(function (off, i) {
+      var src = audioCtx.createBufferSource(); src.buffer = noiseBuf;
+      var f = audioCtx.createBiquadFilter();
+      f.type = "highpass"; f.frequency.value = 6500;
+      var g = audioCtx.createGain();
+      var t = time + off;
+      g.gain.setValueAtTime(i === 0 ? vol : vol * 0.6, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      src.connect(f); f.connect(g); g.connect(musicGain);
+      src.start(t); src.stop(t + 0.06);
+    });
+  }
+  function scheduleCarolStep(step, time) {
+    var bar = Math.floor(step / 8), inBar = step % 8;
+    var note = CAROL_MELODY_AT[step];
+    if (note) {
+      fluteNote(note[1], time, note[2], CAROL_STEP_DUR);
+      bellNote(note[1] + 12, time);
+    }
+    var chord = CAROL_CHORDS[bar];
+    if (inBar === 0) {
+      chord[1].forEach(function (m) { padNote(m, time, CAROL_STEP_DUR * 8); });
+      bassNote(chord[0], time, CAROL_STEP_DUR * 4);
+    }
+    if (inBar === 4) bassNote(chord[0] + 7, time, CAROL_STEP_DUR * 4);
+    sleighBell(time, inBar % 2 === 0 ? 0.024 : 0.013);
+  }
+
+  var SONGS = {
+    arirang: { stepDur: STEP_DUR, totalSteps: TOTAL_STEPS, schedule: scheduleArirangStep },
+    carol: { stepDur: CAROL_STEP_DUR, totalSteps: CAROL_TOTAL_STEPS, schedule: scheduleCarolStep }
+  };
+  function currentSong() { return SONGS[musicChoice] || SONGS.arirang; }
   function musicScheduler() {
+    var song = currentSong();
     while (nextStepTime < audioCtx.currentTime + 0.35) {
-      scheduleStep(musicStep, nextStepTime);
-      musicStep = (musicStep + 1) % TOTAL_STEPS;
-      nextStepTime += STEP_DUR;
+      song.schedule(musicStep, nextStepTime);
+      musicStep = (musicStep + 1) % song.totalSteps;
+      nextStepTime += song.stepDur;
     }
   }
-  function startMusic() {
-    if (!musicOn || !audioCtx) return;
+  function startMusic(restart) {
+    if (musicChoice === "off" || !audioCtx) return;
     initMusicNodes();
     var t = audioCtx.currentTime;
     musicGain.gain.cancelScheduledValues(t);
     musicGain.gain.setValueAtTime(musicGain.gain.value, t);
     musicGain.gain.linearRampToValueAtTime(0.95, t + 0.6);
+    if (restart) {
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      musicStep = 0;
+    }
     if (musicTimer) return;
     nextStepTime = t + 0.08;
     musicScheduler();
@@ -805,8 +1010,7 @@
 
   function startGame() {
     ensureAudio();
-    musicStep = 0;
-    startMusic();
+    startMusic(true);
     score = 0; level = 1; elapsed = 0; evoStage = 0;
     items = []; particles = []; popups = [];
     spawnTimer = 0.35; lastWasBomb = false; shake = 0; flashRed = 0; newRecord = false;
@@ -933,16 +1137,40 @@
     if (soundOn) { ensureAudio(); tone(880, 0.15, "sine", 0.12); }
   });
   var musicBtn = document.getElementById("musicBtn");
-  musicBtn.addEventListener("click", function () {
-    musicOn = !musicOn;
-    musicBtn.classList.toggle("muted", !musicOn);
-    if (musicOn) {
-      ensureAudio();
-      if (state === "playing") startMusic();
-    } else {
+  var musicOptionBtns = Array.prototype.slice.call(document.querySelectorAll(".music-options button"));
+  var MUSIC_LABELS = { arirang: "아리랑", carol: "캐롤", off: "음악 끔" };
+  function updateMusicUI() {
+    musicBtn.textContent = MUSIC_LABELS[musicChoice];
+    musicBtn.classList.toggle("muted", musicChoice === "off");
+    musicBtn.title = "배경 음악: " + MUSIC_LABELS[musicChoice] + " (눌러서 바꾸기)";
+    musicBtn.setAttribute("aria-label", "배경 음악 " + MUSIC_LABELS[musicChoice] + ", 눌러서 바꾸기");
+    musicOptionBtns.forEach(function (btn) {
+      var selected = btn.getAttribute("data-music") === musicChoice;
+      btn.classList.toggle("selected", selected);
+      btn.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+  }
+  function setMusicChoice(choice, preview) {
+    musicChoice = choice;
+    try { localStorage.setItem("gyeongju-bi-music-v1", choice); } catch (e) {}
+    updateMusicUI();
+    if (choice === "off") {
       stopMusic();
+    } else {
+      ensureAudio();
+      if (state === "playing" || preview) startMusic(true);
     }
+  }
+  musicBtn.addEventListener("click", function () {
+    var order = ["arirang", "carol", "off"];
+    setMusicChoice(order[(order.indexOf(musicChoice) + 1) % order.length], false);
   });
+  musicOptionBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setMusicChoice(btn.getAttribute("data-music"), true);
+    });
+  });
+  updateMusicUI();
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && state === "playing") pauseGame();
   });
