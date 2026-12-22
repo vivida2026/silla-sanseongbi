@@ -395,6 +395,14 @@
     background: linear-gradient(90deg, #2b2154, #4a2f6e);
     border-color: #f2c94c; color: #ffe9a3; font-size: 16.5px; padding: 7px 14px 7px 8px;
   }
+  .evo-list li.final-queen {
+    background: linear-gradient(90deg, #14141e, #3a2a12 55%, #14141e);
+    border-color: #ffd93d; color: #ffd93d;
+    box-shadow: 0 0 14px rgba(242,201,76,.55), inset 0 0 12px rgba(242,201,76,.25);
+  }
+  .evo-list li.final-queen b {
+    background: linear-gradient(180deg, #ffe9a3, #f2c94c);
+  }
   .evo-note {
     margin: 9px 2px 0; text-align: center;
     font-size: 13.5px; font-weight: 800; color: #6d5f92; line-height: 1.45;
@@ -729,7 +737,8 @@
           <li><b>1500점</b>눈부신 공주</li>
           <li><b>2500점</b>빛나는 공주</li>
           <li><b>4000점</b>황금 여왕</li>
-          <li class="queen"><b>6000점</b>검은 갑옷 여왕</li>
+          <li><b>6000점</b>검은 갑옷 여왕</li>
+          <li class="queen final-queen"><b>10000점</b>✦ 천년 여왕 ✦</li>
         </ol>
       </section>
       <div class="music-picker" role="group" aria-label="배경 음악 고르기">
@@ -948,7 +957,7 @@
   /* 공주 크기를 작아진 보물 그림에 맞춰 줄여요 (그리기·바구니·판정 모두 같은 비율) */
   var CHAR_SCALE = 0.78;
   /* 바구니는 머리 위로 들어 올려요 (금관을 쓰면 금관 위까지 더 높이) */
-  function basketLift() { return evoStage >= 3 ? 232 : 196; }
+  function basketLift() { return evoStage >= 8 ? 258 : evoStage >= 3 ? 232 : 196; }
   function basketY() { return feetY() - basketLift() * CHAR_SCALE; }
   function basketRawW() { return Math.max(104, Math.min(132, W * 0.3)); }
   function basketW() { return basketRawW() * CHAR_SCALE; }
@@ -963,7 +972,8 @@
     { at: 1500, name: "눈부신 공주", msg: "더 예뻐졌어요!" },
     { at: 2500, name: "빛나는 공주", msg: "빛나는 공주가 됐어요!" },
     { at: 4000, name: "황금 여왕",   msg: "황금 여왕이 됐어요!" },
-    { at: 6000, name: "검은 갑옷 여왕", msg: "완전한 여왕이 됐어요!" }
+    { at: 6000, name: "검은 갑옷 여왕", msg: "검은 갑옷 여왕이 됐어요!" },
+    { at: 10000, name: "천년 여왕",  msg: "✦ 천년 여왕이 됐어요! ✦" }
   ];
   var evoStage = 0;
   function stageForScore(sc) {
@@ -1350,11 +1360,15 @@
     var ns = stageForScore(score);
     if (ns <= evoStage) return false;
     evoStage = ns;
-    toast(EVOLUTIONS[ns].msg, ns >= 7 ? 2600 : 1900);
-    burst(player.x, basketY() - 80, ["#f2c94c", "#ffd93d", "#ff9ecb", "#ffffff", "#b39ddb"], ns >= 7 ? 90 : 46, ns >= 7 ? 380 : 280);
-    popup(player.x, basketY() - 58, EVOLUTIONS[ns].name, "#d95d8f", 32);
+    toast(EVOLUTIONS[ns].msg, ns >= 8 ? 3400 : ns >= 7 ? 2600 : 1900);
+    burst(player.x, basketY() - 80, ["#f2c94c", "#ffd93d", "#ff9ecb", "#ffffff", "#b39ddb"],
+      ns >= 8 ? 150 : ns >= 7 ? 90 : 46, ns >= 8 ? 460 : ns >= 7 ? 380 : 280);
+    popup(player.x, basketY() - 58, EVOLUTIONS[ns].name, ns >= 8 ? "#c47b12" : "#d95d8f", ns >= 8 ? 40 : 32);
     sndLevel();
     tone(1318.5, 0.3, "triangle", 0.12, 0.36);
+    if (ns >= 8) {
+      [1568, 2093, 2637].forEach(function (f, i) { tone(f, 0.4, "triangle", 0.13, 0.5 + i * 0.14); });
+    }
     return true;
   }
 
@@ -2614,39 +2628,75 @@
     ctx.fillStyle = "#ffd93d"; ctx.fill();
     ctx.restore();
   }
-  /* 신라 금관: 출자형 세움 장식 + 곡옥 */
-  function drawCrown(hy) {
-    var prongs = [[-16, 26], [-8, 35], [0, 43], [8, 35], [16, 26]];
+  /* 신라 금관: 출자형 세움 장식 + 곡옥 (천년 여왕은 더 크고 화려하게) */
+  function drawCrown(hy, grand) {
+    if (grand) {
+      /* 금관 뒤로 빛나는 후광 */
+      var halo = ctx.createRadialGradient(0, hy - 34, 4, 0, hy - 34, 58);
+      halo.addColorStop(0, "rgba(255,217,61,.5)");
+      halo.addColorStop(1, "rgba(255,217,61,0)");
+      ctx.beginPath(); ctx.arc(0, hy - 34, 58, 0, Math.PI * 2);
+      ctx.fillStyle = halo; ctx.fill();
+    }
+    var prongs = grand
+      ? [[-20, 36], [-10, 48], [0, 58], [10, 48], [20, 36]]
+      : [[-16, 26], [-8, 35], [0, 43], [8, 35], [16, 26]];
+    var branch = grand ? 8 : 6;
     prongs.forEach(function (pr) {
       var x = pr[0], top = hy - 22 - pr[1];
-      line(x, hy - 20, x, top, "#e0aa3e", 4.5);
-      line(x, top + pr[1] * 0.45, x - 6, top + pr[1] * 0.45 - 7, "#e0aa3e", 3.4);
-      line(x, top + pr[1] * 0.45, x + 6, top + pr[1] * 0.45 - 7, "#e0aa3e", 3.4);
-      circ(x, top - 2, 3.6, "#f2c94c");
-      circ(x - 6, top + pr[1] * 0.45 - 8, 2.6, "#f2c94c");
-      circ(x + 6, top + pr[1] * 0.45 - 8, 2.6, "#f2c94c");
+      line(x, hy - 20, x, top, "#e0aa3e", grand ? 5.5 : 4.5);
+      line(x, top + pr[1] * 0.45, x - branch, top + pr[1] * 0.45 - 8, "#e0aa3e", grand ? 4.2 : 3.4);
+      line(x, top + pr[1] * 0.45, x + branch, top + pr[1] * 0.45 - 8, "#e0aa3e", grand ? 4.2 : 3.4);
+      if (grand) {
+        line(x, top + pr[1] * 0.72, x - 6, top + pr[1] * 0.72 - 6, "#e0aa3e", 3.6);
+        line(x, top + pr[1] * 0.72, x + 6, top + pr[1] * 0.72 - 6, "#e0aa3e", 3.6);
+      }
+      circ(x, top - 2, grand ? 4.6 : 3.6, "#ffd93d");
+      circ(x - branch, top + pr[1] * 0.45 - 9, grand ? 3.4 : 2.6, "#f2c94c");
+      circ(x + branch, top + pr[1] * 0.45 - 9, grand ? 3.4 : 2.6, "#f2c94c");
     });
     /* 곡옥 (초록 옥) */
-    [[-16, hy - 30], [16, hy - 30], [-8, hy - 38], [8, hy - 38]].forEach(function (g) {
-      ell(g[0], g[1], 3.2, 5, "#3fae7a");
+    var gems = grand
+      ? [[-20, hy - 32], [20, hy - 32], [-10, hy - 42], [10, hy - 42], [0, hy - 50]]
+      : [[-16, hy - 30], [16, hy - 30], [-8, hy - 38], [8, hy - 38]];
+    gems.forEach(function (g) {
+      ell(g[0], g[1], grand ? 4 : 3.2, grand ? 6.4 : 5, "#3fae7a");
       circ(g[0] - 1, g[1] - 2, 1.2, "rgba(255,255,255,.8)");
     });
-    rr(-21, hy - 26, 42, 10, 5, "#f2c94c");
-    ctx.beginPath(); ctx.arc(0, hy - 21, 20, 0.1 * Math.PI, 0.9 * Math.PI);
-    ctx.strokeStyle = "#c98f2e"; ctx.lineWidth = 2; ctx.stroke();
-    circ(0, hy - 21, 4, "#d6456e");
-    circ(-13, hy - 21, 2.8, "#3fae7a"); circ(13, hy - 21, 2.8, "#3fae7a");
+    if (grand) {
+      rr(-27, hy - 28, 54, 13, 6, "#f2c94c");
+      ctx.beginPath(); ctx.arc(0, hy - 21, 25, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.strokeStyle = "#c98f2e"; ctx.lineWidth = 2.6; ctx.stroke();
+      circ(0, hy - 21, 5.6, "#d6456e");
+      circ(-1.6, hy - 23, 1.8, "rgba(255,255,255,.85)");
+      circ(-16, hy - 21, 3.8, "#3fae7a"); circ(16, hy - 21, 3.8, "#3fae7a");
+      circ(-24, hy - 21, 3, "#ffd93d"); circ(24, hy - 21, 3, "#ffd93d");
+      /* 양옆으로 늘어지는 곡옥 줄 */
+      [-26, 26].forEach(function (sx) {
+        line(sx, hy - 16, sx, hy + 16, "#e0aa3e", 2.4);
+        [hy - 6, hy + 4, hy + 14].forEach(function (gy) {
+          ell(sx, gy, 3.2, 5, "#3fae7a");
+          circ(sx - 1, gy - 2, 1.1, "rgba(255,255,255,.8)");
+        });
+      });
+    } else {
+      rr(-21, hy - 26, 42, 10, 5, "#f2c94c");
+      ctx.beginPath(); ctx.arc(0, hy - 21, 20, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.strokeStyle = "#c98f2e"; ctx.lineWidth = 2; ctx.stroke();
+      circ(0, hy - 21, 4, "#d6456e");
+      circ(-13, hy - 21, 2.8, "#3fae7a"); circ(13, hy - 21, 2.8, "#3fae7a");
+    }
   }
   function drawPlayer() {
     var fy = feetY() + player.bob * 0.4;
     var by = fy - basketLift();
     var bw = basketRawW();
     var st = evoStage;
-    var TOP = ["#b3a284", "#fff6e8", "#ffd93d", "#ffd93d", "#fff0f6", "#fff0f6", "#fff3d6", "#23232e"][st];
-    var SKIRT = ["#8d7c66", "#f4a9c6", "#e75480", "#cf4f9e", "#e86aa8", "#f28bb4", "#e8a13c", "#1c1c26"][st];
-    var RIBBON = ["#8d7c66", "#d6456e", "#2a9d8f", "#2a9d8f", "#d6456e", "#e8a13c", "#d6456e", "#f2c94c"][st];
-    var SHOE = ["#7a6a58", "#f28bb4", "#d6456e", "#c93a5e", "#d6456e", "#e86aa8", "#c47b12", "#14141c"][st];
-    /* 고른 옷 색: 누더기 소녀와 검은 갑옷 여왕은 원래 모습 그대로, 공주·황금 여왕 옷에 입혀요 */
+    var TOP = ["#b3a284", "#fff6e8", "#ffd93d", "#ffd93d", "#fff0f6", "#fff0f6", "#fff3d6", "#23232e", "#191924"][st];
+    var SKIRT = ["#8d7c66", "#f4a9c6", "#e75480", "#cf4f9e", "#e86aa8", "#f28bb4", "#e8a13c", "#1c1c26", "#12121c"][st];
+    var RIBBON = ["#8d7c66", "#d6456e", "#2a9d8f", "#2a9d8f", "#d6456e", "#e8a13c", "#d6456e", "#f2c94c", "#ffd93d"][st];
+    var SHOE = ["#7a6a58", "#f28bb4", "#d6456e", "#c93a5e", "#d6456e", "#e86aa8", "#c47b12", "#14141c", "#0f0f16"][st];
+    /* 고른 옷 색: 누더기 소녀와 검은 갑옷·천년 여왕은 원래 모습 그대로, 공주·황금 여왕 옷에 입혀요 */
     var outfit = currentOutfit();
     var wearingOutfit = outfit.id !== "basic" && st >= 1 && st < 7;
     if (wearingOutfit) {
@@ -2662,17 +2712,49 @@
     /* 그림자 */
     ell(0, feetY() + 14, 46, 8, "rgba(60,90,60,.25)");
 
-    /* 여왕 망토 (4000점 황금 여왕은 밝은 망토, 6000점부터 검은 망토) */
+    /* 천년 여왕: 온몸을 감싸는 금빛 후광 */
+    if (st >= 8) {
+      var auraPulse = 0.75 + 0.25 * Math.sin(timeNow * 3);
+      var aura = ctx.createRadialGradient(0, fy - 105, 10, 0, fy - 105, 112);
+      aura.addColorStop(0, "rgba(255,233,163," + (0.5 * auraPulse) + ")");
+      aura.addColorStop(0.65, "rgba(242,201,76," + (0.22 * auraPulse) + ")");
+      aura.addColorStop(1, "rgba(242,201,76,0)");
+      ctx.beginPath(); ctx.arc(0, fy - 105, 112, 0, Math.PI * 2);
+      ctx.fillStyle = aura; ctx.fill();
+    }
+
+    /* 여왕 망토 (4000점 황금 여왕은 밝은 망토, 6000점부터 검은 망토,
+       10000점 천년 여왕은 더 넓고 금빛으로 빛나는 망토) */
     if (st >= 6) {
       var swayC = Math.sin(timeNow * 3.2) * 5;
+      var capeW = st >= 8 ? 70 : 58, capeHem = st >= 8 ? 64 : 52;
       ctx.beginPath();
       ctx.moveTo(-16, fy - 112);
-      ctx.quadraticCurveTo(-58 + swayC, fy - 70, -52 + swayC, fy - 14);
-      ctx.quadraticCurveTo(-24, fy - 4, 0, fy - 10);
-      ctx.quadraticCurveTo(24, fy - 4, 52 - swayC, fy - 14);
-      ctx.quadraticCurveTo(58 - swayC, fy - 70, 16, fy - 112);
-      ctx.closePath(); ctx.fillStyle = st >= 7 ? "#14141e" : wearingOutfit ? outfit.top : "#fff3d6"; ctx.fill();
-      ctx.strokeStyle = "#f2c94c"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.quadraticCurveTo(-capeW + swayC, fy - 70, -capeHem + swayC, fy - 14);
+      ctx.quadraticCurveTo(-24, fy - 2, 0, fy - 10);
+      ctx.quadraticCurveTo(24, fy - 2, capeHem - swayC, fy - 14);
+      ctx.quadraticCurveTo(capeW - swayC, fy - 70, 16, fy - 112);
+      ctx.closePath();
+      if (st >= 8) {
+        var capeGrad = ctx.createLinearGradient(0, fy - 115, 0, fy - 5);
+        capeGrad.addColorStop(0, "#2b2154");
+        capeGrad.addColorStop(0.55, "#14141e");
+        capeGrad.addColorStop(1, "#4a3410");
+        ctx.save();
+        ctx.shadowColor = "rgba(242,201,76,.85)";
+        ctx.shadowBlur = 18 + 7 * Math.sin(timeNow * 3);
+        ctx.fillStyle = capeGrad; ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = "#ffd93d"; ctx.lineWidth = 3.5; ctx.stroke();
+        /* 망토 위 금빛 별무늬 */
+        [[-48, -82], [-56, -48], [-40, -26], [48, -82], [56, -48], [40, -26], [-30, -64], [30, -64]].forEach(function (cp, idx) {
+          var twC = 0.5 + 0.5 * Math.sin(timeNow * 4 + idx * 1.3);
+          drawSparkle(cp[0], fy + cp[1], 3.5 + twC * 3.5, 0.45 + twC * 0.55);
+        });
+      } else {
+        ctx.fillStyle = st >= 7 ? "#14141e" : wearingOutfit ? outfit.top : "#fff3d6"; ctx.fill();
+        ctx.strokeStyle = "#f2c94c"; ctx.lineWidth = 2.5; ctx.stroke();
+      }
     }
 
     /* 긴 머리 (1500점부터) */
@@ -2717,6 +2799,26 @@
         line(lx * 0.55, fy - 92, lx, fy - 22, "rgba(120,120,150,.5)", 2.4);
       });
       circ(0, fy - 46, 5, "#d6456e");
+      if (st >= 8) {
+        /* 천년 여왕: 금빛 판금 테두리와 보석 줄 */
+        ctx.beginPath();
+        ctx.moveTo(-19, fy - 94);
+        ctx.quadraticCurveTo(-50, fy - 62, -56, fy - 20);
+        ctx.quadraticCurveTo(0, fy - 10, 56, fy - 20);
+        ctx.quadraticCurveTo(50, fy - 62, 19, fy - 94);
+        ctx.strokeStyle = "#ffd93d"; ctx.lineWidth = 3.2; ctx.stroke();
+        line(0, fy - 92, 0, fy - 20, "rgba(255,217,61,.8)", 3);
+        [-42, -28, -14, 14, 28, 42].forEach(function (gx) {
+          circ(gx, fy - 25 - Math.abs(gx) * 0.08, 3.2, "#3fae7a");
+          circ(gx - 1, fy - 26.5 - Math.abs(gx) * 0.08, 1.1, "rgba(255,255,255,.85)");
+        });
+        circ(0, fy - 46, 7.5, "#f2c94c");
+        circ(0, fy - 46, 4.6, "#d6456e");
+        circ(-1.6, fy - 48, 1.6, "rgba(255,255,255,.9)");
+        [[-34, -63], [34, -63], [-24, -80], [24, -80]].forEach(function (gp) {
+          circ(gp[0], fy + gp[1], 3, "#ffd93d");
+        });
+      }
     } else {
       ctx.beginPath();
       ctx.moveTo(-19, fy - 94);
@@ -2760,6 +2862,19 @@
       circ(0, fy - 103, 2.8, "#d6456e");
       rr(-19, fy - 95, 38, 6, 3, "#f2c94c");
       circ(0, fy - 92, 3.4, "#14141c");
+      if (st >= 8) {
+        /* 천년 여왕: 빛나는 금빛 가슴 장식 */
+        ctx.save();
+        ctx.shadowColor = "rgba(255,217,61,.9)"; ctx.shadowBlur = 12;
+        circ(0, fy - 103, 8, "#ffd93d");
+        ctx.restore();
+        circ(0, fy - 103, 4.6, "#d6456e");
+        circ(-1.6, fy - 105, 1.7, "rgba(255,255,255,.9)");
+        [-13, -6.5, 6.5, 13].forEach(function (gx) {
+          circ(gx, fy - 92, 2.4, "#3fae7a");
+        });
+        line(-15, fy - 113, 15, fy - 113, "#ffd93d", 2.6);
+      }
     } else if (st === 0) {
       rr(-14, fy - 108, 12, 10, 2, "#c2b299");
       line(-18, fy - 92, 18, fy - 92, "#7a6a58", 5);
@@ -2790,12 +2905,18 @@
       circ(-bw / 2 + 14, by + 10, 7, st >= 2 ? "#f2c94c" : "#ffffff");
       circ(bw / 2 - 14, by + 10, 7, st >= 2 ? "#f2c94c" : "#ffffff");
       if (st >= 7) {
-        /* 어깨 갑옷 (폴드론) */
+        /* 어깨 갑옷 (폴드론) — 천년 여왕은 더 크고 금빛으로 */
         [-17, 17].forEach(function (px) {
-          circ(px, fy - 108, 11, "#23232e");
-          ctx.beginPath(); ctx.arc(px, fy - 108, 11, Math.PI * 0.9, Math.PI * 2.1);
-          ctx.strokeStyle = "#f2c94c"; ctx.lineWidth = 2.6; ctx.stroke();
-          circ(px, fy - 112, 3, "#f2c94c");
+          var pr2 = st >= 8 ? 14 : 11;
+          circ(px, fy - 108, pr2, "#23232e");
+          ctx.beginPath(); ctx.arc(px, fy - 108, pr2, Math.PI * 0.9, Math.PI * 2.1);
+          ctx.strokeStyle = st >= 8 ? "#ffd93d" : "#f2c94c";
+          ctx.lineWidth = st >= 8 ? 3.4 : 2.6; ctx.stroke();
+          circ(px, fy - 112, st >= 8 ? 4.2 : 3, "#ffd93d");
+          if (st >= 8) {
+            poly([[px - 3, fy - 120], [px, fy - 130], [px + 3, fy - 120]], "#f2c94c");
+            circ(px, fy - 104, 2.8, "#d6456e");
+          }
         });
       }
     }
@@ -2835,7 +2956,7 @@
       circ(-21, hy + 12, 2.6, "#f2c94c"); ell(-21, hy + 19, 2.6, 4.2, "#3fae7a");
       circ(21, hy + 12, 2.6, "#f2c94c"); ell(21, hy + 19, 2.6, 4.2, "#3fae7a");
     }
-    if (st >= 3) drawCrown(hy);
+    if (st >= 3) drawCrown(hy, st >= 8);
 
     var dizzy = state === "exploding" || state === "over";
     if (dizzy) {
@@ -2887,14 +3008,30 @@
     ctx.restore();
     ell(0, by, bw / 2, 9, st >= 6 ? "#f2c94c" : "#e8b877");
     ell(0, by, bw / 2 - 8, 6, "#a8743a");
+    if (st >= 8) {
+      /* 천년 여왕 바구니: 금테와 보석 */
+      ctx.beginPath();
+      ctx.moveTo(-bw / 2, by); ctx.lineTo(bw / 2, by);
+      ctx.lineTo(bw / 2 - 13, by + bh); ctx.lineTo(-bw / 2 + 13, by + bh);
+      ctx.closePath();
+      ctx.strokeStyle = "#ffd93d"; ctx.lineWidth = 3; ctx.stroke();
+      [-32, -16, 0, 16, 32].forEach(function (gx, gi) {
+        circ(gx, by + 19, 3.4, gi % 2 ? "#3fae7a" : "#d6456e");
+        circ(gx - 1, by + 17.5, 1.2, "rgba(255,255,255,.85)");
+      });
+    }
     circ(-bw / 2 + 8, by + 14, 6, "#ffd9b3");
     circ(bw / 2 - 8, by + 14, 6, "#ffd9b3");
 
-    /* 반짝이는 효과 (1500점부터) */
+    /* 반짝이는 효과 (1500점부터, 천년 여왕은 더 크고 많이) */
     if (st >= 4) {
-      [[-48, -152], [46, -144], [-58, -98], [58, -90], [-44, -46], [46, -38], [0, -252]].forEach(function (sp, idx) {
+      var sparklePts = st >= 8
+        ? [[-62, -190], [62, -182], [-72, -128], [72, -118], [-66, -70], [66, -60],
+           [-50, -24], [52, -18], [-34, -228], [36, -222], [0, -282]]
+        : [[-48, -152], [46, -144], [-58, -98], [58, -90], [-44, -46], [46, -38], [0, -252]];
+      sparklePts.forEach(function (sp, idx) {
         var tw = 0.5 + 0.5 * Math.sin(timeNow * 4.2 + idx * 1.7);
-        drawSparkle(sp[0], fy + sp[1], 5 + tw * 6, 0.35 + tw * 0.65);
+        drawSparkle(sp[0], fy + sp[1], (st >= 8 ? 7 : 5) + tw * (st >= 8 ? 8 : 6), 0.35 + tw * 0.65);
       });
     }
 
