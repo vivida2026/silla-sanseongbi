@@ -64,6 +64,10 @@
     .chip b { font-size: 16px; }
     .icon-btn { min-width: 37px; min-height: 40px; font-size: 14px; padding: 0 5px; }
   }
+  /* 좁은 화면에서 네 자리 점수까지 겹치지 않게 최고 점수 칩은 접어요 (첫·끝 화면에 보여요) */
+  @media (max-width: 430px) {
+    .chip.best { display: none; }
+  }
 
   .stage-pill {
     position: fixed; left: 10px; top: 80px; z-index: 20;
@@ -96,7 +100,8 @@
     100% { transform: scale(1); }
   }
   @media (max-width: 560px) {
-    .combo-pill { top: 74px; right: 6px; font-size: 14px; padding: 2px 10px; }
+    /* 진화 안내 알약과 겹치지 않게 한 줄 아래에 둬요 */
+    .combo-pill { top: 108px; right: 6px; font-size: 14px; padding: 2px 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .combo-pill.pop { animation: none; }
@@ -449,10 +454,10 @@
     .start-content { padding: 2px 12px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
     .start-badge { font-size: 11.5px; padding: 1px 10px; }
     .start-screen .best-line { font-size: 12px; padding: 1px 10px; }
-    .start-title { font-size: 29px; margin: 0; }
-    .start-sub { font-size: 12.5px; margin: 0 0 3px; }
-    .start-card { gap: 5px; }
-    .info-card { padding: 5px 9px 6px; border-radius: 18px; border-width: 2px; }
+    .start-title { font-size: 27px; margin: 0; }
+    .start-sub { font-size: 12.5px; margin: 0 0 2px; }
+    .start-card { gap: 4px; }
+    .info-card { padding: 4px 9px 5px; border-radius: 18px; border-width: 2px; }
     .info-title { font-size: 15px; margin-bottom: 3px; gap: 6px; }
     .info-title .num { width: 20px; height: 20px; font-size: 12px; }
     .info-title .title-note { font-size: 10.5px; }
@@ -483,7 +488,7 @@
 <link rel="manifest" href="https://vivida2026.github.io/silla-sanseongbi/manifest.json" />
 </head>
 <body>
-<canvas id="game"></canvas>
+<canvas id="game" role="img" aria-label="신라 보물비 게임 화면. 끌거나 좌우 버튼으로 움직여 떨어지는 경주 보물을 바구니로 받아요."></canvas>
 <div class="byline">by 정원</div>
 
 <div class="hud">
@@ -586,6 +591,8 @@
           <li><b>600점</b>화려한 공주</li>
           <li><b>1200점</b>금관 공주</li>
           <li><b>1500점</b>눈부신 공주</li>
+          <li><b>2500점</b>빛나는 공주</li>
+          <li><b>4000점</b>황금 여왕</li>
           <li class="queen"><b>6000점</b>검은 갑옷 여왕</li>
         </ol>
       </section>
@@ -612,6 +619,7 @@
     <p class="sub" id="pauseScore"></p>
     <button class="big-btn" id="resumeBtn" type="button">계속하기</button>
     <button class="ghost-btn" id="restartBtn1" type="button">처음부터 다시 하기</button>
+    <button class="ghost-btn" id="homeBtn1" type="button">처음 화면으로</button>
   </div>
 </div>
 
@@ -709,6 +717,8 @@
     { at: 600,  name: "화려한 공주", msg: "옷이 화려해졌어요!" },
     { at: 1200, name: "금관 공주",   msg: "금관을 썼어요!" },
     { at: 1500, name: "눈부신 공주", msg: "더 예뻐졌어요!" },
+    { at: 2500, name: "빛나는 공주", msg: "빛나는 공주가 됐어요!" },
+    { at: 4000, name: "황금 여왕",   msg: "황금 여왕이 됐어요!" },
     { at: 6000, name: "검은 갑옷 여왕", msg: "완전한 여왕이 됐어요!" }
   ];
   var evoStage = 0;
@@ -729,6 +739,7 @@
     if (!player.x) { player.x = W / 2; player.targetX = W / 2; }
     player.x = clamp(player.x, 50, W - 50);
     player.targetX = clamp(player.targetX, 50, W - 50);
+    items.forEach(function (it) { it.x = clamp(it.x, 52, Math.max(52, W - 52)); });
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   window.addEventListener("resize", resize);
@@ -1019,6 +1030,8 @@
   function currentSong() { return SONGS[musicChoice] || SONGS.arirang; }
   function musicScheduler() {
     var song = currentSong();
+    /* 화면을 오래 벗어났다 돌아오면 밀린 음을 한꺼번에 쏟아내지 않게 다시 맞춰요 */
+    if (nextStepTime < audioCtx.currentTime - 0.1) nextStepTime = audioCtx.currentTime + 0.05;
     while (nextStepTime < audioCtx.currentTime + 0.35) {
       song.schedule(musicStep, nextStepTime);
       musicStep = (musicStep + 1) % song.totalSteps;
@@ -1093,8 +1106,8 @@
     var ns = stageForScore(score);
     if (ns <= evoStage) return false;
     evoStage = ns;
-    toast(EVOLUTIONS[ns].msg, ns >= 5 ? 2600 : 1900);
-    burst(player.x, basketY() - 80, ["#f2c94c", "#ffd93d", "#ff9ecb", "#ffffff", "#b39ddb"], ns >= 5 ? 90 : 46, ns >= 5 ? 380 : 280);
+    toast(EVOLUTIONS[ns].msg, ns >= 7 ? 2600 : 1900);
+    burst(player.x, basketY() - 80, ["#f2c94c", "#ffd93d", "#ff9ecb", "#ffffff", "#b39ddb"], ns >= 7 ? 90 : 46, ns >= 7 ? 380 : 280);
     popup(player.x, basketY() - 58, EVOLUTIONS[ns].name, "#d95d8f", 32);
     sndLevel();
     tone(1318.5, 0.3, "triangle", 0.12, 0.36);
@@ -1192,6 +1205,7 @@
   document.getElementById("restartBtn1").addEventListener("click", startGame);
   document.getElementById("resumeBtn").addEventListener("click", resumeGame);
   document.getElementById("homeBtn").addEventListener("click", goHome);
+  document.getElementById("homeBtn1").addEventListener("click", goHome);
 
   /* ================= 공유하기 ================= */
   var SHARE_URL = "https://vivida2026.github.io/silla-sanseongbi/";
@@ -1285,6 +1299,11 @@
   updateMusicUI();
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && state === "playing") pauseGame();
+  });
+  /* 전화·알림으로 화면을 벗어나면 자동 일시정지하고, 눌린 채 남은 키도 풀어요 */
+  window.addEventListener("blur", function () {
+    keys.left = false; keys.right = false; dragging = false;
+    if (state === "playing") pauseGame();
   });
 
   /* ================= 조작 ================= */
@@ -1388,6 +1407,11 @@
     var bonus = comboBonus(combo);
     var total = it.def.pts + bonus;
     score += total;
+    /* 최고 기록은 게임이 끝나기 전에도 바로 저장해요 (중간에 닫아도 남게) */
+    if (score > best) {
+      best = score; newRecord = true;
+      try { localStorage.setItem("gyeongju-bi-best-v1", String(best)); } catch (e) {}
+    }
     if (it.golden) {
       burst(ix, by - 16, ["#f2c94c", "#ffd93d", "#fff3a3", "#ffffff"], 42, 300);
       popup(ix, by - 92, "황금 첨성대!", "#c47b12", 30);
@@ -2236,10 +2260,10 @@
     var by = fy - basketLift();
     var bw = basketRawW();
     var st = evoStage;
-    var TOP = ["#b3a284", "#fff6e8", "#ffd93d", "#ffd93d", "#fff0f6", "#23232e"][st];
-    var SKIRT = ["#8d7c66", "#f4a9c6", "#e75480", "#cf4f9e", "#e86aa8", "#1c1c26"][st];
-    var RIBBON = ["#8d7c66", "#d6456e", "#2a9d8f", "#2a9d8f", "#d6456e", "#f2c94c"][st];
-    var SHOE = ["#7a6a58", "#f28bb4", "#d6456e", "#c93a5e", "#d6456e", "#14141c"][st];
+    var TOP = ["#b3a284", "#fff6e8", "#ffd93d", "#ffd93d", "#fff0f6", "#fff0f6", "#fff3d6", "#23232e"][st];
+    var SKIRT = ["#8d7c66", "#f4a9c6", "#e75480", "#cf4f9e", "#e86aa8", "#f28bb4", "#e8a13c", "#1c1c26"][st];
+    var RIBBON = ["#8d7c66", "#d6456e", "#2a9d8f", "#2a9d8f", "#d6456e", "#e8a13c", "#d6456e", "#f2c94c"][st];
+    var SHOE = ["#7a6a58", "#f28bb4", "#d6456e", "#c93a5e", "#d6456e", "#e86aa8", "#c47b12", "#14141c"][st];
     var hy = fy - 132;
     ctx.save();
     ctx.translate(player.x, feetY());
@@ -2250,8 +2274,8 @@
     /* 그림자 */
     ell(0, feetY() + 14, 46, 8, "rgba(60,90,60,.25)");
 
-    /* 여왕 검은 망토 (6000점부터) */
-    if (st >= 5) {
+    /* 여왕 망토 (4000점 황금 여왕은 밝은 망토, 6000점부터 검은 망토) */
+    if (st >= 6) {
       var swayC = Math.sin(timeNow * 3.2) * 5;
       ctx.beginPath();
       ctx.moveTo(-16, fy - 112);
@@ -2259,7 +2283,7 @@
       ctx.quadraticCurveTo(-24, fy - 4, 0, fy - 10);
       ctx.quadraticCurveTo(24, fy - 4, 52 - swayC, fy - 14);
       ctx.quadraticCurveTo(58 - swayC, fy - 70, 16, fy - 112);
-      ctx.closePath(); ctx.fillStyle = "#14141e"; ctx.fill();
+      ctx.closePath(); ctx.fillStyle = st >= 7 ? "#14141e" : "#fff3d6"; ctx.fill();
       ctx.strokeStyle = "#f2c94c"; ctx.lineWidth = 2.5; ctx.stroke();
     }
 
@@ -2287,7 +2311,7 @@
       rr(-34, fy - 52, 15, 13, 2, "#c2b299");
       rr(20, fy - 46, 14, 12, 2, "#7a6a58");
       rr(-8, fy - 42, 13, 11, 2, "#a89880");
-    } else if (st >= 5) {
+    } else if (st >= 7) {
       /* 검은 갑옷 치마: 겹겹이 판금 + 금테 */
       ctx.beginPath();
       ctx.moveTo(-19, fy - 94);
@@ -2314,7 +2338,9 @@
       ctx.closePath();
       if (st >= 4) {
         var sg2 = ctx.createLinearGradient(0, fy - 94, 0, fy - 16);
-        sg2.addColorStop(0, "#f28bb4"); sg2.addColorStop(1, "#9b6bc9");
+        if (st >= 6) { sg2.addColorStop(0, "#ffe9a3"); sg2.addColorStop(1, "#e8a13c"); }
+        else if (st === 5) { sg2.addColorStop(0, "#f28bb4"); sg2.addColorStop(1, "#f7c873"); }
+        else { sg2.addColorStop(0, "#f28bb4"); sg2.addColorStop(1, "#9b6bc9"); }
         ctx.fillStyle = sg2;
       } else ctx.fillStyle = SKIRT;
       ctx.fill();
@@ -2334,7 +2360,7 @@
 
     /* 저고리 */
     poly([[-15, fy - 114], [15, fy - 114], [19, fy - 90], [-19, fy - 90]], TOP);
-    if (st >= 5) {
+    if (st >= 7) {
       /* 검은 흉갑 + 금 장식 */
       ctx.beginPath();
       ctx.moveTo(-15, fy - 114); ctx.lineTo(15, fy - 114);
@@ -2374,7 +2400,7 @@
       line(48, fy - 150, bw / 2 - 10, by + 12, TOP, 16);
       circ(-bw / 2 + 14, by + 10, 7, st >= 2 ? "#f2c94c" : "#ffffff");
       circ(bw / 2 - 14, by + 10, 7, st >= 2 ? "#f2c94c" : "#ffffff");
-      if (st >= 5) {
+      if (st >= 7) {
         /* 어깨 갑옷 (폴드론) */
         [-17, 17].forEach(function (px) {
           circ(px, fy - 108, 11, "#23232e");
@@ -2460,7 +2486,7 @@
 
     /* 바구니 */
     var bh = 36;
-    poly([[-bw / 2, by], [bw / 2, by], [bw / 2 - 13, by + bh], [-bw / 2 + 13, by + bh]], st >= 5 ? "#3a3040" : "#c98f4e");
+    poly([[-bw / 2, by], [bw / 2, by], [bw / 2 - 13, by + bh], [-bw / 2 + 13, by + bh]], st >= 7 ? "#3a3040" : "#c98f4e");
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(-bw / 2, by); ctx.lineTo(bw / 2, by);
@@ -2470,7 +2496,7 @@
     for (var i = -4; i <= 4; i++) line(i * 16, by, i * 13, by + bh, "rgba(140,95,45,.65)", 3);
     [9, 19, 29].forEach(function (dy) { line(-bw / 2, by + dy, bw / 2, by + dy, "rgba(140,95,45,.5)", 3); });
     ctx.restore();
-    ell(0, by, bw / 2, 9, st >= 5 ? "#f2c94c" : "#e8b877");
+    ell(0, by, bw / 2, 9, st >= 6 ? "#f2c94c" : "#e8b877");
     ell(0, by, bw / 2 - 8, 6, "#a8743a");
     circ(-bw / 2 + 8, by + 14, 6, "#ffd9b3");
     circ(bw / 2 - 8, by + 14, 6, "#ffd9b3");
