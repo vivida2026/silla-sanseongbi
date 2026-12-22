@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/silla-sanseongbi/icon-192.png" />
+<link rel="manifest" href="https://vivida2026.github.io/silla-sanseongbi/manifest.json" />
 <title>신라 보물비</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,6 +240,52 @@
     .items { gap: 4px; margin-bottom: 12px; }
     .items span { font-size: 12.5px; padding: 2px 8px; }
     .big-btn { min-height: 54px; font-size: 24px; }
+  }
+
+  /* ---------- 퀴즈 ---------- */
+  .quiz-overlay { z-index: 65; background: rgba(58, 48, 92, .5); }
+  .quiz-panel { max-width: 500px; }
+  .quiz-badge {
+    display: inline-block;
+    background: linear-gradient(180deg, #ffe9a3, #f2c94c);
+    border: 2px solid #e0aa3e; color: #6b4a05;
+    border-radius: 999px; padding: 4px 18px;
+    font-family: "Jua", sans-serif; font-size: 19px;
+  }
+  .quiz-q {
+    font-family: "Jua", sans-serif; font-weight: 400;
+    font-size: clamp(25px, 6.5vw, 32px); line-height: 1.4;
+    color: #46356e; margin: 16px 0 20px; word-break: keep-all;
+  }
+  .quiz-choices { display: grid; gap: 11px; }
+  .quiz-choice {
+    min-height: 60px; width: 100%;
+    border: 2.5px solid #cfc0ec; border-radius: 18px; cursor: pointer;
+    background: #fff; color: #46356e;
+    font-family: inherit; font-size: 19px; font-weight: 900;
+    padding: 12px 16px; word-break: keep-all;
+  }
+  .quiz-choice:active { transform: scale(.98); }
+  .quiz-choice:disabled { cursor: default; }
+  .quiz-choice:disabled:active { transform: none; }
+  .quiz-choice.correct {
+    background: linear-gradient(180deg, #d8f5dc, #a9e6b5);
+    border-color: #3f9e57; color: #1e6b34;
+  }
+  .quiz-choice.wrong {
+    background: linear-gradient(180deg, #ffe1e1, #ffb8b8);
+    border-color: #d64545; color: #9c2b2b;
+  }
+  .quiz-choice.dim { opacity: .45; }
+  .quiz-feedback {
+    min-height: 30px; margin: 16px 0 2px;
+    font-size: 18px; font-weight: 900; color: #6d5a9e; word-break: keep-all;
+  }
+  .quiz-feedback.good { color: #1e8a46; }
+  .quiz-feedback.bad { color: #c93a3a; }
+  @media (max-width: 560px) {
+    .quiz-choice { min-height: 56px; font-size: 17.5px; }
+    .quiz-feedback { font-size: 16.5px; }
   }
 
   /* ---------- 시작 화면 (노을 진 경주) ---------- */
@@ -624,7 +671,6 @@
     .outfit-option .o-note { font-size: 12.5px; }
   }
 </style>
-<link rel="manifest" href="https://vivida2026.github.io/silla-sanseongbi/manifest.json" />
 </head>
 <body>
 <canvas id="game" role="img" aria-label="신라 보물비 게임 화면. 끌거나 좌우 버튼으로 움직여 떨어지는 경주 보물을 바구니로 받아요."></canvas>
@@ -725,7 +771,7 @@
       <section class="info-card score-card">
         <h2 class="info-title"><span class="num">2</span>보물 점수<span class="title-note">연달아 받으면 보너스</span></h2>
         <div class="items" id="itemChips"></div>
-        <p class="score-note">놓치면 콤보 초기화 · 500점마다 단계와 속도 업</p>
+        <p class="score-note">퀴즈 맞히면 +100점 · 놓치면 콤보 초기화 · 500점마다 속도 업</p>
       </section>
       <section class="info-card evo-card">
         <h2 class="info-title"><span class="num">3</span>진화 단계<span class="title-note">혼자서 끝까지</span></h2>
@@ -777,6 +823,16 @@
     <p class="sheet-sub" id="outfitSub"></p>
     <div class="outfit-list" id="outfitList"></div>
     <button class="big-btn" id="outfitClose" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- 퀴즈 -->
+<div class="overlay quiz-overlay hidden" id="quizOverlay">
+  <div class="panel quiz-panel" role="dialog" aria-modal="true" aria-label="경주 퀴즈">
+    <span class="quiz-badge">? 경주 퀴즈 · 맞히면 +100점</span>
+    <p class="quiz-q" id="quizQuestion"></p>
+    <div class="quiz-choices" id="quizChoices"></div>
+    <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
   </div>
 </div>
 
@@ -843,6 +899,30 @@
   }
   /* 가끔 떨어지는 황금 첨성대: 받으면 150점 */
   var GOLDEN = { key: "cheomseong", name: "황금 첨성대", pts: 150, ring: "#f2c94c" };
+
+  /* ================= 경주·신라 퀴즈 (보기 3개, 첫 번째가 정답) ================= */
+  var QUIZZES = [
+    { q: "첨성대를 세운 신라의 여왕은 누구일까요?", a: ["선덕여왕", "진흥왕", "문무왕"] },
+    { q: "신라의 수도 경주를 옛날에는 뭐라고 불렀을까요?", a: ["서라벌", "한성", "웅진"] },
+    { q: "불국사에 나란히 있는 두 석탑은 무엇일까요?", a: ["다보탑과 석가탑", "첨성대와 봉황대", "청운교와 백운교"] },
+    { q: "동궁과 월지는 무엇일까요?", a: ["신라 왕궁의 연못", "신라의 무덤", "신라의 시장"] },
+    { q: "천마총에서 나온 그림에 그려진 동물은 무엇일까요?", a: ["말", "호랑이", "토끼"] },
+    { q: "경주 황남빵 속에 들어가는 재료는 무엇일까요?", a: ["팥", "치즈", "고구마"] },
+    { q: "석굴암 본존불은 어떤 돌로 만들었을까요?", a: ["화강암", "대리석", "벽돌"] },
+    { q: "삼국통일을 이끈 신라의 장군은 누구일까요?", a: ["김유신 장군", "이순신 장군", "강감찬 장군"] },
+    { q: "문무왕이 묻힌 동해 바위섬의 이름은 무엇일까요?", a: ["대왕암", "독도", "울릉도"] },
+    { q: "‘신라의 미소’라고 불리는 웃는 얼굴 기와의 이름은?", a: ["수막새", "토우", "첨성대"] },
+    { q: "첨성대는 무엇을 관찰하던 곳일까요?", a: ["별과 하늘", "바다의 배", "산의 동물"] },
+    { q: "경주를 대표하는 팥빵의 이름은 무엇일까요?", a: ["황남빵", "호두과자", "붕어빵"] },
+    { q: "신라의 마지막 왕은 누구일까요?", a: ["경순왕", "선덕여왕", "진흥왕"] },
+    { q: "흙으로 빚은 작은 인형을 뭐라고 할까요?", a: ["토우", "수막새", "금관"] },
+    { q: "대릉원은 어떤 곳일까요?", a: ["신라 고분이 모인 공원", "신라의 궁궐", "신라의 항구"] },
+    { q: "석가탑은 몇 층 석탑일까요?", a: ["3층", "5층", "9층"] },
+    { q: "월정교는 무엇을 건너는 다리일까요?", a: ["강", "바다", "산"] },
+    { q: "신라 금관에 달린 초록빛 옥 장식을 뭐라고 할까요?", a: ["곡옥", "진주", "산호"] },
+    { q: "봉황이 앉은 것 같아 이름 붙은 경주의 큰 고분은?", a: ["봉황대", "천마총", "대왕암"] },
+    { q: "불국사와 석굴암은 어느 나라 시대의 유산일까요?", a: ["신라", "고려", "조선"] }
+  ];
 
   /* ================= 보물 도감 ================= */
   var TREASURE_DESC = {
@@ -933,7 +1013,7 @@
   var ctx = canvas.getContext("2d");
   var W = 0, H = 0, DPR = 1, safeBottom = 0;
 
-  var state = "ready";           // ready | playing | paused | exploding | over
+  var state = "ready";           // ready | playing | paused | quiz | exploding | over
   var score = 0, level = 1, elapsed = 0;
   var combo = 0, maxCombo = 0, caughtCount = 0;
   var best = 0, newRecord = false, overReason = "";
@@ -941,6 +1021,7 @@
 
   var items = [], particles = [], popups = [], clouds = [], streaks = [];
   var spawnTimer = 0, lastWasBomb = false, lastWasGolden = false;
+  var quizCooldown = 18, lastQuizIndex = -1, quizAnswered = false, quizTimer = null;
   var shake = 0, flashRed = 0, explodeTimer = 0;
   var player = { x: 0, targetX: 0, tilt: 0, bob: 0, blink: 0 };
   var keys = { left: false, right: false };
@@ -1029,6 +1110,9 @@
     }
   }
   function sndMiss() { tone(196, 0.28, "triangle", 0.16); tone(147, 0.34, "triangle", 0.14, 0.1); }
+  function sndQuizOpen() { tone(880, 0.16, "sine", 0.15); tone(1174.7, 0.22, "sine", 0.13, 0.1); }
+  function sndQuizRight() { [783.99, 1046.5, 1318.5].forEach(function (f, i) { tone(f, 0.24, "triangle", 0.14, i * 0.09); }); }
+  function sndQuizWrong() { tone(330, 0.26, "triangle", 0.14); tone(262, 0.34, "triangle", 0.13, 0.12); }
   function sndLevel() { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, 0.2, "triangle", 0.13, i * 0.09); }); }
   function sndOver() { [659.25, 523.25, 392, 261.63].forEach(function (f, i) { tone(f, 0.32, "triangle", 0.13, i * 0.16); }); }
   function sndBomb() {
@@ -1376,6 +1460,7 @@
   var startOverlay = document.getElementById("startOverlay");
   var pauseOverlay = document.getElementById("pauseOverlay");
   var overOverlay = document.getElementById("overOverlay");
+  var quizOverlay = document.getElementById("quizOverlay");
 
   function startGame() {
     ensureAudio();
@@ -1384,12 +1469,14 @@
     combo = 0; maxCombo = 0; caughtCount = 0;
     items = []; particles = []; popups = [];
     spawnTimer = 0.35; lastWasBomb = false; lastWasGolden = false;
+    quizCooldown = 18; quizAnswered = false; clearTimeout(quizTimer);
     shake = 0; flashRed = 0; newRecord = false;
     player.x = W / 2; player.targetX = W / 2;
     state = "playing";
     startOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     overOverlay.classList.add("hidden");
+    quizOverlay.classList.add("hidden");
     collectionOverlay.classList.add("hidden");
     outfitOverlay.classList.add("hidden");
     syncPauseBtn();
@@ -1412,6 +1499,100 @@
     state = "playing";
     pauseOverlay.classList.add("hidden");
     syncPauseBtn();
+  }
+  /* ================= 퀴즈 ================= */
+  function openQuiz(ix, by) {
+    state = "quiz";
+    quizAnswered = false;
+    keys.left = false; keys.right = false; dragging = false;
+    stopMusic();
+    burst(ix, by - 14, ["#9b6bc9", "#f2c94c", "#ff9ecb", "#ffffff"], 26, 240);
+    popup(ix, by - 62, "퀴즈!", "#6d5a9e", 32);
+    sndQuizOpen();
+    var idx = Math.floor(Math.random() * QUIZZES.length);
+    if (idx === lastQuizIndex) idx = (idx + 1) % QUIZZES.length;
+    lastQuizIndex = idx;
+    var quiz = QUIZZES[idx];
+    var choices = quiz.a.map(function (text, i) { return { text: text, right: i === 0 }; });
+    for (var i = choices.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = choices[i]; choices[i] = choices[j]; choices[j] = tmp;
+    }
+    document.getElementById("quizQuestion").textContent = quiz.q;
+    var feedback = document.getElementById("quizFeedback");
+    feedback.textContent = "보기 3개 중 하나를 골라주세요";
+    feedback.className = "quiz-feedback";
+    var box = document.getElementById("quizChoices");
+    box.innerHTML = "";
+    choices.forEach(function (choice) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-choice";
+      btn.textContent = choice.text;
+      btn.addEventListener("click", function () { answerQuiz(choice, quiz, box, feedback); });
+      box.appendChild(btn);
+    });
+    quizOverlay.classList.remove("hidden");
+    updateHUD();
+  }
+  function answerQuiz(choice, quiz, box, feedback) {
+    if (quizAnswered || state !== "quiz") return;
+    quizAnswered = true;
+    ensureAudio();
+    Array.prototype.forEach.call(box.children, function (btn) {
+      btn.disabled = true;
+      if (btn.textContent === quiz.a[0]) btn.classList.add("correct");
+      else if (btn.textContent === choice.text) btn.classList.add("wrong");
+      else btn.classList.add("dim");
+    });
+    if (choice.right) {
+      score += 100;
+      if (score > best) {
+        best = score; newRecord = true;
+        try { localStorage.setItem("gyeongju-bi-best-v1", String(best)); } catch (e) {}
+      }
+      feedback.textContent = "정답이에요! 보너스 +100점";
+      feedback.className = "quiz-feedback good";
+      burst(player.x, basketY() - 70, ["#f2c94c", "#ffd93d", "#7ed492", "#ffffff"], 44, 300);
+      sndQuizRight();
+    } else {
+      feedback.textContent = "아쉬워요! 정답은 ‘" + quiz.a[0] + "’예요";
+      feedback.className = "quiz-feedback bad";
+      sndQuizWrong();
+    }
+    updateHUD();
+    clearTimeout(quizTimer);
+    quizTimer = setTimeout(closeQuiz, 1700);
+  }
+  function closeQuiz() {
+    if (state !== "quiz") return;
+    quizOverlay.classList.add("hidden");
+    keys.left = false; keys.right = false; dragging = false;
+    /* 퀴즈 보너스로 오른 단계·진화·오늘의 도전을 게임 재개와 함께 알려요 */
+    var newLevel = 1 + Math.floor(score / 500);
+    var leveled = newLevel > level;
+    if (leveled) level = newLevel;
+    if (document.hidden) {
+      evoStage = stageForScore(score);
+      state = "paused";
+      document.getElementById("pauseScore").textContent = "지금 점수 " + score + "점 · " + level + "단계 · " + EVOLUTIONS[evoStage].name;
+      pauseOverlay.classList.remove("hidden");
+      syncPauseBtn();
+      updateHUD();
+      return;
+    }
+    state = "playing";
+    ensureAudio();
+    startMusic();
+    var evolved = checkEvolution();
+    if (leveled && !evolved) { toast(level + "단계! 더 빨라져요"); sndLevel(); }
+    if (!dailyAchieved() && score >= dailyTarget()) {
+      markDailyAchieved();
+      refreshDailyPill();
+      toast("오늘의 도전 달성! " + dailyTarget() + "점 넘었어요", 2400);
+      sndLevel();
+    }
+    updateHUD();
   }
   function gameOver(reason) {
     stopMusic();
@@ -1446,8 +1627,10 @@
     score = 0; level = 1; evoStage = 0;
     combo = 0; maxCombo = 0; caughtCount = 0;
     player.x = W / 2; player.targetX = W / 2;
+    clearTimeout(quizTimer);
     overOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
+    quizOverlay.classList.add("hidden");
     startOverlay.classList.remove("hidden");
     syncPauseBtn();
     refreshStartBest();
@@ -1577,6 +1760,7 @@
   document.getElementById("itemChips").innerHTML =
     ITEMS.map(function (i) { return "<span>" + i.name + "<i>" + i.pts + "점</i></span>"; }).join("") +
     '<span class="golden-chip">✦ 황금 첨성대<i>150점</i></span>' +
+    '<span style="border-color:#c9b8f2;background:#f3eafd;color:#5b4a8a">? 퀴즈<i style="color:#6d5a9e">맞히면 100점</i></span>' +
     '<span style="border-color:#f3b8b8;color:#d64545">폭탄<i style="color:#d64545">받으면 끝!</i></span>';
 
   document.getElementById("startBtn").addEventListener("click", startGame);
@@ -1720,6 +1904,7 @@
       if (e.key === "Escape") { closeCollection(); closeOutfits(); }
       return;
     }
+    if (state === "quiz") return;
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { keys.left = true; e.preventDefault(); }
     else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { keys.right = true; e.preventDefault(); }
     else if (e.key === " " || e.key === "Enter") {
@@ -1753,10 +1938,13 @@
     lastWasBomb = isBomb;
     var isGolden = !decorative && !isBomb && !lastWasGolden && elapsed > 12 && Math.random() < 0.045;
     lastWasGolden = isGolden;
-    var def = isBomb ? null : isGolden ? GOLDEN : pickItem();
+    /* 퀴즈는 가끔만: 처음엔 18초쯤 뒤, 그다음엔 30초에 한 번쯤 떨어져요 */
+    var isQuiz = !decorative && !isBomb && !isGolden && quizCooldown <= 0;
+    if (isQuiz) quizCooldown = 30;
+    var def = isBomb || isQuiz ? null : isGolden ? GOLDEN : pickItem();
     var margin = 52;
     items.push({
-      bomb: isBomb, golden: isGolden, def: def,
+      bomb: isBomb, golden: isGolden, quiz: isQuiz, def: def,
       x: margin + Math.random() * Math.max(60, W - margin * 2),
       y: -70,
       vy: (decorative ? 95 : d.speed) * (0.85 + Math.random() * 0.35) * (isGolden ? 1.08 : 1),
@@ -1898,6 +2086,7 @@
     if (state !== "playing") return;
 
     elapsed += dt;
+    if (quizCooldown > 0) quizCooldown -= dt;
 
     var d = difficulty();
     spawnTimer -= dt;
@@ -1914,13 +2103,13 @@
       it.y += it.vy * dt;
       it.sway += dt * 2.1;
       var ix = it.x + Math.sin(it.sway) * it.swayAmp;
-      if (it.golden && Math.random() < dt * 20) {
+      if ((it.golden || it.quiz) && Math.random() < dt * 20) {
         particles.push({
           x: ix + (Math.random() - 0.5) * 34, y: it.y + (Math.random() - 0.5) * 30,
           vx: (Math.random() - 0.5) * 40, vy: -30 - Math.random() * 50,
           life: 0.5 + Math.random() * 0.4, age: 0,
           r: 2 + Math.random() * 3,
-          color: ["#f2c94c", "#ffd93d", "#fff3a3"][Math.floor(Math.random() * 3)]
+          color: (it.quiz ? ["#9b6bc9", "#c9b8f2", "#ff9ecb"] : ["#f2c94c", "#ffd93d", "#fff3a3"])[Math.floor(Math.random() * 3)]
         });
       }
 
@@ -1935,12 +2124,21 @@
           items = [];
           return;
         }
+        if (it.quiz) {
+          items = remain.concat(items.slice(i + 1));
+          openQuiz(ix, by);
+          return;
+        }
         catchTreasure(it, ix, by);
         continue;
       }
       /* 놓치기 */
       if (it.y - r > groundY) {
-        if (!it.bomb) {
+        if (it.quiz) {
+          /* 퀴즈를 놓쳐도 콤보는 그대로예요 */
+          burst(ix, groundY, ["#c9b8f2", "#ffffff"], 10, 110);
+          popup(ix, groundY - 56, "퀴즈를 놓쳤어요", "#8a7ca8", 24);
+        } else if (!it.bomb) {
           burst(ix, groundY, ["#c8b8e8", "#a8d8a8", "#ffffff"], 12, 130);
           popup(ix, groundY - 56, "놓쳤어요", "#8a7ca8", 24);
           if (combo >= 3) popup(ix, groundY - 86, combo + "콤보 초기화", "#d6456e", 21);
@@ -2579,11 +2777,39 @@
     ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(text, x, y + 1);
   }
+  function drawQuizItem(x, y, r) {
+    var pulse = 0.5 + 0.5 * Math.sin(timeNow * 7);
+    var glow = ctx.createRadialGradient(x, y, 4, x, y, r * (2 + pulse * 0.5));
+    glow.addColorStop(0, "rgba(155,107,201," + (0.45 + pulse * 0.3) + ")");
+    glow.addColorStop(1, "rgba(155,107,201,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(x, y, r * (2 + pulse * 0.5), 0, Math.PI * 2); ctx.fill();
+    for (var i = 0; i < 4; i++) {
+      var a = timeNow * 3.4 + i * Math.PI / 2;
+      drawSparkle(x + Math.cos(a) * r * 1.5, y + Math.sin(a) * r * 1.3,
+        5 + pulse * 4, 0.55 + pulse * 0.45);
+    }
+    var bob = Math.sin(timeNow * 5) * 2;
+    ctx.save(); ctx.translate(x, y + bob);
+    ctx.beginPath(); ctx.arc(0, 0, r + 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#6d5a9e"; ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = "#f2c94c"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, r - 1, 0, Math.PI * 2);
+    ctx.fillStyle = "#8a74c2"; ctx.fill();
+    ell(-7, -10, 8, 5, "rgba(255,255,255,.35)");
+    ctx.font = (r * 1.7) + "px 'Jua', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#fff3a3";
+    ctx.fillText("?", 0, 2);
+    ctx.restore();
+    drawLabel(clamp(x, 76, W - 76), y + r + 24, "? 퀴즈 맞히면 100점", "#6d5a9e", "#fff");
+  }
   function drawItem(it) {
     var r = itemR();
     var x = it.x + Math.sin(it.sway) * it.swayAmp;
     var y = it.y;
     if (it.bomb) { drawBomb(x, y, r); return; }
+    if (it.quiz) { drawQuizItem(x, y, r); return; }
     if (it.golden) {
       /* 황금 후광 + 빙글빙글 반짝이 */
       var pulseG = 0.5 + 0.5 * Math.sin(timeNow * 7);
@@ -3081,6 +3307,5 @@
   requestAnimationFrame(frame);
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
-</body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script></body>
 </html>
