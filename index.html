@@ -126,7 +126,7 @@
 
   /* ---------- 단계 알림 ---------- */
   #toast {
-    position: fixed; left: 50%; top: 22%; z-index: 25;
+    position: fixed; left: 50%; top: 22%; z-index: 70;
     transform: translate(-50%, -50%) scale(.8);
     font-family: "Jua", sans-serif; font-size: clamp(30px, 7vw, 46px);
     color: #fff; text-shadow: 0 3px 0 #6d5a9e, 0 6px 18px rgba(70,50,120,.45);
@@ -484,6 +484,137 @@
     .start-screen .big-btn { min-height: 46px; font-size: 21px; padding: 6px 10px; }
     .start-actions .share-btn { min-height: 46px; font-size: 14.5px; padding: 6px 8px; }
   }
+
+  /* ---------- 오늘의 도전 · 도감 · 옷 고르기 입구 ---------- */
+  .extra-row {
+    display: flex; gap: 8px; justify-content: center; align-items: stretch;
+    flex-wrap: wrap; margin: 0 0 14px;
+  }
+  .daily-pill {
+    display: inline-flex; align-items: center;
+    background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,233,163,.75);
+    color: #fff3e0; border-radius: 999px; padding: 6px 15px;
+    font-size: 14.5px; font-weight: 900; white-space: nowrap;
+    text-shadow: 0 1px 6px rgba(60,25,80,.6);
+  }
+  .daily-pill b { color: #ffe9a3; margin-left: 5px; }
+  .daily-pill.done {
+    background: linear-gradient(180deg, #ffe9a3, #f2c94c);
+    border-color: #fff3c4; color: #6b4a05; text-shadow: none;
+  }
+  .daily-pill.done b { color: #6b4a05; }
+  .extra-btn {
+    min-height: 40px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,.75);
+    background: rgba(255,255,255,.92); color: #5b4a8a;
+    font-family: inherit; font-size: 15px; font-weight: 900; padding: 7px 17px;
+    box-shadow: 0 6px 16px rgba(36,20,70,.3);
+  }
+  .extra-btn:active { transform: scale(.96); }
+  .extra-btn .cnt { color: #d95d8f; margin-left: 4px; }
+  @media (max-width: 560px) {
+    .extra-row { gap: 5px; margin-bottom: 4px; flex-wrap: nowrap; }
+    .daily-pill { font-size: 12px; padding: 3px 9px; }
+    .extra-btn { min-height: 32px; font-size: 13px; padding: 4px 11px; white-space: nowrap; }
+    /* 시작 버튼이 휴대폰 아래 바에 가려지지 않게 조금씩 줄여요 */
+    .start-card { gap: 3px; }
+    .info-card { padding: 3px 8px 4px; }
+    .start-how li { padding: 4px 6px; }
+    .music-picker { padding: 4px 7px; }
+    .start-actions { margin-top: 5px; }
+  }
+
+  /* ---------- 도감 · 옷 고르기 창 ---------- */
+  .sheet-overlay { z-index: 60; }
+  .sheet-panel { max-width: 620px; text-align: left; position: relative; }
+  .sheet-close {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+    border: 2px solid #d9cdf2; background: rgba(255,255,255,.92);
+    color: #6d5a9e; font-size: 19px; font-weight: 900; font-family: inherit;
+  }
+  .sheet-close:active { transform: scale(.93); }
+  .sheet-panel h1 { text-align: center; font-size: clamp(28px, 7vw, 38px); }
+  .sheet-sub {
+    text-align: center; font-size: 15.5px; font-weight: 800;
+    color: #8a7ca8; margin: 0 0 6px; word-break: keep-all;
+  }
+  .collect-bar {
+    height: 14px; border-radius: 999px; overflow: hidden;
+    background: #e6dcf6; margin: 10px 0 16px;
+  }
+  .collect-bar i {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, #f7c873, #e85d8f);
+    border-radius: 999px; transition: width .4s ease;
+  }
+  .collect-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin: 0 0 16px;
+  }
+  .collect-card {
+    display: flex; gap: 10px; align-items: center;
+    background: rgba(255,255,255,.88); border: 2px solid #e6dcf6;
+    border-radius: 18px; padding: 9px 11px;
+  }
+  .collect-card canvas { width: 58px; height: 58px; flex: none; }
+  .collect-card .c-name {
+    font-size: 16px; font-weight: 900; color: #46356e; line-height: 1.25;
+  }
+  .collect-card .c-name .c-pts { color: #d95d8f; font-size: 13px; margin-left: 4px; white-space: nowrap; }
+  .collect-card .c-desc {
+    font-size: 13px; font-weight: 700; color: #665a86;
+    line-height: 1.45; margin-top: 2px; word-break: keep-all;
+  }
+  .collect-card .c-count {
+    display: inline-block; margin-top: 4px;
+    background: #fff3d6; border: 1.5px solid #f2c94c; color: #8a6414;
+    border-radius: 999px; padding: 1px 10px; font-size: 12.5px; font-weight: 900;
+  }
+  .collect-card.locked { background: rgba(240,236,248,.7); }
+  .collect-card.locked canvas { filter: grayscale(1); opacity: .32; }
+  .collect-card.locked .c-name, .collect-card.locked .c-desc { color: #a79cc0; }
+  .collect-card.locked .c-count {
+    background: transparent; border-color: #cfc0ec; color: #a79cc0;
+  }
+  .collect-card.golden-card { border-color: #f2c94c; background: linear-gradient(180deg, #fffaf0, #fff0cf); }
+  .outfit-list { display: grid; gap: 10px; margin: 6px 0 16px; }
+  .outfit-option {
+    display: flex; align-items: center; gap: 13px; width: 100%;
+    background: rgba(255,255,255,.88); border: 2.5px solid #e6dcf6;
+    border-radius: 20px; padding: 10px 15px; cursor: pointer;
+    font-family: inherit; text-align: left;
+  }
+  .outfit-option:active { transform: scale(.985); }
+  .outfit-option.selected {
+    border-color: #d95d8f; background: linear-gradient(180deg, #fff7fa, #fdeaf2);
+    box-shadow: 0 6px 18px rgba(217,93,143,.25);
+  }
+  .outfit-option:disabled { cursor: default; opacity: .72; }
+  .outfit-option:disabled:active { transform: none; }
+  .dress-swatch {
+    width: 44px; height: 52px; flex: none; position: relative;
+    clip-path: polygon(38% 0, 62% 0, 72% 34%, 100% 100%, 0 100%, 28% 34%);
+  }
+  .outfit-option .o-name { font-size: 18px; font-weight: 900; color: #46356e; }
+  .outfit-option .o-note { font-size: 13.5px; font-weight: 700; color: #8a7ca8; margin-top: 1px; word-break: keep-all; }
+  .outfit-option .o-state {
+    margin-left: auto; flex: none; white-space: nowrap;
+    font-size: 14px; font-weight: 900; color: #d95d8f;
+  }
+  .outfit-option .o-state.lock { color: #a79cc0; }
+  @media (max-width: 560px) {
+    .collect-grid { grid-template-columns: 1fr; gap: 7px; }
+    .collect-card { padding: 7px 10px; border-radius: 15px; }
+    .collect-card canvas { width: 50px; height: 50px; }
+    .collect-card .c-name { font-size: 15px; }
+    .collect-card .c-desc { font-size: 12.5px; }
+    .sheet-sub { font-size: 13.5px; }
+    .outfit-option { padding: 8px 12px; gap: 10px; border-radius: 16px; }
+    .dress-swatch { width: 36px; height: 44px; }
+    .outfit-option .o-name { font-size: 16px; }
+    .outfit-option .o-note { font-size: 12.5px; }
+  }
 </style>
 <link rel="manifest" href="https://vivida2026.github.io/silla-sanseongbi/manifest.json" />
 </head>
@@ -568,6 +699,11 @@
     </div>
     <h1 class="start-title">신라 보물비</h1>
     <p class="start-sub">노을 진 하늘에서 경주 보물이 비처럼 내려와요</p>
+    <div class="extra-row">
+      <span class="daily-pill" id="dailyPill">오늘의 도전<b></b></span>
+      <button class="extra-btn" id="collectionBtn" type="button">보물 도감<span class="cnt" id="collectionCnt"></span></button>
+      <button class="extra-btn" id="outfitBtn" type="button">옷 고르기</button>
+    </div>
     <div class="start-card">
       <section class="info-card how-card">
         <h2 class="info-title"><span class="num">1</span>이렇게 해요</h2>
@@ -612,6 +748,29 @@
   </div>
 </div>
 
+<!-- 보물 도감 -->
+<div class="overlay sheet-overlay hidden" id="collectionOverlay">
+  <div class="panel sheet-panel" role="dialog" aria-modal="true" aria-label="보물 도감">
+    <button class="sheet-close" id="collectionCloseTop" type="button" aria-label="도감 닫기">✕</button>
+    <h1>보물 도감</h1>
+    <p class="sheet-sub" id="collectionSub"></p>
+    <div class="collect-bar"><i id="collectionBarFill"></i></div>
+    <div class="collect-grid" id="collectionGrid"></div>
+    <button class="big-btn" id="collectionClose" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- 여왕 옷 고르기 -->
+<div class="overlay sheet-overlay hidden" id="outfitOverlay">
+  <div class="panel sheet-panel" role="dialog" aria-modal="true" aria-label="여왕 옷 고르기">
+    <button class="sheet-close" id="outfitCloseTop" type="button" aria-label="옷 고르기 닫기">✕</button>
+    <h1>여왕 옷 고르기</h1>
+    <p class="sheet-sub" id="outfitSub"></p>
+    <div class="outfit-list" id="outfitList"></div>
+    <button class="big-btn" id="outfitClose" type="button">닫기</button>
+  </div>
+</div>
+
 <!-- 일시정지 -->
 <div class="overlay hidden" id="pauseOverlay">
   <div class="panel">
@@ -636,7 +795,8 @@
       <div class="stat-box combo"><span class="stat-lab">최고 콤보</span><b id="statCombo">0</b></div>
       <div class="stat-box best"><span class="stat-lab">최고 점수</span><b id="statBest">0점</b></div>
     </div>
-    <p class="best-line" id="overBest"></p>
+    <p class="best-line" id="overBest" style="margin-bottom:2px"></p>
+    <p class="best-line" id="overDaily" style="margin-top:0"></p>
     <button class="big-btn" id="againBtn" type="button">다시 하기</button>
     <button class="ghost-btn" id="homeBtn" type="button">처음 화면으로</button>
     <button class="ghost-btn share-btn" id="shareBtnOver" type="button">공유하기</button>
@@ -674,6 +834,90 @@
   }
   /* 가끔 떨어지는 황금 첨성대: 받으면 150점 */
   var GOLDEN = { key: "cheomseong", name: "황금 첨성대", pts: 150, ring: "#f2c94c" };
+
+  /* ================= 보물 도감 ================= */
+  var TREASURE_DESC = {
+    cheomseong: "신라 선덕여왕 때 세운, 동양에서 가장 오래된 천문대예요.",
+    bread: "1939년 경주 황남동에서 시작된 경주의 대표 팥빵이에요.",
+    dabotap: "불국사에 있는 화려한 석탑으로, 국보예요.",
+    seokgatap: "불국사의 단정한 3층 석탑으로, 국보예요.",
+    bonghwang: "봉황이 앉은 것 같아 이름 붙은 신라의 큰 고분이에요.",
+    cheonma: "천마도가 나온 신라의 큰 고분이에요.",
+    tou: "흙으로 빚은 작은 인형으로, 신라인의 삶을 보여줘요.",
+    munmu: "문무왕이 바다에 묻힌 동해의 바위섬 대왕암이에요.",
+    girimsa: "함월산 자락에 자리한 천년 고찰이에요.",
+    wolji: "신라 왕궁의 연못으로, 밤 경치가 아름다워요.",
+    buddha: "신라 불교 예술의 아름다움을 보여주는 부처님이에요.",
+    general: "삼국통일을 이끈 신라의 명장이에요.",
+    queen: "신라 최초의 여왕으로, 첨성대를 세웠어요.",
+    sumaksae: "‘신라의 미소’라 불리는 웃는 얼굴의 기와예요.",
+    seokguram: "화강암 석굴 안에 본존불이 앉아 있는 국보예요.",
+    bulguksa: "신라 불교 예술의 꽃으로, 유네스코 세계유산이에요.",
+    golden: "가끔 반짝이며 떨어지는 특별한 첨성대예요."
+  };
+  var COLLECTION_DEFS = ITEMS.map(function (i) {
+    return { key: i.key, name: i.name, pts: i.pts, golden: false };
+  }).concat([{ key: "golden", name: "황금 첨성대", pts: 150, golden: true }]);
+  var collection = {};
+  try {
+    var savedCollection = JSON.parse(localStorage.getItem("gyeongju-bi-collection-v1") || "{}");
+    if (savedCollection && typeof savedCollection === "object") collection = savedCollection;
+  } catch (e) { collection = {}; }
+  function collectionCount(key) { return collection[key] || 0; }
+  function collectedKinds() {
+    return COLLECTION_DEFS.filter(function (d) { return collectionCount(d.key) > 0; }).length;
+  }
+  /* 받은 보물을 도감에 기록해요. 처음 받은 보물이면 true를 돌려줘요 */
+  function recordCollection(it) {
+    var key = it.golden ? "golden" : it.def.key;
+    var isNew = !collection[key];
+    collection[key] = (collection[key] || 0) + 1;
+    try { localStorage.setItem("gyeongju-bi-collection-v1", JSON.stringify(collection)); } catch (e) {}
+    return isNew;
+  }
+
+  /* ================= 오늘의 도전 ================= */
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+  /* 날짜마다 800~2000점 사이에서 목표가 바뀌어요 */
+  function dailyTarget() {
+    var d = new Date();
+    var seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return 800 + (seed % 13) * 100;
+  }
+  var dailyDoneDate = "";
+  try { dailyDoneDate = localStorage.getItem("gyeongju-bi-daily-v1") || ""; } catch (e) {}
+  function dailyAchieved() { return dailyDoneDate === todayKey(); }
+  function markDailyAchieved() {
+    dailyDoneDate = todayKey();
+    try { localStorage.setItem("gyeongju-bi-daily-v1", dailyDoneDate); } catch (e) {}
+  }
+
+  /* ================= 여왕 옷 고르기 ================= */
+  var OUTFITS = [
+    { id: "basic",    name: "기본 옷",   need: 0,    top: null,      skirt: "#f4a9c6", skirt2: "#f28bb4", ribbon: "#d6456e", shoe: "#f28bb4",
+      note: "진화할 때마다 옷이 화려해져요" },
+    { id: "lavender", name: "라벤더 옷", need: 500,  top: "#f3eafd", skirt: "#9b6bc9", skirt2: "#c9b8f2", ribbon: "#6d5a9e", shoe: "#8a74c2",
+      note: "포근한 보라빛 치마" },
+    { id: "pink",     name: "분홍 옷",   need: 1000, top: "#fff0f6", skirt: "#f28bb4", skirt2: "#ffb7d5", ribbon: "#d6456e", shoe: "#e85d8f",
+      note: "벚꽃처럼 화사한 분홍 치마" },
+    { id: "sky",      name: "하늘 옷",   need: 2000, top: "#eaf4ff", skirt: "#6db6e4", skirt2: "#a8d8f8", ribbon: "#3d7ea6", shoe: "#4a7fb8",
+      note: "맑은 하늘빛 치마" },
+    { id: "gold",     name: "황금 옷",   need: 4000, top: "#fff6d8", skirt: "#e8a13c", skirt2: "#ffe9a3", ribbon: "#c47b12", shoe: "#c98f2e",
+      note: "여왕답게 빛나는 황금 치마" }
+  ];
+  var outfitId = "basic";
+  try {
+    var savedOutfit = localStorage.getItem("gyeongju-bi-outfit-v1");
+    if (OUTFITS.some(function (o) { return o.id === savedOutfit; })) outfitId = savedOutfit;
+  } catch (e) {}
+  function currentOutfit() {
+    for (var i = 0; i < OUTFITS.length; i++) if (OUTFITS[i].id === outfitId) return OUTFITS[i];
+    return OUTFITS[0];
+  }
 
   /* ================= 상태 ================= */
   var canvas = document.getElementById("game");
@@ -1132,6 +1376,8 @@
     startOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     overOverlay.classList.add("hidden");
+    collectionOverlay.classList.add("hidden");
+    outfitOverlay.classList.add("hidden");
     syncPauseBtn();
     updateHUD();
     toast("경주가 내려와요!");
@@ -1170,6 +1416,10 @@
     document.getElementById("statCombo").textContent = maxCombo > 0 ? maxCombo + "콤보" : "0";
     document.getElementById("statBest").textContent = best + "점";
     document.getElementById("overBest").textContent = "도달한 모습: " + EVOLUTIONS[evoStage].name + " · " + level + "단계까지 갔어요";
+    document.getElementById("overDaily").textContent = dailyAchieved()
+      ? "오늘의 도전 " + dailyTarget() + "점 달성했어요 ✓"
+      : "오늘의 도전은 " + dailyTarget() + "점 · " + Math.max(0, dailyTarget() - score) + "점 남았어요";
+    refreshStartBest();
     overOverlay.classList.remove("hidden");
     syncPauseBtn();
     updateHUD();
@@ -1192,7 +1442,122 @@
   function refreshStartBest() {
     document.getElementById("startBest").textContent =
       best > 0 ? "최고 점수 " + best + "점" : "";
+    refreshDailyPill();
+    document.getElementById("collectionCnt").textContent =
+      collectedKinds() + "/" + COLLECTION_DEFS.length;
   }
+  function refreshDailyPill() {
+    var pill = document.getElementById("dailyPill");
+    if (dailyAchieved()) {
+      pill.classList.add("done");
+      pill.innerHTML = "도전 달성! ✓<b>" + dailyTarget() + "점</b>";
+    } else {
+      pill.classList.remove("done");
+      pill.innerHTML = "오늘의 도전<b>" + dailyTarget() + "점</b>";
+    }
+  }
+
+  /* ================= 보물 도감 창 ================= */
+  var collectionOverlay = document.getElementById("collectionOverlay");
+  var outfitOverlay = document.getElementById("outfitOverlay");
+  function sheetOpen() {
+    return !collectionOverlay.classList.contains("hidden") ||
+           !outfitOverlay.classList.contains("hidden");
+  }
+  function renderCollection() {
+    var kinds = collectedKinds(), total = COLLECTION_DEFS.length;
+    document.getElementById("collectionSub").textContent =
+      kinds >= total
+        ? "경주 보물을 전부 모았어요! 대단해요"
+        : "받은 보물이 여기에 모여요 · " + kinds + " / " + total + "종 모았어요";
+    document.getElementById("collectionBarFill").style.width =
+      Math.round(kinds / total * 100) + "%";
+    var grid = document.getElementById("collectionGrid");
+    grid.innerHTML = "";
+    var mainCtx = ctx;
+    COLLECTION_DEFS.forEach(function (def) {
+      var count = collectionCount(def.key);
+      var card = document.createElement("div");
+      card.className = "collect-card" + (count > 0 ? "" : " locked") +
+        (def.golden ? " golden-card" : "");
+      var icon = document.createElement("canvas");
+      icon.width = 116; icon.height = 116;
+      icon.setAttribute("aria-hidden", "true");
+      var info = document.createElement("div");
+      info.innerHTML =
+        '<div class="c-name">' + def.name +
+          '<span class="c-pts">' + def.pts + "점</span></div>" +
+        '<div class="c-desc">' + TREASURE_DESC[def.key] + "</div>" +
+        '<span class="c-count">' +
+          (count > 0 ? count + "번 받았어요" : "아직 못 받았어요") + "</span>";
+      card.appendChild(icon);
+      card.appendChild(info);
+      grid.appendChild(card);
+      /* 게임 속 보물 그림을 그대로 그려요 */
+      ctx = icon.getContext("2d");
+      ctx.translate(58, 58);
+      ctx.scale(1.55, 1.55);
+      drawIcon(def.golden ? "cheomseong" : def.key, def.golden);
+    });
+    ctx = mainCtx;
+  }
+  function openCollection() {
+    renderCollection();
+    collectionOverlay.classList.remove("hidden");
+  }
+  function closeCollection() {
+    collectionOverlay.classList.add("hidden");
+    refreshStartBest();
+  }
+
+  /* ================= 여왕 옷 고르기 창 ================= */
+  function renderOutfits() {
+    document.getElementById("outfitSub").textContent =
+      "최고 점수가 오를수록 새 옷이 열려요 · 지금 최고 " + best + "점 · 공주 옷부터 색이 바뀌어요";
+    var list = document.getElementById("outfitList");
+    list.innerHTML = "";
+    OUTFITS.forEach(function (outfit) {
+      var unlocked = best >= outfit.need;
+      var selected = outfit.id === outfitId;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "outfit-option" + (selected ? " selected" : "");
+      btn.disabled = !unlocked;
+      btn.setAttribute("aria-pressed", selected ? "true" : "false");
+      btn.innerHTML =
+        '<span class="dress-swatch" style="background:linear-gradient(180deg,' +
+          (outfit.top || "#fff6e8") + " 0 30%," + outfit.skirt + " 34%," + outfit.skirt2 + ' 100%)"></span>' +
+        '<span><span class="o-name">' + outfit.name + "</span>" +
+        '<span class="o-note" style="display:block">' +
+          (unlocked ? outfit.note : "최고 " + outfit.need + "점을 넘으면 열려요") +
+        "</span></span>" +
+        '<span class="o-state' + (unlocked ? "" : " lock") + '">' +
+          (selected ? "입는 중 ✓" : unlocked ? "입기" : "잠김") + "</span>";
+      btn.addEventListener("click", function () {
+        outfitId = outfit.id;
+        try { localStorage.setItem("gyeongju-bi-outfit-v1", outfitId); } catch (e) {}
+        renderOutfits();
+        toast(outfit.name + "으로 갈아입었어요");
+      });
+      list.appendChild(btn);
+    });
+  }
+  function openOutfits() {
+    renderOutfits();
+    outfitOverlay.classList.remove("hidden");
+  }
+  function closeOutfits() { outfitOverlay.classList.add("hidden"); }
+  document.getElementById("collectionBtn").addEventListener("click", openCollection);
+  document.getElementById("collectionClose").addEventListener("click", closeCollection);
+  document.getElementById("collectionCloseTop").addEventListener("click", closeCollection);
+  document.getElementById("outfitBtn").addEventListener("click", openOutfits);
+  document.getElementById("outfitClose").addEventListener("click", closeOutfits);
+  document.getElementById("outfitCloseTop").addEventListener("click", closeOutfits);
+  [collectionOverlay, outfitOverlay].forEach(function (overlay) {
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) overlay.classList.add("hidden");
+    });
+  });
 
   /* 시작 화면 보물 칩 */
   document.getElementById("itemChips").innerHTML =
@@ -1337,6 +1702,10 @@
   bindHold("btnRight", "right");
 
   window.addEventListener("keydown", function (e) {
+    if (sheetOpen()) {
+      if (e.key === "Escape") { closeCollection(); closeOutfits(); }
+      return;
+    }
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { keys.left = true; e.preventDefault(); }
     else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { keys.right = true; e.preventDefault(); }
     else if (e.key === " " || e.key === "Enter") {
@@ -1407,6 +1776,7 @@
     var bonus = comboBonus(combo);
     var total = it.def.pts + bonus;
     score += total;
+    var isNewTreasure = recordCollection(it);
     /* 최고 기록은 게임이 끝나기 전에도 바로 저장해요 (중간에 닫아도 남게) */
     if (score > best) {
       best = score; newRecord = true;
@@ -1435,6 +1805,18 @@
     if (leveled) {
       if (evolved) popup(player.x, basketY() - 134, level + "단계! 더 빨라져요", "#6d5a9e", 26);
       else { toast(level + "단계! 더 빨라져요"); sndLevel(); }
+    }
+    if (isNewTreasure) {
+      popup(ix, by - 122, "도감에 새 보물!", "#2a9d8f", 24);
+    }
+    /* 오늘의 도전 달성 */
+    if (!dailyAchieved() && score >= dailyTarget()) {
+      markDailyAchieved();
+      refreshDailyPill();
+      toast("오늘의 도전 달성! " + dailyTarget() + "점 넘었어요", 2400);
+      burst(player.x, basketY() - 90, ["#f2c94c", "#ffd93d", "#ff9ecb", "#ffffff"], 60, 320);
+      sndLevel();
+      tone(1568, 0.32, "triangle", 0.12, 0.36);
     }
     updateHUD();
     if (combo >= 2) popComboPill();
@@ -2264,6 +2646,12 @@
     var SKIRT = ["#8d7c66", "#f4a9c6", "#e75480", "#cf4f9e", "#e86aa8", "#f28bb4", "#e8a13c", "#1c1c26"][st];
     var RIBBON = ["#8d7c66", "#d6456e", "#2a9d8f", "#2a9d8f", "#d6456e", "#e8a13c", "#d6456e", "#f2c94c"][st];
     var SHOE = ["#7a6a58", "#f28bb4", "#d6456e", "#c93a5e", "#d6456e", "#e86aa8", "#c47b12", "#14141c"][st];
+    /* 고른 옷 색: 누더기 소녀와 검은 갑옷 여왕은 원래 모습 그대로, 공주·황금 여왕 옷에 입혀요 */
+    var outfit = currentOutfit();
+    var wearingOutfit = outfit.id !== "basic" && st >= 1 && st < 7;
+    if (wearingOutfit) {
+      TOP = outfit.top; SKIRT = outfit.skirt; RIBBON = outfit.ribbon; SHOE = outfit.shoe;
+    }
     var hy = fy - 132;
     ctx.save();
     ctx.translate(player.x, feetY());
@@ -2283,7 +2671,7 @@
       ctx.quadraticCurveTo(-24, fy - 4, 0, fy - 10);
       ctx.quadraticCurveTo(24, fy - 4, 52 - swayC, fy - 14);
       ctx.quadraticCurveTo(58 - swayC, fy - 70, 16, fy - 112);
-      ctx.closePath(); ctx.fillStyle = st >= 7 ? "#14141e" : "#fff3d6"; ctx.fill();
+      ctx.closePath(); ctx.fillStyle = st >= 7 ? "#14141e" : wearingOutfit ? outfit.top : "#fff3d6"; ctx.fill();
       ctx.strokeStyle = "#f2c94c"; ctx.lineWidth = 2.5; ctx.stroke();
     }
 
@@ -2338,7 +2726,8 @@
       ctx.closePath();
       if (st >= 4) {
         var sg2 = ctx.createLinearGradient(0, fy - 94, 0, fy - 16);
-        if (st >= 6) { sg2.addColorStop(0, "#ffe9a3"); sg2.addColorStop(1, "#e8a13c"); }
+        if (wearingOutfit) { sg2.addColorStop(0, outfit.skirt2); sg2.addColorStop(1, outfit.skirt); }
+        else if (st >= 6) { sg2.addColorStop(0, "#ffe9a3"); sg2.addColorStop(1, "#e8a13c"); }
         else if (st === 5) { sg2.addColorStop(0, "#f28bb4"); sg2.addColorStop(1, "#f7c873"); }
         else { sg2.addColorStop(0, "#f28bb4"); sg2.addColorStop(1, "#9b6bc9"); }
         ctx.fillStyle = sg2;
