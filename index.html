@@ -24,7 +24,7 @@
 
   .byline {
     position: fixed; top: 6px; right: 14px; z-index: 50;
-    font-size: 12px; font-weight: 700; letter-spacing: .04em;
+    font-size: 13.5px; font-weight: 700; letter-spacing: .04em;
     color: rgba(90, 74, 120, .75); pointer-events: none;
     background: rgba(255,255,255,.45); padding: 2px 10px; border-radius: 999px;
   }
@@ -60,10 +60,10 @@
   .icon-btn.muted { color: #b9b0cc; text-decoration: line-through; }
   @media (max-width: 560px) {
     .hud { gap: 3px; padding: 30px 5px 0; }
-    .chip { padding: 3px 7px; font-size: 13px; }
-    .chip .lab { font-size: 11px; margin-right: 2px; }
-    .chip b { font-size: 16px; }
-    .icon-btn { min-width: 37px; min-height: 40px; font-size: 14px; padding: 0 5px; }
+    .chip { padding: 3px 7px; font-size: 14.5px; }
+    .chip .lab { font-size: 13.5px; margin-right: 2px; }
+    .chip b { font-size: 18px; }
+    .icon-btn { min-width: 38px; min-height: 44px; font-size: 15px; padding: 0 5px; }
   }
   /* 좁은 화면에서 네 자리 점수까지 겹치지 않게 최고 점수 칩은 접어요 (첫·끝 화면에 보여요) */
   @media (max-width: 430px) {
@@ -79,7 +79,7 @@
     pointer-events: none; white-space: nowrap;
   }
   @media (max-width: 560px) {
-    .stage-pill { top: 74px; left: 6px; font-size: 12.5px; padding: 2px 9px; }
+    .stage-pill { top: 78px; left: 6px; font-size: 14px; padding: 3px 10px; }
   }
 
   .combo-pill {
@@ -102,7 +102,7 @@
   }
   @media (max-width: 560px) {
     /* 진화 안내 알약과 겹치지 않게 한 줄 아래에 둬요 */
-    .combo-pill { top: 108px; right: 6px; font-size: 14px; padding: 2px 10px; }
+    .combo-pill { top: 112px; right: 6px; font-size: 15.5px; padding: 3px 11px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .combo-pill.pop { animation: none; }
@@ -229,16 +229,16 @@
   @media (max-width: 560px) {
     .over-stats { gap: 6px; }
     .stat-box { padding: 7px 2px 6px; border-radius: 15px; }
-    .stat-box .stat-lab { font-size: 12px; }
+    .stat-box .stat-lab { font-size: 13.5px; }
     .stat-box b { font-size: 22px; }
   }
   @media (max-width: 560px) {
     .panel { padding: 16px 16px 14px; border-radius: 24px; }
     .panel h1 { font-size: 36px; }
-    .panel .sub { font-size: 15px; margin-bottom: 10px; }
-    .how { font-size: 14px; line-height: 1.55; padding: 10px 13px; margin-bottom: 10px; }
+    .panel .sub { font-size: 16px; margin-bottom: 10px; }
+    .how { font-size: 15.5px; line-height: 1.6; padding: 10px 13px; margin-bottom: 10px; }
     .items { gap: 4px; margin-bottom: 12px; }
-    .items span { font-size: 12.5px; padding: 2px 8px; }
+    .items span { font-size: 13.5px; padding: 3px 9px; }
     .big-btn { min-height: 54px; font-size: 24px; }
   }
 
@@ -317,7 +317,7 @@
   .start-content {
     position: relative; z-index: 1;
     width: 100%; max-width: 600px;
-    padding: 34px 20px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    padding: 34px 20px calc(118px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     text-align: center;
   }
   .start-badge {
@@ -398,7 +398,7 @@
   }
   .start-how b { display: block; font-size: 15.5px; font-weight: 900; margin: 2px 0 1px; }
   .start-how small {
-    display: block; font-size: 12.5px; font-weight: 700;
+    display: block; font-size: 13.5px; font-weight: 700;
     line-height: 1.4; color: #665a86; word-break: keep-all;
   }
   .start-how li.bomb-tile { background: #fff5f5; border-color: #f3b8b8; }
@@ -420,7 +420,7 @@
     word-break: keep-all;
   }
   @media (max-width: 560px) {
-    .score-note { font-size: 11px; margin-top: 3px; }
+    .score-note { font-size: 13.5px; margin-top: 5px; }
   }
   .evo-list {
     margin: 0; padding: 0; list-style: none;
@@ -481,13 +481,22 @@
     box-shadow: 0 5px 14px rgba(109,90,158,.35);
   }
   @media (max-width: 560px) {
-    .music-picker { gap: 7px; padding: 5px 8px; border-radius: 16px; border-width: 2px; }
-    .music-picker .music-lab { font-size: 14px; }
+    .music-picker { gap: 7px; padding: 6px 8px; border-radius: 16px; border-width: 2px; }
+    .music-picker .music-lab { font-size: 15px; }
     .music-picker .music-lab::before, .music-picker .music-lab::after { content: none; }
     .music-options { gap: 5px; }
-    .music-options button { min-height: 32px; font-size: 14px; padding: 3px; }
+    .music-options button { min-height: 42px; font-size: 15.5px; padding: 4px; }
   }
-  .start-actions { display: flex; gap: 10px; margin-top: 16px; align-items: stretch; }
+  .start-actions {
+    display: flex; gap: 10px; margin-top: 16px; align-items: stretch;
+    position: fixed; z-index: 6; left: 50%; transform: translateX(-50%);
+    width: min(560px, calc(100% - 24px));
+    bottom: calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    padding: 8px; border-radius: 30px;
+    background: linear-gradient(180deg, #3a2a63, #241a45);
+    border: 1.5px solid rgba(255,233,163,.55);
+    box-shadow: 0 -6px 24px rgba(20,12,45,.45), 0 14px 30px rgba(20,12,45,.4);
+  }
   .start-actions .big-btn { flex: 2.2; }
   .start-actions .share-btn { flex: 1; margin-top: 0; font-size: 18px; }
   .start-screen .big-btn {
@@ -506,38 +515,38 @@
     .start-screen .big-btn { animation: none; }
   }
   @media (max-width: 560px) {
-    .start-content { padding: 2px 12px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-    .start-badge { font-size: 11.5px; padding: 1px 10px; }
-    .start-screen .best-line { font-size: 12px; padding: 1px 10px; }
-    .start-title { font-size: 27px; margin: 0; }
-    .start-sub { font-size: 12.5px; margin: 0 0 2px; }
+    .start-content { padding: 6px 12px calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .start-badge { font-size: 13px; padding: 2px 11px; }
+    .start-screen .best-line { font-size: 13.5px; padding: 2px 11px; }
+    .start-title { font-size: 34px; margin: 2px 0 0; }
+    .start-sub { font-size: 15px; margin: 2px 0 6px; }
     .start-card { gap: 4px; }
     .info-card { padding: 4px 9px 5px; border-radius: 18px; border-width: 2px; }
-    .info-title { font-size: 15px; margin-bottom: 3px; gap: 6px; }
-    .info-title .num { width: 20px; height: 20px; font-size: 12px; }
-    .info-title .title-note { font-size: 10.5px; }
+    .info-title { font-size: 17.5px; margin-bottom: 5px; gap: 6px; }
+    .info-title .num { width: 23px; height: 23px; font-size: 13.5px; }
+    .info-title .title-note { font-size: 13.5px; }
     .start-how { grid-template-columns: 1fr 1fr; gap: 5px; }
     .start-how li {
       display: flex; align-items: center; gap: 7px;
       padding: 5px 7px; border-radius: 13px; text-align: left;
     }
-    .start-how .how-icon { font-size: 13px; width: 30px; flex: none; text-align: center; white-space: nowrap; }
-    .start-how b { font-size: 13.5px; margin: 0; }
-    .start-how small { font-size: 11.5px; line-height: 1.3; }
-    .score-card .items { gap: 3px; }
-    .score-card .items span { font-size: 10.5px; padding: 1px 5px; line-height: 1.45; }
-    .evo-list { gap: 3px; }
-    .evo-list li { font-size: 12.5px; gap: 5px; padding: 1px 8px 1px 4px; line-height: 1.32; }
-    .evo-list b { font-size: 11.5px; min-width: 46px; padding: 0 6px; }
+    .start-how .how-icon { font-size: 15px; width: 32px; flex: none; text-align: center; white-space: nowrap; }
+    .start-how b { font-size: 15.5px; margin: 0; }
+    .start-how small { font-size: 13.5px; line-height: 1.35; }
+    .score-card .items { gap: 5px; }
+    .score-card .items span { font-size: 13px; padding: 3px 8px; line-height: 1.45; }
+    .evo-list { gap: 5px; }
+    .evo-list li { font-size: 14.5px; gap: 6px; padding: 4px 9px 4px 5px; line-height: 1.35; }
+    .evo-list b { font-size: 13px; min-width: 52px; padding: 1px 7px; }
     .evo-list li.queen {
       grid-column: 1 / -1; flex-wrap: wrap; justify-content: center;
       white-space: normal; text-align: center;
-      font-size: 13px; padding: 4px 6px; border-radius: 16px; line-height: 1.35;
+      font-size: 15px; padding: 6px 8px; border-radius: 16px; line-height: 1.35;
     }
-    .evo-note { font-size: 11.5px; margin-top: 5px; }
+    .evo-note { font-size: 13px; margin-top: 5px; }
     .start-actions { gap: 8px; margin-top: 6px; }
-    .start-screen .big-btn { min-height: 46px; font-size: 21px; padding: 6px 10px; }
-    .start-actions .share-btn { min-height: 46px; font-size: 14.5px; padding: 6px 8px; }
+    .start-screen .big-btn { min-height: 56px; font-size: 25px; padding: 8px 10px; }
+    .start-actions .share-btn { min-height: 56px; font-size: 16.5px; padding: 8px 8px; }
   }
 
   /* ---------- 오늘의 도전 · 도감 · 옷 고르기 입구 ---------- */
@@ -568,9 +577,9 @@
   .extra-btn:active { transform: scale(.96); }
   .extra-btn .cnt { color: #d95d8f; margin-left: 4px; }
   @media (max-width: 560px) {
-    .extra-row { gap: 5px; margin-bottom: 4px; flex-wrap: nowrap; }
-    .daily-pill { font-size: 12px; padding: 3px 9px; }
-    .extra-btn { min-height: 32px; font-size: 13px; padding: 4px 11px; white-space: nowrap; }
+    .extra-row { gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .daily-pill { font-size: 13.5px; padding: 6px 11px; }
+    .extra-btn { min-height: 42px; font-size: 14.5px; padding: 6px 13px; white-space: nowrap; }
     /* 시작 버튼이 휴대폰 아래 바에 가려지지 않게 조금씩 줄여요 */
     .start-card { gap: 3px; }
     .info-card { padding: 3px 8px 4px; }
@@ -624,7 +633,7 @@
   .collect-card .c-count {
     display: inline-block; margin-top: 4px;
     background: #fff3d6; border: 1.5px solid #f2c94c; color: #8a6414;
-    border-radius: 999px; padding: 1px 10px; font-size: 12.5px; font-weight: 900;
+    border-radius: 999px; padding: 1px 10px; font-size: 13.5px; font-weight: 900;
   }
   .collect-card.locked { background: rgba(240,236,248,.7); }
   .collect-card.locked canvas { filter: grayscale(1); opacity: .32; }
@@ -662,13 +671,77 @@
     .collect-grid { grid-template-columns: 1fr; gap: 7px; }
     .collect-card { padding: 7px 10px; border-radius: 15px; }
     .collect-card canvas { width: 50px; height: 50px; }
-    .collect-card .c-name { font-size: 15px; }
-    .collect-card .c-desc { font-size: 12.5px; }
-    .sheet-sub { font-size: 13.5px; }
+    .collect-card .c-name { font-size: 16.5px; }
+    .collect-card .c-desc { font-size: 14px; }
+    .sheet-sub { font-size: 15px; }
     .outfit-option { padding: 8px 12px; gap: 10px; border-radius: 16px; }
     .dress-swatch { width: 36px; height: 44px; }
-    .outfit-option .o-name { font-size: 16px; }
-    .outfit-option .o-note { font-size: 12.5px; }
+    .outfit-option .o-name { font-size: 17px; }
+    .outfit-option .o-note { font-size: 14px; }
+  }
+
+  /* ---------- 가로 화면 (휴대폰을 눕혔을 때) ---------- */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .byline { display: none; }
+    .hud { padding: 8px 10px 0; gap: 5px; }
+    .chip { padding: 3px 10px; font-size: 15px; }
+    .chip .lab { font-size: 13.5px; }
+    .chip b { font-size: 19px; }
+    .icon-btn { min-width: 42px; min-height: 42px; font-size: 15px; }
+    .stage-pill { top: 58px; left: 8px; font-size: 14px; }
+    .combo-pill { top: 58px; right: 8px; font-size: 15.5px; }
+    .move-btn {
+      width: 58px; height: 58px; font-size: 24px;
+      bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    #toast { top: 30%; font-size: clamp(28px, 6vh, 38px); }
+    .overlay { padding: 10px; padding-bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .panel { padding: 16px 20px 14px; border-radius: 24px; max-width: 620px; }
+    .panel h1 { font-size: 32px; }
+    .panel .sub { font-size: 16px; margin-bottom: 10px; }
+    .big-btn { min-height: 54px; font-size: 25px; }
+    .ghost-btn { min-height: 46px; font-size: 16.5px; margin-top: 9px; }
+    .final-score { font-size: 52px; }
+    .reason { font-size: 18px; }
+    .best-line { font-size: 16px; margin: 7px 0 12px; }
+    .quiz-panel { max-width: 640px; }
+    .quiz-badge { font-size: 17px; padding: 3px 15px; }
+    .quiz-q { font-size: 25px; margin: 10px 0 12px; }
+    .quiz-choices { gap: 8px; }
+    .quiz-choice { min-height: 48px; font-size: 18.5px; padding: 8px 14px; }
+    .quiz-feedback { min-height: 26px; margin: 10px 0 0; font-size: 17px; }
+    .sheet-panel { max-width: 760px; }
+    .collect-grid { grid-template-columns: 1fr 1fr; }
+    .start-scene { height: 150px; }
+    .start-content {
+      max-width: 940px;
+      padding: 10px 16px calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .start-title { font-size: 42px; margin: 2px 0 0; }
+    .start-sub { font-size: 15.5px; margin: 0 0 8px; }
+    .start-badge { font-size: 13px; }
+    .start-screen .best-line { font-size: 13.5px; }
+    .extra-row { margin-bottom: 8px; }
+    .daily-pill { font-size: 13.5px; padding: 5px 12px; }
+    .extra-btn { min-height: 40px; font-size: 14.5px; }
+    .start-card { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .info-card { padding: 9px 12px 10px; border-radius: 18px; }
+    .info-title { font-size: 18px; margin-bottom: 6px; }
+    .start-how { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .start-how li { padding: 7px 6px; }
+    .start-how b { font-size: 15px; }
+    .start-how small { font-size: 13px; }
+    .score-card .items span { font-size: 13px; padding: 3px 8px; }
+    .score-note { font-size: 13px; }
+    .evo-list { gap: 5px; }
+    .evo-list li { font-size: 14px; padding: 3px 9px 3px 5px; }
+    .evo-list b { font-size: 13.5px; min-width: 50px; }
+    .music-picker { grid-column: 1 / -1; padding: 7px 12px; }
+    .music-picker .music-lab { font-size: 16px; }
+    .music-options button { min-height: 42px; font-size: 15.5px; }
+    .start-actions { margin-top: 10px; width: min(908px, calc(100% - 32px)); }
+    .start-screen .big-btn { min-height: 56px; font-size: 27px; }
+    .start-actions .share-btn { min-height: 56px; font-size: 17px; }
   }
 </style>
 </head>
@@ -1081,7 +1154,7 @@
   var spawnTimer = 0, lastWasBomb = false, lastWasGolden = false;
   var quizCooldown = 18, lastQuizIndex = -1, quizAnswered = false, quizTimer = null;
   var quizDeck = [];   /* 한 판 동안 같은 문제가 반복되지 않게 섞어 둔 문제 뭉치 */
-  var shake = 0, flashRed = 0, explodeTimer = 0;
+  var shake = 0, flashRed = 0, explodeTimer = 0, resumeGrace = 0;
   var player = { x: 0, targetX: 0, tilt: 0, bob: 0, blink: 0 };
   var keys = { left: false, right: false };
   var dragging = false;
@@ -1093,15 +1166,18 @@
   } catch (e) {}
   var timeNow = 0;
 
-  function feetY() { return H - safeBottom - 84; }
+  /* 휴대폰 가로 화면처럼 높이가 낮으면 캐릭터를 작게, 땅을 아래쪽에 붙여
+     보물이 떨어질 거리를 최대한 확보해요 */
+  function shortLandscape() { return W > H && H < 540; }
+  function feetY() { return H - safeBottom - (shortLandscape() ? 34 : 84); }
   /* 공주 크기를 작아진 보물 그림에 맞춰 줄여요 (그리기·바구니·판정 모두 같은 비율) */
-  var CHAR_SCALE = 0.78;
+  function charScale() { return shortLandscape() ? 0.62 : 0.78; }
   /* 바구니는 머리 위로 들어 올려요 (금관을 쓰면 금관 위까지 더 높이) */
   function basketLift() { return evoStage >= 8 ? 258 : evoStage >= 3 ? 232 : 196; }
-  function basketY() { return feetY() - basketLift() * CHAR_SCALE; }
+  function basketY() { return feetY() - basketLift() * charScale(); }
   function basketRawW() { return Math.max(104, Math.min(132, W * 0.3)); }
-  function basketW() { return basketRawW() * CHAR_SCALE; }
-  function itemR() { return W < 480 ? 16 : 18; }       // 떨어지는 보물·폭탄 크기 (예전보다 작게)
+  function basketW() { return basketRawW() * charScale(); }
+  function itemR() { return shortLandscape() ? 15 : W < 480 ? 16 : 18; }       // 떨어지는 보물·폭탄 크기 (예전보다 작게)
 
   /* ================= 캐릭터 진화 ================= */
   var EVOLUTIONS = [
@@ -1529,6 +1605,7 @@
     items = []; particles = []; popups = [];
     spawnTimer = 0.35; lastWasBomb = false; lastWasGolden = false;
     quizCooldown = 18; quizAnswered = false; clearTimeout(quizTimer);
+    resumeGrace = 0;
     quizDeck = [];   /* 새 판마다 문제 뭉치를 새로 섞어요 (지난 판 마지막 문제만 피해서) */
     shake = 0; flashRed = 0; newRecord = false;
     player.x = W / 2; player.targetX = W / 2;
@@ -1552,12 +1629,25 @@
     pauseOverlay.classList.remove("hidden");
     syncPauseBtn();
   }
+  /* 퀴즈·일시정지로 화면이 가려져 있던 동안 바구니 바로 위에 있던 폭탄을
+     피할 새 없이 받는 일이 없게 해요: 폭탄은 사라지고, 남은 보물은 위로
+     올라가며, 잠시 천천히 떨어져요 */
+  function prepareFairResume() {
+    items = items.filter(function (it) { return !it.bomb; });
+    var ceiling = basketY() - Math.min(230, H * 0.38);
+    items.forEach(function (it) { it.y = Math.min(it.y - 90, ceiling); });
+    spawnTimer = Math.max(spawnTimer, 1.1);
+    resumeGrace = 1.8;
+    keys.left = false; keys.right = false; dragging = false;
+    popup(player.x, Math.max(70, basketY() - 92), "준비! 천천히 다시 시작해요", "#6d5a9e", 25);
+  }
   function resumeGame() {
     if (state !== "paused") return;
     ensureAudio();
     startMusic();
     state = "playing";
     pauseOverlay.classList.add("hidden");
+    prepareFairResume();
     syncPauseBtn();
   }
   /* ================= 퀴즈 ================= */
@@ -1661,6 +1751,7 @@
     state = "playing";
     ensureAudio();
     startMusic();
+    prepareFairResume();
     var evolved = checkEvolution();
     if (leveled && !evolved) { toast(level + "단계! 더 빨라져요"); sndLevel(); }
     if (!dailyAchieved() && score >= dailyTarget()) {
@@ -1705,6 +1796,7 @@
     combo = 0; maxCombo = 0; caughtCount = 0;
     player.x = W / 2; player.targetX = W / 2;
     clearTimeout(quizTimer);
+    resumeGrace = 0;
     overOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     quizOverlay.classList.add("hidden");
@@ -2003,9 +2095,11 @@
   function difficulty() {
     var t = elapsed;
     var lv = Math.min(level - 1, 10);   /* 500점마다 오르는 단계만큼 빨라져요 */
+    /* 화면이 낮을수록(가로 화면) 천천히 떨어지게 해 피할 시간을 확보해요 */
+    var hFactor = Math.max(0.55, Math.min(1, H / 720));
     return {
-      spawnEvery: Math.max(0.36, 0.95 - t * 0.005 - lv * 0.035),
-      speed: Math.min(600, 175 + t * 3.4 + lv * 26),
+      spawnEvery: Math.max(0.4, 0.95 - t * 0.005 - lv * 0.035) * (shortLandscape() ? 1.2 : 1),
+      speed: Math.min(600, 175 + t * 3.4 + lv * 26) * hFactor,
       bombChance: Math.min(0.22, 0.07 + t * 0.0012 + lv * 0.008)
     };
   }
@@ -2164,6 +2258,8 @@
 
     elapsed += dt;
     if (quizCooldown > 0) quizCooldown -= dt;
+    if (resumeGrace > 0) resumeGrace -= dt;
+    var itemDt = resumeGrace > 0 ? dt * 0.32 : dt;
 
     var d = difficulty();
     spawnTimer -= dt;
@@ -2177,8 +2273,8 @@
     var remain = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      it.y += it.vy * dt;
-      it.sway += dt * 2.1;
+      it.y += it.vy * itemDt;
+      it.sway += itemDt * 2.1;
       var ix = it.x + Math.sin(it.sway) * it.swayAmp;
       if ((it.golden || it.quiz) && Math.random() < dt * 20) {
         particles.push({
@@ -2193,6 +2289,11 @@
       /* 받기 (여왕 바구니) */
       var inBasketY = it.y + r * 0.55 >= by && it.y - r * 0.4 <= by + 30;
       if (inBasketY && Math.abs(ix - player.x) <= bw / 2 + r * 0.45) {
+        if (it.bomb && resumeGrace > 0) {
+          burst(ix, by - 10, ["#c9b8f2", "#ffffff"], 14, 130);
+          popup(ix, by - 56, "폭탄이 사라졌어요", "#8a7ca8", 23);
+          continue;
+        }
         if (it.bomb) {
           state = "exploding"; explodeTimer = 1.0; shake = 15; flashRed = 0.85;
           burst(player.x, by - 30, ["#ffdf6b", "#ff9f43", "#ee5253", "#576574", "#222f3e"], 70, 340);
@@ -2281,7 +2382,7 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
     /* 해 */
-    var sunX = W * 0.13, sunY = 118;
+    var sunX = W * 0.13, sunY = shortLandscape() ? 72 : 118;
     var sg = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 110);
     sg.addColorStop(0, "rgba(255,236,170,.95)");
     sg.addColorStop(0.35, "rgba(255,220,130,.55)");
@@ -2848,9 +2949,9 @@
     drawLabel(x, y + r + 10, "폭탄!", "#d64545", "#fff");
   }
   function drawLabel(x, y, text, bg, fg) {
-    ctx.font = "900 14px 'Noto Sans KR', sans-serif";
-    var w = ctx.measureText(text).width + 18;
-    rr(x - w / 2, y - 11, w, 22, 11, bg);
+    ctx.font = "900 16px 'Noto Sans KR', sans-serif";
+    var w = ctx.measureText(text).width + 20;
+    rr(x - w / 2, y - 13, w, 26, 13, bg);
     ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(text, x, y + 1);
   }
@@ -2879,7 +2980,7 @@
     ctx.fillStyle = "#fff3a3";
     ctx.fillText("?", 0, 2);
     ctx.restore();
-    drawLabel(clamp(x, 76, W - 76), y + r + 24, "? 퀴즈 맞히면 100점", "#6d5a9e", "#fff");
+    drawLabel(clamp(x, 94, W - 94), y + r + 26, "? 퀴즈 맞히면 100점", "#6d5a9e", "#fff");
   }
   function drawItem(it) {
     var r = itemR();
@@ -2911,9 +3012,9 @@
     drawIcon(it.def.key, it.golden);
     ctx.restore();
     if (it.golden) {
-      drawLabel(clamp(x, 74, W - 74), y + r + 22, "✦ 황금 첨성대 150점", "#f2c94c", "#6b4a05");
+      drawLabel(clamp(x, 90, W - 90), y + r + 24, "✦ 황금 첨성대 150점", "#f2c94c", "#6b4a05");
     } else {
-      drawLabel(clamp(x, 62, W - 62), y + r + 18, it.def.name, "rgba(255,255,255,.94)", "#5b4a8a");
+      drawLabel(clamp(x, 70, W - 70), y + r + 20, it.def.name, "rgba(255,255,255,.94)", "#5b4a8a");
     }
   }
 
@@ -3008,7 +3109,7 @@
     var hy = fy - 132;
     ctx.save();
     ctx.translate(player.x, feetY());
-    ctx.scale(CHAR_SCALE, CHAR_SCALE);
+    ctx.scale(charScale(), charScale());
     ctx.rotate(player.tilt);
     ctx.translate(0, -feetY());
 
