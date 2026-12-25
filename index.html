@@ -22,11 +22,13 @@
   }
   #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 
+  /* 'by 정원'은 시작 버튼 영역 안쪽 맨 윗줄에 작고 연하게 한 번만.
+     어두운 버튼 영역 배경 위에 있어 읽히고, 안내 카드와 겹치지 않아요. */
   .byline {
-    position: fixed; top: 6px; right: 14px; z-index: 50;
-    font-size: 13.5px; font-weight: 700; letter-spacing: .04em;
-    color: rgba(90, 74, 120, .75); pointer-events: none;
-    background: rgba(255,255,255,.45); padding: 2px 10px; border-radius: 999px;
+    flex: 0 0 100%; text-align: center; line-height: 1.25;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .1em;
+    color: rgba(255, 233, 163, .78);
+    pointer-events: none; white-space: nowrap;
   }
 
   /* ---------- HUD ---------- */
@@ -317,7 +319,7 @@
   .start-content {
     position: relative; z-index: 1;
     width: 100%; max-width: 600px;
-    padding: 34px 20px calc(118px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    padding: 34px 20px calc(142px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     text-align: center;
   }
   .start-badge {
@@ -488,7 +490,8 @@
     .music-options button { min-height: 42px; font-size: 15.5px; padding: 4px; }
   }
   .start-actions {
-    display: flex; gap: 10px; margin-top: 16px; align-items: stretch;
+    display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 4px;
+    margin-top: 16px; align-items: stretch;
     position: fixed; z-index: 6; left: 50%; transform: translateX(-50%);
     width: min(560px, calc(100% - 24px));
     bottom: calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -515,7 +518,7 @@
     .start-screen .big-btn { animation: none; }
   }
   @media (max-width: 560px) {
-    .start-content { padding: 6px 12px calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .start-content { padding: 6px 12px calc(128px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
     .start-badge { font-size: 13px; padding: 2px 11px; }
     .start-screen .best-line { font-size: 13.5px; padding: 2px 11px; }
     .start-title { font-size: 34px; margin: 2px 0 0; }
@@ -544,7 +547,7 @@
       font-size: 15px; padding: 6px 8px; border-radius: 16px; line-height: 1.35;
     }
     .evo-note { font-size: 13px; margin-top: 5px; }
-    .start-actions { gap: 8px; margin-top: 6px; }
+    .start-actions { column-gap: 8px; row-gap: 3px; margin-top: 6px; }
     .start-screen .big-btn { min-height: 56px; font-size: 25px; padding: 8px 10px; }
     .start-actions .share-btn { min-height: 56px; font-size: 16.5px; padding: 8px 8px; }
   }
@@ -682,7 +685,6 @@
 
   /* ---------- 가로 화면 (휴대폰을 눕혔을 때) ---------- */
   @media (orientation: landscape) and (max-height: 540px) {
-    .byline { display: none; }
     .hud { padding: 8px 10px 0; gap: 5px; }
     .chip { padding: 3px 10px; font-size: 15px; }
     .chip .lab { font-size: 13.5px; }
@@ -715,7 +717,7 @@
     .start-scene { height: 150px; }
     .start-content {
       max-width: 940px;
-      padding: 10px 16px calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      padding: 10px 16px calc(128px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
     .start-title { font-size: 42px; margin: 2px 0 0; }
     .start-sub { font-size: 15.5px; margin: 0 0 8px; }
@@ -747,7 +749,6 @@
 </head>
 <body>
 <canvas id="game" role="img" aria-label="신라 보물비 게임 화면. 끌거나 좌우 버튼으로 움직여 떨어지는 경주 보물을 바구니로 받아요."></canvas>
-<div class="byline">by 정원</div>
 
 <div class="hud">
   <div class="chip score"><span class="lab">점수</span><b id="scoreVal">0</b></div>
@@ -870,6 +871,7 @@
       </div>
     </div>
     <div class="start-actions">
+      <span class="byline">by 정원</span>
       <button class="big-btn" id="startBtn" type="button">▶ 게임 시작</button>
       <button class="ghost-btn share-btn" id="shareBtnStart" type="button">공유하기</button>
     </div>
